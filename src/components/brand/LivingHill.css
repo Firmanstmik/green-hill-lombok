@@ -1,0 +1,16 @@
+/* An endless day: 0% is sunrise, 30% noon, 61% sunset, 80% midnight. */
+.gh-living { --day: 30s; display: block; flex: none; border-radius: 50%; }
+.gh-living__sun { fill: #d9982f; }
+.gh-living__sky { transform-origin: 24px 30px; transform: rotate(32deg); }
+.gh-living__night { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gh-living__sky { animation: gh-living-sky var(--day) linear infinite; }
+  .gh-living__day { animation: gh-living-day var(--day) linear infinite; }
+  .gh-living__night { animation: gh-living-night var(--day) linear infinite; }
+  .gh-living__swell { animation: gh-living-flow 12s linear infinite; }
+  .gh-living__swell--gold { animation-duration: 18s; }
+}
+@keyframes gh-living-sky { from { transform: rotate(-110deg); } to { transform: rotate(250deg); } }
+@keyframes gh-living-day { 0%, 4% { opacity: 0; } 20%, 42% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes gh-living-night { 0%, 57% { opacity: 0; } 69%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gh-living-flow { from { transform: translateX(0); } to { transform: translateX(32px); } }

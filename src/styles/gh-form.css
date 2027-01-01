@@ -1,0 +1,48 @@
+/* The enquiry form, the same on Green Hill Private and on Talk to Reece. */
+.gh-form .gh-priv-form { gap: 1.1rem 0.9rem; padding: 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.gh-form .gh-priv-form::before { content: none; }
+.gh-form .gh-priv-form .gh-priv-field__label { color: var(--ink) !important; font-size: 0.9375rem !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none; }
+.gh-form .gh-priv-form__submit { border-top: 0; }
+.gh-form .gh-priv-form__submit .gh-final__cta-label { font-size: 1rem !important; }
+.gh-form .gh-priv-form__hint { color: var(--soft); font-size: 0.9375rem; }
+.gh-form .gh-priv-form :is(input, select, textarea) { min-height: 54px; padding-inline: 1.1rem; border: 1px solid rgba(23, 56, 46, 0.2); border-radius: 16px; background-color: #fff; box-shadow: none; color: var(--ink); font: 440 1rem/1.4 var(--gh-font-body); }
+.gh-form .gh-priv-form textarea { min-height: 8rem; padding-block: 0.95rem; }
+.gh-form .gh-priv-form :is(input, textarea)::placeholder { color: #66776e; opacity: 1; }
+.gh-form .gh-priv-form :is(input, select, textarea):focus-visible { border-color: #2f5d3a; outline: 2px solid rgba(47, 93, 58, 0.3); outline-offset: 1px; }
+.gh-form .gh-priv-form [aria-invalid="true"] { border-color: #a5472f; }
+.gh-form .gh-priv-type__options button { min-height: 46px; padding: 0.5rem 1.15rem; border: 1px solid rgba(23, 56, 46, 0.2); border-radius: 99px; background: #fff; box-shadow: none; transform: none; }
+.gh-form .gh-priv-type__options button span { font-size: 0.9688rem; font-weight: 550; letter-spacing: 0; text-transform: none; }
+.gh-form .gh-priv-type__options button.is-selected { border-color: #2f5d3a; background: #2f5d3a; color: #fff; }
+.gh-form .gh-priv-form__submit > [role="status"] { flex-basis: 100%; padding: 1rem 1.2rem; border-radius: 16px; background: #e4ebd6; color: var(--ink); font-weight: 550; line-height: 1.5; }
+.gh-form .gh-form__part { grid-column: 1 / -1; font: 400 1.4rem/1.2 var(--gh-font-display); color: var(--ink); }
+.gh-form .gh-form__part:not(:first-child) { margin-top: 0.9rem; padding-top: 1.7rem; border-top: 1px solid rgba(23, 56, 46, 0.14); }
+.gh-form .gh-priv-form .gh-priv-type__options { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.gh-form .gh-priv-form .gh-priv-type__options button { flex: none; width: auto; }
+@media (max-width: 767px) {
+  .gh-form .gh-priv-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem 0.75rem; }
+  .gh-form .gh-priv-form .gh-priv-field { grid-column: 1 / -1; }
+  /* The two short questions share a line. */
+  .gh-form .gh-priv-form .gh-priv-field:has(> :is([name="investorType"], [name="objective"], [name="timeframe"])) { grid-column: auto; }
+  .gh-form .gh-priv-form .gh-priv-form__submit { grid-column: 1 / -1; display: grid; gap: 1rem; }
+  .gh-form .gh-priv-form .gh-priv-form__submit > :is(a, button) { width: 100%; justify-content: space-between; }
+  .gh-form .gh-priv-form select { padding-right: 2.2rem; text-overflow: ellipsis; background-position: right 1rem center; }
+  /* The label lives inside its field: fewer pieces on the screen, and a shorter form. */
+  .gh-form .gh-priv-form { gap: 0.75rem; }
+  .gh-form .gh-priv-form .gh-priv-field:has(> :is(input, select, textarea)) { position: relative; }
+  .gh-form .gh-priv-form .gh-priv-field:has(> :is(input, select, textarea)) > .gh-priv-field__label { position: absolute; z-index: 1; top: 1px; left: 1.1rem; right: 1.1rem; overflow: hidden; padding-top: 0.72rem; background: #fff; color: #4b6056 !important; font-size: 0.875rem !important; font-weight: 550 !important; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
+  .gh-form .gh-priv-form :is(input, select) { min-height: 68px; padding-block: 1.75rem 0.6rem; font-size: 1.0625rem; font-weight: 500; }
+  .gh-form .gh-priv-form textarea { min-height: 9.5rem; padding-block: 2.1rem 0.8rem; font-size: 1.0625rem; resize: none; field-sizing: content; max-height: 24rem; }
+  .gh-form .gh-priv-form .gh-priv-field__error { padding-left: 1.1rem; font-size: 0.9rem !important; }
+  .gh-form .gh-priv-form :is(input, select, textarea) { border-color: rgba(23, 56, 46, 0.16); border-radius: 18px; }
+  .gh-form .gh-priv-form :is(input, textarea)::placeholder { color: #6d7d75; font-weight: 420; }
+  .gh-form .gh-form__part { margin-bottom: 0.35rem; font-size: 1.6rem; }
+  .gh-form .gh-form__part:not(:first-child) { margin-top: 1.9rem; padding-top: 0; border-top: 0; }
+  .gh-form .gh-priv-form .gh-priv-type { margin: 0.9rem 0; }
+  .gh-form .gh-priv-form .gh-priv-type__options { gap: 0.55rem; margin-top: 0.7rem; }
+  .gh-form .gh-priv-form .gh-priv-form__submit > button { min-height: 62px; }
+  .gh-form .gh-priv-form .gh-priv-form__hint:not([role]) { max-width: 27em; margin-inline: auto; text-align: center; text-wrap: balance; }
+}
+/* The narrowest phones have no room for two questions side by side. */
+@media (max-width: 359px) {
+  .gh-form .gh-priv-form .gh-priv-field:has(> :is([name="investorType"], [name="objective"], [name="timeframe"])) { grid-column: 1 / -1; }
+}

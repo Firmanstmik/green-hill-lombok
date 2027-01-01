@@ -1,0 +1,79 @@
+/*
+ * Talk to Reece. Words and the view on the left, the form as a sheet of paper
+ * on the right. The ground Reece stands on is the page itself (the "greet"
+ * scene paints its hill in --panel).
+ */
+.gh-en { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 6rem); align-items: start; padding: clamp(2rem, 4vw, 4rem) var(--gut) clamp(4rem, 7vw, 7rem); background: linear-gradient(to bottom, var(--paper), var(--panel) 16rem); }
+.gh-home.gh-en-page main img { filter: saturate(0.8) contrast(0.98) sepia(0.05); }
+.gh-en__side { position: sticky; top: 6.5rem; display: grid; gap: clamp(1.6rem, 2.4vw, 2.4rem); padding-top: 0.6rem; }
+.gh-en__words { display: grid; justify-items: start; gap: 1rem; }
+.gh-en .gh-home__title { font-size: clamp(2.3rem, 3.5vw, 3.9rem); line-height: 1.08; }
+.gh-en__words > p:not(.gh-home__from) { max-width: 34em; color: var(--soft); text-wrap: pretty; }
+.gh-home .gh-en__view { --round: 36px; height: clamp(17rem, 46svh - 2rem, 27rem); }
+.gh-en__view > img { object-position: 50% 30%; }
+
+
+/* The quick way in: WhatsApp's own mark, set in the colours of the house. */
+.gh-en__direct { display: inline-grid; grid-template-columns: 50px auto 18px; align-items: center; gap: 0.9rem; position: relative; z-index: 2; max-width: 100%; margin-top: 0.5rem; padding: 0.5rem 1.5rem 0.5rem 0.5rem; border-radius: 99px; background: var(--paper); box-shadow: 0 1px 2px rgba(23, 56, 46, 0.07), 0 12px 28px -14px rgba(23, 56, 46, 0.28); color: var(--ink); transition: background-color 0.3s, box-shadow 0.3s; }
+.gh-en__direct > i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #2f5d3a; color: #fff; }
+.gh-en__direct > i svg { width: 25px; height: 25px; }
+.gh-en__direct > span { color: var(--soft); font-size: 0.9375rem; line-height: 1.35; }
+.gh-en__direct b { display: block; color: var(--ink); font-size: 1.0313rem; font-weight: 650; letter-spacing: -0.005em; }
+.gh-en__direct > svg { color: #2f5d3a; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.gh-en__direct:focus-visible { outline: 2px solid #2f5d3a; outline-offset: 3px; }
+@media (hover: hover) {
+  .gh-en__direct:hover { background: #fff; box-shadow: 0 1px 2px rgba(23, 56, 46, 0.08), 0 16px 32px -14px rgba(23, 56, 46, 0.36); }
+  .gh-en__direct:hover > svg { translate: 4px 0; }
+}
+
+/* A request about one opportunity shows that opportunity instead */
+.gh-en__brief { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); overflow: hidden; border-radius: 30px; background: var(--paper); }
+.gh-en__brief:not(:has(> img)) { grid-template-columns: minmax(0, 1fr); }
+.gh-en__brief > img { width: 100%; height: 100%; min-height: 15rem; object-fit: cover; }
+.gh-en__brief > div { display: grid; align-content: center; justify-items: start; gap: 0.7rem; padding: 1.6rem 1.7rem; }
+.gh-en__brief h2 { font: 400 clamp(1.4rem, 1.8vw, 1.9rem)/1.18 var(--gh-font-display); text-wrap: balance; }
+.gh-en__brief li { color: var(--soft); font-size: 1rem; }
+.gh-en__brief li:last-child { color: var(--ink); font-weight: 650; }
+.gh-en__brief p { display: -webkit-box; overflow: hidden; color: var(--soft); font-size: 1rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.gh-en__sample { padding: 0.2rem 0.8rem; border-radius: 99px; background: var(--panel); font-size: 0.9rem; font-weight: 600; }
+
+.gh-en__form { padding: clamp(1.5rem, 2.8vw, 3rem); border-radius: 36px; background: var(--paper); }
+/* The same opportunity already stands beside the form. */
+.gh-en__form .gh-enquiry-about:not(.gh-enquiry-about__hint) { display: none; }
+.gh-en__form .gh-enquiry-about + .gh-form__part { margin-top: 0; padding-top: 0; border-top: 0; }
+
+@media (max-width: 959px) {
+  .gh-en { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 0; }
+  .gh-en__side { position: static; }
+  .gh-home .gh-en__view { height: clamp(15rem, 42vw, 22rem); }
+  .gh-en__form { position: relative; z-index: 1; margin-inline: calc(var(--gut) * -1); padding: 2.6rem var(--gut) 1rem; border-radius: 34px 34px 0 0; }
+  .gh-en__brief { margin-bottom: 2rem; }
+}
+@media (max-width: 767px) {
+  .gh-en { padding-top: 1.2rem; background: linear-gradient(to bottom, var(--paper), var(--panel) 11rem); }
+  /* This page is the contact page: the floating tab would only cover the fields. */
+  body:has(.gh-en-page) .gh-contact-dock { display: none; }
+  .gh-en__side { gap: 0; }
+  .gh-en .gh-home__title { font-size: clamp(1.8rem, 8.5vw, 2.9rem); line-height: 1.14; }
+  .gh-en__words { gap: 0.8rem; }
+
+
+  .gh-en__direct { grid-template-columns: 50px minmax(0, 1fr) 18px; width: 100%; max-width: 27rem; gap: 0.8rem; margin-top: 0.7rem; }
+
+  /* The view rises out of the page, and the ground Reece stands on is the form's own paper. */
+  .gh-home .gh-en__view { --round: 0px; --ground: #fbfbf6; height: clamp(17rem, 84vw, 30rem); margin: -1rem calc(var(--gut) * -1) 0; }
+  .gh-home .gh-en__view > img { object-position: 62% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.3) 18%, #000 42%); mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.3) 18%, #000 42%); }
+  .gh-en__form { padding: 2.6rem var(--gut) 1rem; }
+  .gh-en__side:has(.gh-en__view) + .gh-en__form { margin-top: -1px; padding-top: 1.1rem; border-radius: 0; background: #fbfbf6; }
+
+  .gh-en .gh-en__brief { grid-template-columns: 38% minmax(0, 1fr); margin: 1.8rem 0 2rem; border-radius: 26px; }
+  .gh-en__brief > img { min-height: 0; }
+  .gh-en__brief > div { gap: 0.45rem; padding: 1.1rem 1.1rem 1.2rem; }
+  .gh-en__brief p { display: none; }
+}
+/* On a phone in the hand the mark says enough; the words keep the room. */
+@media (max-width: 419px) {
+  .gh-en__direct { grid-template-columns: 50px minmax(0, 1fr); gap: 0.7rem; padding-right: 0.5rem; }
+  .gh-en__direct > svg { display: none; }
+  .gh-en__direct b { font-size: clamp(0.85rem, 3.9vw, 1rem); text-wrap: balance; }
+}

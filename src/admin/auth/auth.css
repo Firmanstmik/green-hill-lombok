@@ -1,0 +1,338 @@
+/*
+ * The entrance: admin sign-in and the password pages.
+ * On a desk the photograph fills the room and the form stands on a pane of
+ * pale glass. On a phone the form rises over the photograph like a hill.
+ */
+.gha-auth {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(232px, 1fr) auto;
+  min-height: 100dvh;
+  background: var(--gha-canvas);
+  overflow-x: clip;
+}
+.gha-auth__side {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin-bottom: -46px;
+  padding: env(safe-area-inset-top) 24px 46px;
+  overflow: hidden;
+  background: #24402f;
+}
+.gha-auth__side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(62% 46% at 50% 46%, rgba(8, 28, 16, 0.62), rgba(8, 28, 16, 0.14));
+}
+.gha-auth__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 900ms ease, transform 1.8s var(--gha-settle);
+}
+.gha-auth__photo[data-seen] { opacity: 1; transform: none; }
+.gha-auth__side-logo { width: 212px; height: auto; }
+.gha-auth__words { display: none; }
+
+.gha-auth__main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 50px max(24px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 18px) max(24px, env(safe-area-inset-left));
+  border-radius: 50% 50% 0 0 / 46px 46px 0 0;
+  background: var(--gha-canvas);
+  animation: gha-auth-rise 800ms var(--gha-settle) both;
+}
+.gha-auth__column { display: flex; flex-direction: column; width: min(420px, 100%); }
+.gha-auth__logo { display: none; line-height: 0; border-radius: 10px; }
+.gha-auth__logo img { width: 190px; height: auto; }
+.gha-auth__body { display: flex; flex: 1; flex-direction: column; }
+.gha-auth__body > * { flex: none; }
+
+.gha-auth__head { text-align: center; }
+.gha-auth__head + * { margin-top: 26px; }
+.gha-auth__title {
+  margin: 0;
+  font-family: var(--gha-display);
+  font-size: clamp(31px, 8.6vw, 38px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  color: var(--gha-forest);
+  text-wrap: balance;
+}
+.gha-auth__lead {
+  margin: 10px auto 0;
+  max-width: 36ch;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--gha-muted);
+  text-wrap: balance;
+}
+.gha-auth__lead strong { font-weight: 500; color: var(--gha-ink); overflow-wrap: anywhere; }
+
+/* Form */
+.gha-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.gha-auth__form .gha-field + .gha-field {
+  margin-top: 0;
+}
+.gha-auth__form .gha-field__row {
+  align-items: baseline;
+}
+.gh-admin .gha-auth__input {
+  min-height: 56px;
+  padding: 0 16px;
+  font-size: 16px; /* 16px keeps iOS from zooming into the field */
+  letter-spacing: 0.01em;
+}
+.gha-auth__pw {
+  position: relative;
+}
+/* Jost draws the password bullet very small; the system face reads clearly. */
+.gh-admin .gha-auth__pw input[type='password']:not(:placeholder-shown) {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.12em;
+}
+.gh-admin .gha-auth__pw .gha-auth__input {
+  padding-right: 56px;
+}
+.gha-auth__eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gha-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color var(--gha-fast) var(--gha-ease), background-color var(--gha-fast) var(--gha-ease);
+}
+.gha-auth__eye:hover {
+  color: var(--gha-forest);
+  background: rgba(23, 56, 46, 0.05);
+}
+
+.gh-admin .gha-auth__submit {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  font-size: 16px;
+}
+.gh-admin .gha-auth__submit.gha-btn--primary:hover:not(:disabled) {
+  background: #1f4638;
+}
+.gha-auth__textlink {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 0;
+  margin: -10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--gha-forest);
+  text-decoration: underline;
+  text-decoration-color: rgba(199, 157, 90, 0.7);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  transition: text-decoration-color var(--gha-fast) var(--gha-ease);
+}
+.gha-auth__textlink:hover {
+  text-decoration-color: var(--gha-forest);
+}
+.gha-auth__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13.5px;
+  color: var(--gha-muted);
+  text-decoration: none;
+  transition: color var(--gha-fast) var(--gha-ease);
+}
+.gha-auth__back:hover {
+  color: var(--gha-forest);
+}
+.gha-auth__back svg {
+  transition: transform var(--gha-fast) var(--gha-ease);
+}
+.gha-auth__back:hover svg {
+  transform: translateX(-3px);
+}
+
+.gha-auth__rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--gha-muted);
+}
+.gha-auth__rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--gha-fast) var(--gha-ease);
+}
+.gha-auth__rule-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--gha-line-strong);
+  border-radius: 50%;
+  transition: background-color var(--gha-fast) var(--gha-ease), border-color var(--gha-fast) var(--gha-ease);
+}
+.gha-auth__rules li.is-met {
+  color: var(--gha-ink);
+}
+.gha-auth__rules li.is-met .gha-auth__rule-mark {
+  border-color: var(--gha-forest);
+  background: var(--gha-forest);
+  color: var(--gha-ivory);
+}
+
+
+.gh-admin .gha-auth__input {
+  border-color: rgba(23, 56, 46, 0.2);
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.gh-admin .gha-auth__input:hover:not(:focus, :disabled) { border-color: rgba(23, 56, 46, 0.38); }
+.gh-admin .gha-auth__input:focus { border-color: var(--gha-leaf); box-shadow: 0 0 0 4px rgba(74, 111, 56, 0.15); outline: none; }
+/* A saved password keeps the field white instead of the browser's blue. */
+.gh-admin .gha-auth__input:is(:autofill, :-webkit-autofill) { -webkit-text-fill-color: var(--gha-ink); box-shadow: inset 0 0 0 60px #fff; }
+.gh-admin .gha-auth__input:is(:autofill, :-webkit-autofill):focus { box-shadow: inset 0 0 0 60px #fff, 0 0 0 4px rgba(74, 111, 56, 0.15); }
+.gha-auth__body > .gha-auth__submit { margin-top: 24px; }
+.gha-auth__secondary { align-self: center; margin-top: 14px; }
+.gha-auth__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; margin-top: 16px; }
+.gha-auth__links .gha-auth__textlink { min-height: 44px; margin: 0; }
+
+.gha-auth__notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f9e9e3;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--gha-ink);
+  animation: gha-auth-fade 260ms ease both;
+}
+.gha-auth__notice strong { font-weight: 500; color: var(--gha-forest); overflow-wrap: anywhere; }
+.gha-auth__notice--info { background: #f4ecda; }
+.gha-auth__notice--success { background: var(--gha-sage); }
+
+.gha-auth__success { display: flex; flex-direction: column; }
+.gha-auth__seal {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--gha-green);
+  color: #fff;
+}
+
+@media (min-width: 900px) {
+  .gha-auth { grid-template: minmax(100dvh, auto) / minmax(0, 1fr) clamp(428px, 37vw, 580px); }
+  .gha-auth__side {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    margin: 0;
+    padding: clamp(36px, 4vw, 68px);
+  }
+  .gha-auth__side::before {
+    background: linear-gradient(12deg, rgba(8, 28, 16, 0.76), rgba(8, 28, 16, 0.28) 34%, transparent 58%);
+  }
+  .gha-auth__side-logo { display: none; }
+  .gha-auth__words { display: block; max-width: calc(100% - clamp(428px, 37vw, 580px)); color: #fff; animation: gha-auth-fade 900ms ease 300ms both; }
+  .gha-auth__quote {
+    margin: 0;
+    max-width: 17ch;
+    font-family: var(--gha-display);
+    font-size: clamp(34px, 3.7vw, 60px);
+    line-height: 1.1;
+    letter-spacing: -0.016em;
+    text-wrap: balance;
+  }
+  .gha-auth__when { margin: 20px 0 0; font-size: 15.5px; color: rgba(255, 255, 255, 0.9); }
+  .gha-auth__main {
+    grid-column: 2;
+    margin: 22px 22px 22px 0;
+    padding: clamp(28px, 5vh, 52px) clamp(32px, 3.4vw, 60px) clamp(18px, 3vh, 30px);
+    border-radius: 34px;
+    background: rgba(251, 251, 246, 0.84);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.62), 0 30px 80px -30px rgba(8, 28, 16, 0.5);
+    backdrop-filter: blur(30px) saturate(1.5) brightness(1.5);
+    -webkit-backdrop-filter: blur(30px) saturate(1.5) brightness(1.5);
+    animation-name: gha-auth-slide;
+  }
+  .gha-auth__logo { display: block; align-self: center; }
+  .gha-auth__body { padding-top: 28px; }
+  /* The form rests in the middle of the pane, the way out at its foot. */
+  .gha-auth__head, .gha-auth__success { margin-top: auto; }
+  .gha-auth__success .gha-auth__head { margin-top: 0; }
+  .gha-auth__success { margin-bottom: auto; }
+  .gha-auth__links { margin-top: auto; padding-top: 24px; }
+  .gha-auth__title { font-size: clamp(36px, 3vw, 46px); }
+  .gha-auth__lead, .gha-auth__textlink, .gha-auth__back { color: #3c5146; }
+  .gha-auth__notice--success { background: rgba(255, 255, 255, 0.7); }
+}
+@media (max-width: 899.98px) and (max-height: 700px) {
+  .gha-auth { grid-template-rows: minmax(184px, 1fr) auto; }
+  .gha-auth__side-logo { width: 178px; }
+  .gha-auth__main { padding-top: 38px; }
+  .gha-auth__head + * { margin-top: 18px; }
+  .gha-auth__form { gap: 14px; }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  .gha-auth__main { padding-block: 24px 12px; }
+  .gha-auth__body { padding-top: 16px; }
+  .gha-auth__links { padding-top: 12px; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gha-auth__main { background: var(--gha-canvas); }
+}
+
+@keyframes gha-auth-rise { from { transform: translateY(56px); } }
+@keyframes gha-auth-slide { from { opacity: 0; transform: translateX(36px); } }
+@keyframes gha-auth-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gha-auth__photo { transition: none; }
+  .gha-auth__main, .gha-auth__words, .gha-auth__notice { animation: none; }
+  .gha-auth__back:hover svg { transform: none; }
+}

@@ -1,0 +1,68 @@
+/*
+ * Reading sizes for the brand faces. Loaded last: the section rules in
+ * index.css were sized for wider faces and set phones far too small.
+ */
+h1, h2, .gh-section-display { font-kerning: normal; font-variant-ligatures: common-ligatures; text-wrap: balance; }
+
+.gh-founder__headline,
+.gh-opp__headline,
+.gh-private__headline,
+.gh-trust__headline,
+.gh-final__headline { font-size: clamp(2.1rem, 3.9vw, 3.75rem); line-height: 1.14; letter-spacing: -0.018em; }
+.gh-founder__quote-text { font-size: clamp(1.45rem, 2.1vw, 1.85rem); line-height: 1.3; }
+
+@media (max-width: 767px) {
+  .gh-founder__headline,
+  .gh-opp__headline,
+  .gh-private__headline,
+  .gh-trust__headline,
+  .gh-final__headline { font-size: clamp(1.75rem, 8vw, 2.35rem); line-height: 1.16; }
+  .gh-founder__quote-text { font-size: 1.35rem; }
+
+  .gh-founder__body,
+  .gh-founder__body--lead,
+  .gh-opp__lead,
+  .gh-private__lead,
+  .gh-private__pathway-body,
+  .gh-trust__lead,
+  .gh-trust__theme-body,
+  .gh-trust__pathway-body,
+  .gh-final__lead,
+  .gh-final__step-body { font-size: 1rem; line-height: 1.6; }
+}
+
+/* The display face is upright only; never let the browser slant or embolden it. */
+body { font-synthesis: none; }
+/* Emphasis inside property descriptions still leans. */
+em { font-synthesis: style; }
+
+/* Small headings speak in the headline face, not in tracked capitals. */
+.gh-private__pathway-title,
+.gh-trust__theme-title,
+.gh-trust__pathway-title,
+.gh-final__step-title,
+.gh-trust__chapter-label {
+  font-family: var(--gh-font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.gh-trust__chapter-label { font-size: 1.75rem; }
+
+.gh-opp__view-all-label,
+.gh-private__cta,
+.gh-trust__cta,
+.gh-final__cta-label { font-size: 0.95rem; letter-spacing: 0.01em; }
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  /* The address is the longest line: give it the room the others spare. */
+  .gh-contact-dock__actions .gh-contact-dock__action[href^='mailto'] { flex: 1 0 auto; }
+} /* set inside a 56px seal */
+
+@media (max-width: 767px) {
+  .gh-final__cta-label { font-size: 0.875rem; white-space: nowrap; }
+  .gh-final__actions { flex-wrap: wrap; }
+  .gh-final__cta--primary { flex: 1 1 auto; min-width: max-content; }
+}

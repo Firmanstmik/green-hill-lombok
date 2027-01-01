@@ -1,0 +1,59 @@
+/*
+ * How the homepage moves (parts are marked by useSectionMotion).
+ * One slow curve everywhere. Text rises, photographs open like a window, and
+ * the gold sun of every icon comes up last.
+ */
+.gh-home { --settle: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Waiting */
+.gh-home [data-motion="text"] { opacity: 0; translate: 0 22px; }
+/* A sliver stays open: a line clipped to nothing can count as out of view and would never arrive. */
+.gh-home [data-motion="line"] { clip-path: inset(-10% -5% 97% -5%); translate: 0 0.7em; }
+.gh-home [data-motion="card"] { opacity: 0; translate: 0 44px; }
+/* A property card fades in where it stands: its row clips, so a card that travels would be cut. */
+.gh-home .gh-places__row > [data-motion="card"] { translate: none; }
+.gh-home [data-motion="pop"] { opacity: 0; scale: 0.86; }
+.gh-home [data-motion="photo"] { clip-path: inset(9% 7% round 40px); opacity: 0; }
+.gh-home [data-motion="photo"] img { scale: 1.12; }
+.gh-home [data-motion="card"] .gh-sun { opacity: 0; translate: 0 9px; }
+
+/* Arriving */
+.gh-home [data-motion][data-seen] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition: opacity 0.9s ease var(--wait, 0ms), translate 1.2s var(--settle) var(--wait, 0ms), scale 1.1s var(--settle) var(--wait, 0ms), clip-path 1.3s var(--settle) var(--wait, 0ms);
+}
+.gh-home [data-motion="line"][data-seen] { clip-path: inset(-10% -5% -30% -5%); }
+.gh-home [data-motion="photo"][data-seen] { clip-path: inset(0 round var(--round, 30px)); }
+.gh-home [data-motion="photo"][data-seen] img { scale: 1; transition: scale 1.9s var(--settle) var(--wait, 0ms); }
+.gh-home [data-motion="pop"][data-seen] { transition-delay: 0.55s; }
+.gh-home [data-motion="card"][data-seen] .gh-sun { opacity: 1; translate: 0 0; transition: opacity 0.6s ease calc(var(--wait, 0ms) + 420ms), translate 1.2s var(--settle) calc(var(--wait, 0ms) + 420ms); }
+
+/* The opportunities page: the search follows the headline, the kinds rise a little, the cards settle where they stand. */
+.gh-opps .gh-kinds__list > [data-motion="card"] { translate: 0 12px; }
+.gh-opps .gh-kinds__list > [data-motion="card"][data-seen] { translate: 0 0; }
+.gh-opps .gh-tile[data-motion] { translate: none; }
+.gh-opps .gh-tile[data-motion] .gh-tile__photo img { scale: 1.14; }
+.gh-opps .gh-tile[data-motion] .gh-tile__arrow { opacity: 0; scale: 0.5; }
+.gh-opps .gh-tile[data-seen] .gh-tile__photo img { scale: 1; transition: scale 1.9s var(--settle) var(--wait, 0ms); }
+.gh-opps .gh-tile[data-seen] .gh-tile__arrow { opacity: 1; scale: 1; transition: opacity 0.5s ease calc(var(--wait, 0ms) + 480ms), scale 0.9s var(--settle) calc(var(--wait, 0ms) + 480ms); }
+/* An answer to a filter comes at once. */
+.gh-opps [data-filtered] [data-motion][data-seen], .gh-opps [data-filtered] .gh-tile[data-seen] * { transition-duration: 0.5s; transition-delay: calc(var(--wait, 0ms) / 2); }
+
+/* Tied to the scroll itself: runs off the main thread, and only where supported. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gh-view > img { animation: gh-view-drift linear both; animation-timeline: view(); }
+    .gh-talk__photos .gh-view:nth-child(2) > img { animation-direction: reverse; }
+    .gh-home__panel, .gh-invite__card { transform-origin: 50% 0; animation: gh-panel-open linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 26rem); }
+    .gh-invite__photo { scale: 1.1; animation: gh-view-drift linear both; animation-timeline: view(); }
+    .gh-hero__stage, .gh-opps-hero__photo img { animation: gh-hero-leave linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .gh-opps-hero__words { animation: gh-hero-copy linear both; animation-timeline: scroll(root); animation-range: 8svh 48svh; }
+    .gh-hero__copy { animation: gh-hero-copy linear both; animation-timeline: scroll(root); animation-range: 10svh 75svh; }
+  }
+}
+@keyframes gh-view-drift { from { translate: 0 -5%; } to { translate: 0 5%; } }
+@keyframes gh-panel-open { from { transform: scale(0.955); } to { transform: none; } }
+@keyframes gh-hero-leave { to { transform: translateY(12%); } }
+@keyframes gh-hero-copy { to { opacity: 0; transform: translateY(-2.5rem); } }

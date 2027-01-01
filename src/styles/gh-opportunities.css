@@ -1,0 +1,198 @@
+/*
+ * The opportunities page, in the homepage's design: a photograph set into the
+ * page with the search inside it, the kinds as a line of drawings, and the
+ * collection on shelves. One gutter, one gap, one radius family.
+ */
+.gh-opps { --gap: 1.5rem; }
+.gh-opps .gh-nav--solid { background: rgba(251, 251, 246, 0.92); }
+
+/* Photograph */
+.gh-opps-hero { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: clamp(2rem, 4.5vh, 2.75rem); height: clamp(480px, 62svh, 640px); margin: 6px var(--gut) 0; padding: 2rem 2rem clamp(2rem, 4.5vh, 3rem); overflow: hidden; border-radius: 36px; color: #fff; }
+.gh-opps-hero__photo { --round: 36px; position: absolute; z-index: -1; inset: 0; }
+.gh-opps-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.gh-opps-hero__photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 75% at 50% 52%, rgba(10, 32, 18, 0.5), rgba(10, 32, 18, 0) 100%), linear-gradient(to top, rgba(10, 32, 18, 0.55), rgba(10, 32, 18, 0.12) 60%, rgba(10, 32, 18, 0.2)); }
+.gh-opps-hero__words { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.gh-opps-hero .gh-home__title { font-size: clamp(2.5rem, 4.3vw, 4.8rem); line-height: 1.06; color: #fff; }
+.gh-opps-hero .gh-home__title .is-leaf { color: #cfe39f; }
+.gh-opps-hero__words p { max-width: 39em; line-height: 1.55; text-wrap: balance; }
+
+/* Search: the homepage's fields on one white bar. */
+.gh-opps .gh-find { width: min(100%, 60rem); margin: 0; padding: 9px; border-radius: 26px; background: #fff; box-shadow: 0 24px 44px -28px rgba(6, 22, 12, 0.8); color: var(--ink); }
+.gh-opps .gh-find .gh-search__fields { background: none; }
+.gh-opps .gh-find .gh-search__field { border-radius: 18px; }
+.gh-opps .gh-find .gh-search__field + .gh-search__field { box-shadow: none; }
+.gh-opps .gh-find .gh-search__field + .gh-search__field::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: rgba(23, 56, 46, 0.12); }
+.gh-opps .gh-find .gh-search__field { position: relative; }
+/* The count is only spoken: a screen reader hears it change with every answer. */
+.gh-find__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Kinds */
+.gh-kinds { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin: clamp(1.4rem, 3vh, 2rem) var(--gut) 0; }
+.gh-kinds__list { display: flex; gap: 0.5rem; min-width: 0; margin-left: -4px !important; padding: 4px !important; overflow: auto hidden; scrollbar-width: none; }
+.gh-kinds__list::-webkit-scrollbar { display: none; }
+.gh-kinds__list button { display: grid; justify-items: center; align-content: center; gap: 0.4rem; min-width: 7rem; height: 84px; padding: 0 1.1rem; border: 0; border-radius: 20px; background: none; color: var(--ink); font: 500 0.9375rem/1.2 var(--gh-font-body); white-space: nowrap; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+.gh-kinds__list svg { color: var(--leaf); transition: color 0.25s ease; }
+.gh-kinds__list [aria-pressed="true"] { background: #2f5d3a; color: #fff; }
+.gh-kinds__list [aria-pressed="true"] svg { color: #fff; }
+.gh-kinds__short { display: none; }
+.gh-kinds__end { display: flex; flex: none; align-items: center; gap: 1.2rem; }
+.gh-shelves__clear { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font: 500 1rem/1.2 var(--gh-font-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.gh-kinds__filters { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0 1.35rem; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1.5px rgba(47, 93, 58, 0.32); color: var(--ink); font: 600 1rem/1.2 var(--gh-font-body); cursor: pointer; transition: background-color 0.25s ease; }
+.gh-kinds__filters b { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 99px; background: #2f5d3a; color: #fff; font-size: 0.8125rem; }
+.gh-kinds__panel { display: grid; gap: 1rem; width: 21rem; padding: 1.25rem; }
+.gh-kinds__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.gh-kinds__panel label { display: grid; gap: 0.35rem; font: 500 0.9375rem/1.3 var(--gh-font-body); }
+.gh-kinds__panel input { width: 100%; min-width: 0; height: 48px; padding: 0 1rem; border: 1px solid rgba(23, 56, 46, 0.22); border-radius: 14px; background: #fff; color: #17382e; font: 500 1rem/1.2 var(--gh-font-body); }
+.gh-kinds__panel input:focus { outline: 2px solid #b98c46; outline-offset: 1px; }
+@media (hover: hover) {
+  .gh-kinds__list button:not([aria-pressed="true"]):hover, .gh-kinds__filters:hover { background: rgba(47, 93, 58, 0.08); }
+}
+
+/* Shelves */
+.gh-shelves { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: clamp(2.6rem, 4vw, 3.6rem) var(--gap); margin: clamp(2rem, 4.5vh, 3rem) var(--gut) clamp(4.5rem, 7vw, 7rem); scroll-margin-top: 6.5rem; }
+.gh-shelf { display: flex; flex-direction: column; min-width: 0; }
+.gh-shelf__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 44px; margin-bottom: 1rem; }
+.gh-shelf h2, .gh-shelves__title { font: 400 clamp(1.55rem, 1.9vw, 2.1rem)/1.2 var(--gh-font-display); letter-spacing: -0.01em; color: var(--ink); }
+.gh-shelf h2 { white-space: nowrap; }
+.gh-shelves__bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: calc(1rem - clamp(2.6rem, 4vw, 3.6rem)) !important; min-height: 44px; }
+.gh-shelves__title { font-variant-numeric: lining-nums; }
+.gh-shelf__steps { display: flex; gap: 0.5rem; }
+.gh-shelf__steps button:not(.gh-shelf__all) { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.5px rgba(47, 93, 58, 0.32); color: var(--ink); cursor: pointer; transition: opacity 0.25s ease, background-color 0.25s ease; }
+.gh-shelf__steps button:not(.gh-shelf__all):disabled { opacity: 0.35; cursor: default; }
+.gh-shelf__row { display: grid; flex: 1; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); gap: var(--gap); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -3px; padding: 3px; scroll-padding: 3px; }
+.gh-shelf__row::-webkit-scrollbar { display: none; }
+.gh-shelf__row > * { scroll-snap-align: start; }
+
+/* Card */
+.gh-tile { min-width: 0; }
+.gh-tile__link { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 56, 46, 0.08); color: var(--ink); text-decoration: none; }
+.gh-tile__photo { position: relative; display: block; aspect-ratio: 1 / 0.86; overflow: hidden; background: linear-gradient(160deg, #587a56, #2f5d3a); }
+.gh-tile__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+.gh-tile__label { position: absolute; left: 14px; top: 14px; padding: 0.3rem 0.85rem; border-radius: 99px; background: var(--paper); font-size: 0.875rem; font-weight: 600; }
+.gh-tile__label + .gh-tile__label { top: 52px; }
+.gh-tile__kind { display: none; }
+.gh-tile__words { position: relative; display: flex; flex: 1; flex-direction: column; padding: 1.15rem 1.25rem 1.3rem; }
+.gh-tile h3 { font: 400 1.375rem/1.22 var(--gh-font-display); letter-spacing: -0.005em; text-wrap: balance; }
+.gh-tile__where { margin-top: 0.3rem; color: var(--soft); font-size: 1rem; line-height: 1.4; }
+.gh-tile__facts { display: grid; gap: 0.3rem; margin-top: auto; padding: 1rem 3.4rem 0 0; font-size: 1rem; line-height: 1.4; }
+.gh-tile__measures { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+.gh-tile__measures > span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.gh-tile__measures svg { flex: none; margin-left: -2px; color: var(--leaf); }
+.gh-tile__price { font-weight: 650; }
+.gh-tile__arrow { position: absolute; right: 1.1rem; bottom: 1.2rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #2f5d3a; color: #fff; transition: background-color 0.3s ease; }
+.gh-tile__arrow svg { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .gh-tile__link:hover img { transform: scale(1.04); }
+  .gh-tile__link:hover .gh-tile__arrow { background: #24492d; }
+  .gh-tile__link:hover .gh-tile__arrow svg { transform: translateX(3px); }
+}
+.gh-home .gh-tile__link:focus-visible { outline-offset: -2px; }
+
+/* Reece, in the room that is left */
+.gh-invite { container-type: inline-size; min-width: 0; scroll-margin-top: 6.5rem; }
+.gh-invite--beside { padding-top: calc(44px + 1rem); }
+.gh-invite__card { display: grid; height: 100%; overflow: hidden; border-radius: 24px; background: var(--panel); }
+.gh-invite__words { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.8rem; padding: clamp(1.5rem, 5cqw, 3.5rem); }
+.gh-invite__words > p { max-width: 34em; color: var(--soft); line-height: 1.5; }
+.gh-invite__words > p:first-child { font-weight: 600; color: var(--leaf); }
+.gh-invite h2 { font: 400 clamp(1.7rem, 2.1vw, 2.5rem)/1.14 var(--gh-font-display); letter-spacing: -0.012em; text-wrap: balance; }
+.gh-invite__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 0.5rem; }
+.gh-invite__photo { display: none !important; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+@container (min-width: 560px) {
+  .gh-invite__card { grid-template-columns: 1fr 40%; }
+  .gh-invite__photo { display: block !important; position: relative; min-height: 0; height: 0; min-height: 100%; }
+}
+@container (min-width: 900px) {
+  .gh-invite__card { grid-template-columns: 1fr 34%; min-height: 400px; }
+}
+
+.gh-shelves__none { grid-column: 1 / -1; display: grid; justify-items: center; gap: 0.6rem; max-width: 34rem; margin: 0 auto; padding: 2.5rem 0 1rem; text-align: center; }
+.gh-shelves__wait { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-top: calc(44px + 1rem); }
+.gh-shelves__wait span { aspect-ratio: 1 / 1.4; border-radius: 24px; background: var(--panel); }
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .gh-opps .gh-find { flex-direction: row; align-items: center; }
+  .gh-opps .gh-find .gh-search__fields { flex: 1; grid-template-columns: 1.2fr 1fr 1fr; }
+  .gh-opps .gh-find .gh-search__field { height: 62px; padding: 0 0.9rem; border: 0; }
+  .gh-opps .gh-find .gh-search__field > svg:first-child { display: none; }
+}
+@media (min-width: 640px) {
+  .gh-opps .gh-find .gh-pill { flex: none; width: 62px; min-height: 62px; padding: 0; border-radius: 50%; justify-content: center; }
+  .gh-opps .gh-find .gh-pill__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gh-opps .gh-find .gh-pill__arrow { width: 62px; height: 62px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='8.800' cy='8.800' r='5.800'/%3E%3Cpath d='m13.200 13.200 4 4'/%3E%3C/svg%3E") center / 24px no-repeat; }
+  .gh-opps .gh-find .gh-pill__arrow svg { display: none; }
+}
+
+/*
+ * Phone: laid out like a good shopping app. A short photograph, the search on
+ * its edge, the kinds always in reach, then one feed with two cards across.
+ */
+@media (max-width: 639px) {
+  .gh-opps { --gap: 0.75rem; }
+  .gh-opps-hero { height: auto; min-height: 0; margin: calc(var(--bar) - 84px) 0 0; padding: 3.25rem var(--gut) 0; overflow: visible; border-radius: 0; background: none; gap: 1.75rem; }
+  /* The introduction stays for search engines and screen readers; here the places come first. */
+  .gh-opps-hero__words > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gh-opps-hero__photo { --round: 0px; bottom: 54px; overflow: hidden; }
+  .gh-opps-hero__photo::after { background: linear-gradient(rgba(10, 32, 18, 0.1), rgba(10, 32, 18, 0.5) 60%, rgba(10, 32, 18, 0.4)); }
+  .gh-opps-hero .gh-home__title { font-size: clamp(2rem, 9.2vw, 2.7rem); }
+  .gh-opps .gh-find.gh-find { width: 100%; margin: 0; padding: 0; border-radius: 22px; box-shadow: 0 0 0 1px rgba(23, 56, 46, 0.07), 0 18px 34px -24px rgba(23, 56, 46, 0.5); }
+  .gh-opps .gh-find .gh-search__field + .gh-search__field::before { display: none; }
+
+  .gh-kinds { position: sticky; z-index: 20; top: var(--bar); gap: 0.5rem; margin: 0.75rem 0 0; padding: 0 var(--gut); background: #fbfbf6; box-shadow: inset 0 -1px rgba(23, 56, 46, 0.1); transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  /* The header steps aside on the way down; the kinds take its place. */
+  .gh-opps:has(.gh-nav.is-concealed) .gh-kinds { top: 0; }
+  .gh-kinds__list { flex: 1; gap: 1.2rem; margin: 0 !important; padding: 0 1.5rem 0 0 !important; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent); mask: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent); }
+  .gh-kinds__list button { position: relative; display: flex; align-items: center; gap: 0.45rem; min-width: 0; height: 56px; padding: 0; border-radius: 0; color: var(--soft); font-size: 0.9375rem; }
+  .gh-kinds__list button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; border-radius: 3px 3px 0 0; background: #b98c46; transform: scaleX(0); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .gh-kinds__list button[aria-pressed="true"] { background: none; color: var(--ink); font-weight: 650; }
+  .gh-kinds__list [aria-pressed="true"]::after { transform: none; }
+  .gh-kinds__list svg, .gh-kinds__list [aria-pressed="true"] svg { width: 25px; height: 25px; color: var(--leaf); }
+  .gh-kinds__long { display: none; }
+  .gh-kinds__short { display: inline; }
+  .gh-kinds__filters { position: relative; justify-content: center; width: 44px; min-height: 44px; margin-right: -10px; padding: 0; box-shadow: none; }
+  .gh-kinds__filters > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gh-kinds__filters > svg { width: 23px; height: 23px; }
+  .gh-kinds__filters b { position: absolute; right: 0; top: 0; }
+
+  .gh-shelves { gap: var(--gap); margin-top: 0.75rem; margin-bottom: 3.5rem; scroll-margin-top: calc(var(--bar) + 56px); }
+  .gh-shelves__bar { margin-bottom: -0.35rem !important; }
+  .gh-shelves__title { font-size: 1.375rem; }
+  .gh-shelves__clear { font-size: 0.9375rem; }
+  .gh-shelves__wait { padding-top: 44px; }
+
+  .gh-tile__link { border-radius: 18px; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); -webkit-tap-highlight-color: transparent; }
+  .gh-tile__link:active { transform: scale(0.975); }
+  .gh-tile__photo { aspect-ratio: 1; }
+  .gh-tile__label, .gh-tile__label + .gh-tile__label { left: 9px; top: 9px; padding: 0.22rem 0.6rem; font-size: 0.75rem; line-height: 1.3; }
+  .gh-tile__label + .gh-tile__label { top: 38px; }
+  .gh-shelves:not([data-kind]) .gh-tile__kind { display: block; }
+  .gh-tile__words { padding: 0.75rem 0.75rem 0.85rem; }
+  .gh-tile h3 { display: -webkit-box; overflow: hidden; min-height: 2.44em; font-size: 1.0625rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-wrap: pretty; }
+  .gh-tile__where { overflow: hidden; margin-top: 0.25rem; font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
+  .gh-tile__measures { gap: 0.1rem 0.7rem; }
+  .gh-tile__measures > span { gap: 0.25rem; }
+  .gh-tile__measures svg { width: 18px; height: 18px; }
+  .gh-tile__unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gh-tile__facts { gap: 0.2rem; padding: 0.6rem 0 0; font-size: 0.8125rem; }
+  .gh-tile__price { color: #2f5d3a; font-size: clamp(0.78rem, 3.6vw, 0.9375rem); letter-spacing: -0.012em; }
+  .gh-tile__arrow { display: none; }
+
+  .gh-invite__card { border-radius: 18px; }
+  .gh-opps .gh-invite__photo { display: block !important; order: -1; height: auto; aspect-ratio: 1.35; scale: none; animation: none; object-position: 50% 12%; }
+  .gh-invite__words { padding: 1.5rem 1.35rem 1.6rem; }
+}
+/* An odd feed leaves one place beside the last card: Reece takes it at a card's size. */
+@container (max-width: 260px) {
+  .gh-invite__card { grid-template-rows: auto 1fr; }
+  .gh-opps .gh-invite__photo { aspect-ratio: 1; }
+  .gh-invite__words { justify-content: flex-start; gap: 0.6rem; padding: 0.75rem; }
+  .gh-invite__words > p, .gh-invite__actions .gh-home__link { display: none; }
+  .gh-invite h2 { font-size: 1.0625rem; line-height: 1.22; letter-spacing: -0.005em; }
+  .gh-invite__actions { width: 100%; margin-top: auto; }
+  .gh-home .gh-invite .gh-pill { width: 100%; min-height: 40px; padding: 0 0.25rem; justify-content: center; font-size: clamp(0.72rem, 7.9cqw, 0.875rem); letter-spacing: -0.01em; white-space: nowrap; }
+  .gh-home .gh-invite .gh-pill__arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-tile__photo img, .gh-tile__arrow svg { transition: none; }
+}

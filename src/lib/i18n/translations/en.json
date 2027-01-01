@@ -1,0 +1,837 @@
+{
+  "reeceScenes": {
+    "walk": "Illustration: Reece walks a hill path with an investor and points out the plot he would choose. Then Reece himself appears in a photograph, looking at you.",
+    "mark": "Illustration: Reece plants a Green Hill marker on a hilltop.",
+    "talk": "Illustration: Reece and an investor talking over coffee.",
+    "ride": "Illustration: Reece riding his scooter through the hills.",
+    "greet": "Illustration: Reece walks up and waves.",
+    "meet": "Reece walks up a hill with a folder of papers, waits for the sun at the end of the line, then waves and shows you in",
+    "look": "Illustration: Reece climbs a hill and looks out as the coast of Lombok and a golden sun appear.",
+    "write": "Illustration: Reece sits on a stone in the grass writing field notes, and a leaf lands in the notebook.",
+    "gate": "Illustration: Reece walks up a hill, opens a wooden garden gate and shows you through as the sun rises behind it.",
+    "pause": "Pause animation",
+    "play": "Continue animation",
+    "replay": "Replay animation",
+    "plant": "Illustration: Reece plants a young palm on a hill. It grows as the sun rises, and a visitor comes up to talk in its shade."
+  },
+  "navigation": {
+    "opportunities": "Opportunities",
+    "buying": "Buying in Lombok",
+    "whyLombok": "Why Lombok",
+    "about": "About",
+    "private": "Green Hill Private",
+    "speakWithUs": "Talk to Reece",
+    "menu": "Menu",
+    "close": "Close",
+    "notes": "Notes",
+    "descriptions": {
+      "opportunities": "Land and villas, selected on the ground",
+      "buying": "Ownership, due diligence and the buying process",
+      "whyLombok": "Why Reece chose South Lombok",
+      "private": "Larger land and development, presented privately",
+      "about": "Reece, and how Green Hill began",
+      "notes": "What Reece sees and learns on the ground"
+    }
+  },
+  "hero": {
+    "locationLabel": "South Lombok, Indonesia",
+    "headline": "Not the most listings.|The right ones.",
+    "headlineMobile": "Not the most|listings.|The right ones.",
+    "lead": "Land, villas and private development in South Lombok, visited and selected in person.",
+    "chapters": {
+      "land": "Land",
+      "villas": "Villas",
+      "development": "Development"
+    },
+    "subheadline": "Selected on the ground. Considered for the long term.",
+    "exploreOpportunities": "Explore Opportunities",
+    "search": "Find a place",
+    "speakWithUs": "Speak with Reece",
+    "whatsappMessage": "Hi Reece, I'd like to learn more about Green Hill and the property opportunities in South Lombok.",
+    "founderName": "Reece Green",
+    "founderNote": "I personally visit and select the opportunities we represent."
+  },
+  "properties": {
+    "exampleVilla": "Villa",
+    "notFound": "Property not found",
+    "archive": {
+      "viewAll": "View all",
+      "opportunity": "opportunity",
+      "allShort": "All",
+      "filters": "Filters",
+      "keyword": "Area or keyword",
+      "shelves": {
+        "land": "Land in Lombok",
+        "villa": "Villas in Lombok",
+        "development": "Development land",
+        "private": "Green Hill Private",
+        "other": "More opportunities"
+      },
+      "scrollBack": "Scroll back",
+      "scrollOn": "Scroll on",
+      "eyebrow": "Selected opportunities",
+      "headline": "Selected opportunities in Lombok.",
+      "lead": "A small collection of opportunities selected on the ground across Lombok, presented with the context to help you decide what is worth exploring.",
+      "collectionLabel": "The collection",
+      "collectionHeadline": "A small selection of opportunities, considered on the ground.",
+      "collectionLead": "We don’t aim to show everything. Only opportunities we believe are worth a closer look.",
+      "all": "All Opportunities",
+      "land": "Land",
+      "villas": "Villas",
+      "development": "Development",
+      "private": "Private",
+      "location": "Location",
+      "searchPlaceholder": "Search by area, district, or keyword...",
+      "moreFilters": "More filters",
+      "clearAll": "Clear all",
+      "size": "Size",
+      "sizeMin": "Min m²",
+      "sizeMax": "Max m²",
+      "bedrooms": "Bedrooms",
+      "any": "Any",
+      "allRegions": "All locations",
+      "view": "View opportunity",
+      "cardView": "View",
+      "details": "Details",
+      "readMore": "Read more",
+      "readLess": "Read less",
+      "requestBriefing": "Request briefing",
+      "share": "Share",
+      "copied": "Link copied",
+      "empty": "No opportunities match these criteria.",
+      "clear": "Clear filters",
+      "closeEyebrow": "Not sure what fits?",
+      "closeHeadline": "Tell Reece what you’re looking for.",
+      "closeLead": "Some opportunities are better discussed privately. If you have a location, budget, timeline or investment objective in mind, start a conversation.",
+      "closePrivate": "Green Hill Private",
+      "privateLabel": "Private opportunity",
+      "sampleLabel": "Sample opportunity",
+      "privateNote": "Available by conversation",
+      "talkToReece": "Talk to Reece",
+      "statusAvailable": "Available",
+      "statusSold": "Sold",
+      "statusReserved": "Reserved",
+      "bedroomsWord": "bedrooms",
+      "opportunities": "opportunities",
+      "emptyCollection": "The collection is being curated. Share what you are looking for and Reece will come back to you with what fits.",
+      "emptyCollectionCta": "Share your investor profile",
+      "unavailable": "The collection is temporarily unavailable. Please try again in a moment, or talk to Reece directly.",
+      "retry": "Try again"
+    },
+    "memo": {
+      "selected": "Selected opportunity",
+      "privateOpportunity": "Private opportunity",
+      "theOpportunity": "The opportunity",
+      "whyGreenHill": "Why Green Hill likes it",
+      "location": "Location",
+      "openMap": "Open in Google Maps",
+      "interested": "Interested in this opportunity?",
+      "interestedLead": "Some opportunities are better understood through conversation. Tell Reece what you are looking for and explore whether this opportunity is the right fit.",
+      "exploreOther": "Explore other opportunities",
+      "exploreAll": "Explore all opportunities",
+      "backToCollection": "Back to opportunities",
+      "landSize": "Land size",
+      "type": "Type",
+      "status": "Status",
+      "price": "Price",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "reference": "Reference",
+      "building": "Building area",
+      "year": "Year",
+      "ownership": "Ownership",
+      "factualLand": "{size} of land in {place}.",
+      "factualTyped": "{size} in {place}.",
+      "factualPlace": "An opportunity in {place}.",
+      "notFoundLead": "This record is not in the current collection.",
+      "loading": "Loading",
+      "previous": "Previous photograph",
+      "next": "Next photograph",
+      "viewPhoto": "View photograph",
+      "viewAllPhotos": "View photographs ({count})",
+      "fullView": "View full",
+      "film": "Film",
+      "nearby": "Nearby",
+      "overview": "Overview",
+      "speakWith": "Speak with",
+      "reeceRole": "Founder, Green Hill Lombok",
+      "opportunityTitle": "About this opportunity",
+      "otherOpportunities": "Other opportunities",
+      "otherLead": "More from the collection.",
+      "seeMore": "See more",
+      "whatsappMessage": "Hi Reece, I'm interested in {title}{reference}. I'd like to learn more about the opportunity and discuss the next steps.",
+      "sendEnquiry": "Send an enquiry",
+      "requestMemorandum": "Request investment memorandum",
+      "privateInformation": "Full investment information is available privately through Green Hill.",
+      "whyLookingAtThis": "Why Green Hill is looking at this",
+      "developmentPotential": "Development potential",
+      "conceptsNote": "Concepts only. Any use is subject to zoning, planning, feasibility and independent professional advice.",
+      "priceSource": "Priced at {price}. Converted amounts are approximate.",
+      "priceFrom": "From {price}",
+      "priceRange": "{from} to {to}",
+      "sizeRange": "{from} to {to} m²",
+      "documents": "Documents",
+      "brochure": "Brochure (PDF)",
+      "masterplan": "Masterplan (PDF)",
+      "opensNewTab": "(opens in a new tab)",
+      "roadAccess": "Road access",
+      "utilities": "Utilities",
+      "developer": "Developer / landowner",
+      "unavailableTitle": "Temporarily unavailable",
+      "factsTitle": "The facts",
+      "priceApprox": "{price}, approximate conversion",
+      "shareOpportunity": "Share this opportunity"
+    }
+  },
+  "selected": {
+    "eyebrow": "Selected Opportunities",
+    "headline": "A considered selection|of places with potential.",
+    "lead": "A small selection of land and villas in South Lombok, each one visited and chosen by Reece. We don’t show everything, only what we believe deserves a closer look.",
+    "viewOpportunity": "View opportunity",
+    "viewAll": "View the full collection",
+    "priceOnRequest": "Price on request",
+    "empty": "New opportunities are being selected. Tell Reece what you are looking for in the meantime."
+  },
+  "private": {
+    "eyebrow": "Green Hill Private",
+    "headline": "Some opportunities|are better handled privately.",
+    "lead": "When a requirement is more specific, such as larger land, hospitality, development or a partnership, Green Hill can work with you directly through a discreet, relationship led conversation with Reece.",
+    "cta": "Request a Private Conversation",
+    "journey": "Explore Green Hill Private",
+    "note": "These are enquiry pathways, not a public catalogue of available projects.",
+    "pathways": {
+      "land": {
+        "title": "Private Land",
+        "body": "For specific land requirements or larger land searches."
+      },
+      "hospitality": {
+        "title": "Hospitality",
+        "body": "For hospitality, destination oriented or development minded enquiries."
+      },
+      "development": {
+        "title": "Private Development",
+        "body": "For more complex development or partnership discussions."
+      },
+      "joint": {
+        "title": "Joint Ventures",
+        "body": "For relationship led opportunities where a shared approach is appropriate."
+      }
+    },
+    "page": {
+      "seoTitle": "Green Hill Private | Green Hill Lombok",
+      "seoDescription": "A discreet route for investors, developers and hospitality operators exploring land and development opportunities beyond the public Green Hill collection in South Lombok.",
+      "eyebrow": "Green Hill Private",
+      "headline": "Looking for|something specific?",
+      "lead": "For investors, developers and hospitality operators looking beyond our public collection.|Green Hill Private opens a more direct path to opportunities selected on the ground in Lombok.",
+      "heroAlt": "Evening over the hills and the bay of South Lombok",
+      "heroSpine": "On the ground",
+      "heroCaption": "South Lombok, Selected in person",
+      "talk": "Talk to Reece",
+      "whatsappMessage": "Hi Reece, I'd like to learn more about Green Hill Private and the private opportunities currently being considered.",
+      "explore": "Explore Opportunities",
+      "audience": {
+        "eyebrow": "Who this is for",
+        "title": "A private route|for those looking beyond|the public collection.",
+        "lead": "From first conversation to the right introduction. Explored privately, with clarity at every step.",
+        "step": "Step",
+        "of": "of",
+        "continue": "Continue with Reece",
+        "prev": "Previous audience",
+        "next": "Next audience",
+        "items": {
+          "investors": {
+            "title": "Private Investors",
+            "body": "Selected land and property opportunities considered through direct conversation."
+          },
+          "developers": {
+            "title": "Developers",
+            "body": "Larger sites and development oriented opportunities explored with context."
+          },
+          "hospitality": {
+            "title": "Hospitality",
+            "body": "Opportunities relevant to hospitality and destination oriented projects."
+          },
+          "groups": {
+            "title": "Investment Groups",
+            "body": "Larger or structured opportunities explored privately with family offices and groups."
+          }
+        }
+      },
+      "why": {
+        "eyebrow": "Why private",
+        "title": "Not everything worth exploring|belongs in a public catalogue.",
+        "lead": "Some opportunities are better discussed privately: larger holdings, development context, hospitality concepts, or introductions that are more appropriate to share directly.",
+        "imageAlt": "A visitor shading their eyes to look out over a bay in South Lombok",
+        "plateLabel": "South Lombok, On the ground",
+        "points": {
+          "a": "Larger land holdings and private land searches",
+          "b": "Development and hospitality oriented considerations",
+          "c": "Introductions that benefit from context and timing",
+          "d": "Information more appropriate to share in conversation"
+        }
+      },
+      "opps": {
+        "eyebrow": "Private opportunities",
+        "statement": "Some opportunities are better explored privately.",
+        "empty": "Rather than presenting a public catalogue, tell Reece what you are looking for and explore what may be relevant.",
+        "withListings": "A small number of opportunities are explored through direct conversation rather than public listing.",
+        "withTeasers": "A few larger opportunities are introduced below. Full information is shared privately once Reece understands what you are looking for.",
+        "teasersTitle": "Currently presented privately"
+      },
+      "approach": {
+        "eyebrow": "The approach",
+        "title": "A conversation comes first.",
+        "steps": {
+          "understand": {
+            "title": "Understand",
+            "body": "Tell Reece what you are looking for."
+          },
+          "consider": {
+            "title": "Consider",
+            "body": "Green Hill considers relevant opportunities and context."
+          },
+          "explore": {
+            "title": "Explore",
+            "body": "Relevant information can be shared where appropriate."
+          },
+          "discuss": {
+            "title": "Discuss",
+            "body": "Explore whether the opportunity is worth taking further."
+          }
+        }
+      },
+      "reece": {
+        "eyebrow": "On the ground",
+        "title": "Start with a conversation.",
+        "lead": "Tell Reece where you’re looking, what you’re considering, and what kind of opportunity you’re hoping to find.",
+        "photoAlt": "Reece Green, founder of Green Hill Lombok",
+        "close": "Let’s talk.",
+        "prompts": {
+          "land": "Looking for land?",
+          "hospitality": "Exploring a hospitality project?",
+          "development": "Considering a larger development opportunity?",
+          "brief": "Have a specific location or brief in mind?"
+        }
+      },
+      "form": {
+        "eyebrow": "Private enquiry",
+        "title": "Tell Reece what you’re looking for.",
+        "lead": "Share a little about what you have in mind. Reece can then follow up with what may be relevant."
+      },
+      "final": {
+        "eyebrow": "Green Hill Private",
+        "title": "Let’s start the conversation.",
+        "lead": "Start with a conversation. Tell Reece what you’re looking for and explore what may be relevant.",
+        "explore": "Explore Public Opportunities"
+      }
+    }
+  },
+  "whyLombok": {
+    "page": {
+      "seoTitle": "Why Lombok | Green Hill Lombok",
+      "seoDescription": "An editorial perspective on Lombok and South Lombok: landscape, lifestyle, access and long-term context from Green Hill’s on-the-ground approach.",
+      "eyebrow": "Why Lombok",
+      "headline": "Lombok is more than|a destination.",
+      "lead": "We begin with the land, the people and the process. That is how opportunity becomes clear.",
+      "explore": "Explore Opportunities",
+      "talk": "Talk to Reece",
+      "buying": "Understand Buying in Lombok",
+      "heroAlt": "Hills of South Lombok under a dusk sky",
+      "cardPrev": "Previous image",
+      "cardNext": "Next image",
+      "place": {
+        "eyebrow": "The place",
+        "title": "Look at the landscape first.",
+        "cardTitle": "Look at the landscape",
+        "location": "South Lombok",
+        "expand": "Expand place gallery",
+        "body": "Coastlines, hills and agricultural valleys create settings for both personal use and long-term holding. The character of the place shapes how Green Hill looks at every opportunity.",
+        "imageAlt": "Open land and hills under clear sky in Lombok"
+      },
+      "south": {
+        "eyebrow": "South Lombok",
+        "title": "A landscape of coast, hills and a different pace of life.",
+        "body": "The character of the landscape, from coast and hills to valleys, shapes how we look at opportunities.",
+        "labels": {
+          "land": "Land",
+          "coast": "Coast",
+          "lifestyle": "Lifestyle",
+          "access": "Access"
+        },
+        "imageAlt": "South Lombok hillside overlooking calm ocean light"
+      },
+      "access": {
+        "eyebrow": "Access",
+        "title": "How a place is reached matters.",
+        "cardTitle": "How a place is reached",
+        "expand": "Expand access gallery",
+        "body": "Location and how a place is reached matter when evaluating long-term potential. Context around access is part of understanding an opportunity, not a footnote.",
+        "aside": "Route, setting, context",
+        "imageAlt": "Hillside track and open land approaches in South Lombok"
+      },
+      "pace": {
+        "eyebrow": "A different pace",
+        "title": "Life here has a different rhythm.",
+        "body": "Land, landscape and community sit behind how people want to live and hold property here. The destination character of South Lombok is quieter, outdoor and relational.",
+        "imageAlt": "Farmers working a green field below palm trees in South Lombok"
+      },
+      "longer": {
+        "eyebrow": "The longer view",
+        "title": "Consider the place before considering the opportunity.",
+        "body": "We weigh context and quality over volume. Fewer opportunities, considered carefully. Long-term thinking means looking at land quality, location, surrounding environment and the relationships that make a place workable.",
+        "aside": "Place before opportunity",
+        "imageAlt": "The sea and a green island seen through an opening in the rock"
+      },
+      "ground": {
+        "eyebrow": "From the ground",
+        "title": "Selected on the ground.|Considered for the long term.",
+        "body": "Green Hill does not simply collect listings. Opportunities are visited in person, considered in context, and represented with the clarity to help you decide what is worth exploring.",
+        "note": "I personally visit and select the opportunities we represent.",
+        "attr": "Reece Green, Founder, South Lombok",
+        "imageAlt": "Reece Green, founder of Green Hill Lombok"
+      },
+      "final": {
+        "eyebrow": "Explore",
+        "title": "Now, explore what is actually available.",
+        "lead": "Discover the opportunities Green Hill has selected across Lombok, or start with the questions that shape buying here."
+      },
+      "disclaimer": "This is educational, not legal, tax or investment advice, and no return is guaranteed. Take independent legal, notarial and tax advice before any purchase."
+    }
+  },
+  "trust": {
+    "eyebrow": "Why Lombok",
+    "headline": "A considered approach|to buying in Lombok.",
+    "lead": "Lombok is more than a destination. For us, understanding the land, the people and the process is part of understanding the opportunity.",
+    "placeLabel": "Place",
+    "buyingLabel": "Buying in Lombok",
+    "buyingLead": "Start with the right questions. These pathways introduce essentials to consider, not legal advice.",
+    "explore": "Explore",
+    "cta": "Explore Buying in Lombok",
+    "pageHeadline": "Understanding the process",
+    "pageLead": "Buying land or property in Lombok involves context: ownership structures, due diligence, planning and local relationships. Green Hill helps clients navigate those questions with on-the-ground knowledge.",
+    "disclaimer": "This overview is educational. It is not legal, tax or investment advice. Specific requirements should be discussed with qualified professionals.",
+    "talkCta": "Talk to Reece",
+    "backToWhy": "Back to Why Lombok",
+    "partLabel": "Part",
+    "closeTitle": "Every purchase starts|with a conversation.",
+    "closeBody": "Tell Reece what you have in mind and where you are in the process. The right questions follow from there.",
+    "place": {
+      "south": {
+        "title": "South Lombok",
+        "body": "The character of the landscape, from coast and hills to valleys, shapes how we look at opportunities."
+      },
+      "access": {
+        "title": "Access",
+        "body": "Location and how a place is reached matter when evaluating long-term potential."
+      },
+      "lifestyle": {
+        "title": "Lifestyle",
+        "body": "Land, landscape and community sit behind how people want to live and hold property here."
+      },
+      "perspective": {
+        "title": "Long-term perspective",
+        "body": "We weigh context and quality over volume. Fewer opportunities, considered carefully."
+      }
+    },
+    "buying": {
+      "ownership": {
+        "title": "Ownership & tenure",
+        "body": "Understand the structures and questions to consider when buying in Lombok.",
+        "detail": "Foreign buyers often encounter different ownership and company structures. The right questions depend on your goals, timeline and how you intend to hold the property. Green Hill can help you frame those questions before you proceed."
+      },
+      "dueDiligence": {
+        "title": "Due diligence",
+        "body": "What should be understood before proceeding with an opportunity.",
+        "detail": "Due diligence covers the practical checks that sit behind a considered purchase: title, parties, boundaries and the story of the land. It is about clarity, not speed."
+      },
+      "zoning": {
+        "title": "Zoning & planning",
+        "body": "Why land use, planning and permitted development matter.",
+        "detail": "What can be built, and how, depends on planning context. Understanding zoning and permitted use early helps avoid assumptions about development potential."
+      },
+      "process": {
+        "title": "The buying process",
+        "body": "A clearer view of the steps from initial enquiry to completion.",
+        "detail": "From first conversation to notaries, local relationships and, where relevant, architects and builders. The process is clearer when each step is understood in sequence. Green Hill guides clients through discovery, evaluation and next steps."
+      }
+    }
+  },
+  "final": {
+    "eyebrow": "Talk to Reece",
+    "headline": "Tell us what you’re looking for.|We’ll start from there.",
+    "lead": "Share the area that interests you, the kind of property you have in mind, or simply what you’re considering. Reece can help you see opportunities that may be relevant.",
+    "primaryCta": "Speak with Reece",
+    "secondaryCta": "Explore opportunities",
+    "contactPending": "A direct contact channel will be confirmed shortly. For now, explore opportunities or return to this page once speaking with Reece is live.",
+    "steps": {
+      "start": {
+        "title": "Tell us what you’re looking for",
+        "body": "Area, property type, requirements, or simply an early idea."
+      },
+      "discuss": {
+        "title": "Talk through the possibilities",
+        "body": "Discuss opportunities that may fit what you need."
+      },
+      "explore": {
+        "title": "See what feels right",
+        "body": "Move forward only when the opportunity and process feel right."
+      }
+    },
+    "profileCta": "Or tell Reece about your plans"
+  },
+  "founder": {
+    "eyebrow": "From investor to Green Hill",
+    "headline": "I came to Lombok|looking for opportunities|for myself.",
+    "story1": "I originally came to Lombok looking for opportunities for myself, moving from the UK with my partner and daughter.",
+    "story2": "After buying land in Are Guling and going through the process personally, from finding land and ownership structures to notaries, due diligence, zoning, architects and builders, I began building relationships with local landowners, developers and professionals across South Lombok.",
+    "story3": "Those relationships started opening doors to opportunities that aren’t always publicly marketed. Green Hill grew naturally from there.",
+    "story4": "Today, I personally visit and select the opportunities we represent, from individual building plots and villas to larger land and development opportunities.",
+    "invite": "Come, let me show you the place myself.",
+    "quote": "I’m not interested in having the most listings.|I’m interested in finding the right ones.",
+    "name": "Reece Green",
+    "role": "Founder · Investor · South Lombok",
+    "roleShort": "Founder"
+  },
+  "about": {
+    "page": {
+      "seoTitle": "About Reece | Green Hill Lombok",
+      "seoDescription": "Meet Reece Green, founder of Green Hill Lombok. A personal story of arriving from the UK, buying land in Are Guling, and building a selective, on-the-ground approach to opportunities in South Lombok.",
+      "talk": "Talk to Reece",
+      "explore": "Explore Opportunities",
+      "hero": {
+        "headline": "I came to Lombok looking for|opportunities for myself.",
+        "lead": "Green Hill began with my own search. I moved here from the UK with my partner and daughter, and went through the process of finding land in South Lombok firsthand.",
+        "imageAlt": "Reece Green, founder of Green Hill Lombok",
+        "captionName": "Reece Green",
+        "captionRole": "Founder, South Lombok",
+        "hello": "Hello, I’m Reece."
+      },
+      "story": {
+        "title": "From a personal search|to Green Hill.",
+        "p1": "I originally came to Lombok looking for opportunities for myself, moving from the UK with my partner and daughter.",
+        "p2": "After buying land in Are Guling and going through the process personally, from finding land and ownership structures to notaries, due diligence, zoning, architects and builders, I began building relationships with local landowners, developers and professionals across South Lombok.",
+        "p3": "Those relationships started opening doors to opportunities that aren’t always publicly marketed. Green Hill grew naturally from there.",
+        "pull": "I’m not interested in having the most listings.|I’m interested in finding the right ones.",
+        "imageAlt": "Reece in a linen shirt on a grassy hill above the coast at golden hour",
+        "chapters": {
+          "arrival": "From the UK to Lombok",
+          "land": "Land in Are Guling",
+          "greenhill": "Green Hill"
+        },
+        "rideAlt": "On the road by scooter between the palms and hills of South Lombok"
+      },
+      "place": {
+        "imageAlt": "Clear shallow water and a pale beach on the south coast of Lombok"
+      },
+      "relations": {
+        "title": "Presence creates context.|Relationships open doors.",
+        "body": "Working through the process on the ground, I got to know local landowners, developers and professionals across South Lombok, and opportunities that aren’t always publicly marketed.",
+        "doorNote": "These aren’t a public directory. Each door opens through a conversation with me.",
+        "labels": {
+          "landowners": "Landowners",
+          "developers": "Developers",
+          "notaries": "Notaries",
+          "professionals": "Local professionals"
+        },
+        "cards": {
+          "landowners": "Relationships with local landowners across South Lombok, built through presence on the ground.",
+          "developers": "Connections with developers formed while working through the process locally.",
+          "notaries": "Working relationships shaped by moving through the ownership process.",
+          "professionals": "Local professionals across South Lombok, and doors that aren’t always publicly marketed."
+        },
+        "prefills": {
+          "landowners": "Hi Reece, I'd like to ask about opportunities connected through local landowners in South Lombok.",
+          "developers": "Hi Reece, I'd like to ask about opportunities connected through developers in South Lombok.",
+          "notaries": "Hi Reece, I'd like to ask about the ownership process and related opportunities in South Lombok.",
+          "professionals": "Hi Reece, I'd like to ask about opportunities that open through local professionals in South Lombok."
+        }
+      },
+      "approach": {
+        "title": "A considered|way of working.",
+        "lead": "I visit opportunities in person, select them carefully and consider them for the long term, through relationships built on the ground.",
+        "items": {
+          "ground": {
+            "title": "On the ground",
+            "body": "I visit opportunities in person and consider them in context. I don’t simply collect listings."
+          },
+          "selective": {
+            "title": "Selective",
+            "body": "I’m not after the most listings. What matters to me is finding the right ones."
+          },
+          "relationship": {
+            "title": "Relationship-led",
+            "body": "The relationships I have built locally open doors to opportunities that aren’t always publicly marketed."
+          },
+          "longTerm": {
+            "title": "Long-term",
+            "body": "I select on the ground and think long term, with the clarity to help you decide what is worth exploring."
+          }
+        }
+      },
+      "final": {
+        "title": "The right opportunity usually starts with a conversation.",
+        "lead": "Explore what is available, or talk to me directly."
+      }
+    }
+  },
+  "auth": {
+    "callback": {
+      "verifying": "Verifying your account...",
+      "pleaseWait": "Please wait while we redirect you"
+    }
+  },
+  "footer": {
+    "tagline": "Property and investment opportunities in Lombok, presented with clarity and care.",
+    "brandLine": "Green Hill on Lombok land & investments",
+    "badge": "Selected on the ground",
+    "location": "Lombok, Indonesia",
+    "locationShort": "Lombok · Indonesia",
+    "explore": "Explore",
+    "approach": "Approach",
+    "guide": "Guide",
+    "floatContact": "Contact",
+    "contactHeading": "Contact & place",
+    "exploreOpportunities": "Explore opportunities",
+    "cardChip": "On the ground",
+    "cardTalk": "Talk to Reece",
+    "cardExplore": "Explore",
+    "whatsapp": "WhatsApp",
+    "mapTitle": "Green Hill location on Google Maps",
+    "mapLabel": "Green Hill · Lombok",
+    "mapOpen": "Open map",
+    "dockAria": "Quick contact options",
+    "dockClose": "Close",
+    "dockBrandNote": "Curated land & investments",
+    "dockEmailLabel": "Email",
+    "dockTalkLabel": "Talk to Reece",
+    "dockTalkMeta": "Start a conversation",
+    "slogan": "Green Hill · Curated land & investments",
+    "trustOnGroundTitle": "On the ground",
+    "trustOnGroundBody": "Opportunities visited and selected in person",
+    "trustCuratedTitle": "Curated only",
+    "trustCuratedBody": "A considered selection, not a marketplace catalogue",
+    "trustTalkTitle": "Start with a conversation",
+    "trustTalkBody": "Tell Reece what you’re looking for, with no pressure",
+    "rights": "All rights reserved.",
+    "landOpportunities": "Land Opportunities",
+    "villaOpportunities": "Villa Opportunities",
+    "developmentPlots": "Development Plots",
+    "buyingInLombok": "Buying in Lombok"
+  },
+  "common": {
+    "pager": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {n}",
+      "position": "Page {page} of {pages}",
+      "range": "Showing {from} to {to} of {total}"
+    },
+    "openingPage": "Opening the page",
+    "language": "Language",
+    "currency": "Currency",
+    "notFound": {
+      "title": "This page|isn’t here.",
+      "message": "This page has moved or no longer exists. The homepage is a good place to start again.",
+      "returnHome": "Back to the homepage"
+    }
+  },
+  "notes": {
+    "page": {
+      "seoTitle": "Green Hill Notes | Perspectives from Lombok",
+      "seoDescription": "Observations and perspectives from Green Hill on Lombok, land, property and the process of understanding an opportunity.",
+      "headline": "Perspectives from|the ground.",
+      "lead": "Observations around Lombok, land, property, development and the process of understanding an opportunity.",
+      "featuredEmptyTitle": "Notes from the ground are coming.",
+      "featuredEmptyBody": "Green Hill is preparing carefully considered notes on Lombok, land and what comes next. Until then, explore the place, the approach and the opportunities already selected.",
+      "latestTitle": "A curated|journal.",
+      "latestLead": "Selected observations, written with the same care Green Hill brings to every opportunity.",
+      "emptyBody": "This space will hold Green Hill perspectives on Lombok, land and the questions that shape buying here. No filler. Only what is worth reading.",
+      "readNote": "Read the note",
+      "sampleNote": "Sample note",
+      "topicsTitle": "Continue exploring.",
+      "topics": {
+        "lombok": {
+          "label": "Why Lombok",
+          "body": "Landscape, access and the character of South Lombok."
+        },
+        "buying": {
+          "label": "Buying in Lombok",
+          "body": "Questions to consider before proceeding."
+        },
+        "private": {
+          "label": "Green Hill Private",
+          "body": "A discreet route beyond the public collection."
+        },
+        "opportunities": {
+          "label": "Opportunities",
+          "body": "A considered selection from the ground."
+        },
+        "about": {
+          "label": "About Reece",
+          "body": "The personal story behind Green Hill."
+        }
+      },
+      "perspectiveTitle": "Good opportunities begin with|understanding the context.",
+      "perspectiveBody": "Green Hill observes Lombok from the ground: selective, long-term and discreet. Notes exist to share that context, not to promise outcomes.",
+      "finalTitle": "Have a question|about Lombok?",
+      "finalLead": "Share what you are considering. Reece can help you see what may be relevant.",
+      "talkCta": "Talk to Reece",
+      "exploreCta": "Explore Opportunities",
+      "backToNotes": "Back to Notes",
+      "notFoundTitle": "Note not found",
+      "notFoundLead": "This note is not in the current collection.",
+      "relatedTitle": "Continue reading.",
+      "articleEndTitle": "Explore what is available,|or start a conversation.",
+      "journalImageAlt": "Bougainvillea above a green valley that runs down to the sea in South Lombok",
+      "themesTitle": "What the notes|will cover.",
+      "themes": {
+        "land": {
+          "label": "Land",
+          "body": "Understanding the context before the opportunity."
+        },
+        "lombok": {
+          "label": "Lombok",
+          "body": "A different pace, a different perspective."
+        },
+        "buying": {
+          "label": "Buying",
+          "body": "Questions worth asking before buying in Lombok."
+        },
+        "perspective": {
+          "label": "Perspective",
+          "body": "How Green Hill reads a place over time."
+        }
+      },
+      "minutes": "{n} min read",
+      "inThisNote": "In this note",
+      "writtenBy": "Written by",
+      "publishedOn": "Published",
+      "topicLabel": "Topic",
+      "readingTime": "Reading time",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "topicNames": {
+        "lombok": "Lombok",
+        "land": "Land",
+        "buying": "Buying",
+        "development": "Development",
+        "hospitality": "Hospitality",
+        "perspective": "Perspective"
+      }
+    }
+  },
+  "enquiry": {
+    "page": {
+      "seoTitle": "Talk to Reece · Investor enquiry · Green Hill Lombok",
+      "seoDescription": "Tell Reece your budget, objective and timeframe. Green Hill then suggests the South Lombok opportunities worth considering.",
+      "eyebrow": "Investor enquiry",
+      "title": "Tell Reece what you are looking for.",
+      "lead": "A few details about your budget, objective and timeframe help Reece suggest the two or three opportunities that genuinely fit.",
+      "opportunityTitle": "A briefing on {title}.",
+      "opportunityLead": "This request is for the opportunity shown here. The message is already written for Reece. Edit anything before you send.",
+      "privateEyebrow": "Green Hill Private",
+      "privateTitle": "Request the investment memorandum.",
+      "privateLead": "Full information is shared privately. Tell Reece a little about yourself and your plans so he can follow up with what is relevant.",
+      "direct": "Prefer to talk straight away?",
+      "directLink": "Talk to Reece on WhatsApp"
+    },
+    "form": {
+      "aboutYou": "About you",
+      "yourPlan": "Your plan",
+      "about": "About",
+      "name": "Name",
+      "namePlaceholder": "Your full name",
+      "company": "Company",
+      "companyPlaceholder": "If you invest through a company",
+      "email": "Email",
+      "emailPlaceholder": "name@email.com",
+      "whatsapp": "WhatsApp",
+      "whatsappPlaceholder": "Include country code",
+      "country": "Country",
+      "countryPlaceholder": "Where you are based",
+      "budget": "Budget",
+      "capital": "Capital available",
+      "investorType": "Investor type",
+      "objective": "Main objective",
+      "timeframe": "Timeframe",
+      "interests": "What interests you",
+      "privateInterests": "Areas of interest",
+      "choose": "Choose…",
+      "message": "Message",
+      "messageHint": "Written from this opportunity. Edit anything before you send.",
+      "briefingDraft": "I would like a briefing on {title}{facts}. Please share what is worth knowing before we speak.",
+      "privateBriefingDraft": "I would like the investment memorandum for {title}{facts}.",
+      "messagePlaceholder": "For example: I have around £150,000 to invest in Lombok. Where would you put it?",
+      "privateMessagePlaceholder": "Tell Reece about your plans and the scale you have in mind",
+      "submit": "Send to Reece",
+      "submitPrivate": "Request investment memorandum",
+      "privacy": "Your details go only to Reece and are never shared or published.",
+      "sentWhatsapp": "Thank you. WhatsApp is opening so you can continue the conversation with Reece.",
+      "sentEmail": "Thank you. Your email app is opening with your details for Reece.",
+      "errors": {
+        "name": "Please tell us your name.",
+        "contact": "Add an email address or WhatsApp number.",
+        "email": "Enter a valid email address."
+      }
+    },
+    "options": {
+      "budget": {
+        "under50k": "Under £50k",
+        "50to100k": "£50–100k",
+        "100to250k": "£100–250k",
+        "250to500k": "£250–500k",
+        "500kto1m": "£500k–£1m",
+        "over1m": "£1m+"
+      },
+      "interests": {
+        "land": "Land",
+        "villa": "Villa",
+        "offPlan": "Off-plan",
+        "rentalInvestment": "Rental investment",
+        "landBanking": "Land banking",
+        "development": "Development opportunity",
+        "lifestyle": "Lifestyle / home",
+        "notSure": "Not sure yet"
+      },
+      "objective": {
+        "capitalGrowth": "Capital growth",
+        "rentalIncome": "Rental income",
+        "development": "Development",
+        "lifestyle": "Lifestyle",
+        "combination": "A combination"
+      },
+      "timeframe": {
+        "within3m": "Within 3 months",
+        "3to6m": "3–6 months",
+        "6to12m": "6–12 months",
+        "over12m": "More than 12 months",
+        "exploring": "Just exploring"
+      },
+      "capital": {
+        "100to250k": "USD 100k–250k",
+        "250to500k": "USD 250k–500k",
+        "500kto1m": "USD 500k–1m",
+        "1to5m": "USD 1m–5m",
+        "5to10m": "USD 5m–10m",
+        "over10m": "USD 10m+"
+      },
+      "investorType": {
+        "private": "Private investor",
+        "developer": "Developer",
+        "familyOffice": "Family office",
+        "group": "Investment group",
+        "hospitality": "Hospitality operator",
+        "other": "Other"
+      },
+      "privateInterests": {
+        "landBanking": "Land banking",
+        "development": "Development",
+        "hospitality": "Hospitality",
+        "residential": "Residential development",
+        "jv": "JV opportunities",
+        "other": "Other"
+      }
+    }
+  }
+}

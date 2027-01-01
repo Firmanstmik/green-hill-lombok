@@ -1,0 +1,60 @@
+/* Reece's scenes. The canvas is the picture; the ground in it is the panel's own colour. */
+.gh-reece { position: relative; }
+.gh-reece canvas { display: block; width: 100%; height: 100%; }
+.gh-reece > button { position: absolute; right: 12px; top: 12px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #17382e; cursor: pointer; transition: opacity 0.25s ease; }
+.gh-reece > button::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: rgba(251, 251, 246, 0.86); }
+.gh-reece > button svg { position: relative; width: 17px; height: 17px; }
+@media (hover: hover) {
+  .gh-reece:not(.gh-reece--walk) > button { opacity: 0; }
+  .gh-reece:hover > button, .gh-view:hover > .gh-reece > button, .gh-reece > button:focus-visible { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .gh-reece > button { display: none; } }
+
+.gh-reece--walk { position: absolute; inset: 0; }
+.gh-reece--mark { height: clamp(170px, 17vw, 240px); max-width: 46rem; margin: -1rem auto 1.6rem; }
+.gh-reece--mark > button { top: auto; bottom: 0; }
+/* These stand in front of a photograph, on a hill that belongs to the page. */
+.gh-reece--talk, .gh-reece--ride, .gh-reece--greet { position: absolute; left: -1px; right: -1px; bottom: -1px; }
+.gh-reece--talk { height: 60%; }
+.gh-reece--ride { height: 41%; }
+.gh-reece--greet { height: 100%; }
+/* The hill already ends the photograph; rounded corners below it would leave a hairline. */
+.gh-home .gh-view:has(> :is(.gh-reece--talk, .gh-reece--ride, .gh-reece--greet)) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+/* This photograph stops just inside the hill, so no line of it shows around the edge. */
+.gh-home .gh-view:has(> .gh-reece--greet) > img { inset: 0; height: 97%; clip-path: inset(0 1px); animation: none; }
+
+/* His real face stays beside his name. */
+.gh-welcome__photo figcaption:has(.gh-welcome__face) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.9rem; padding: 0.55rem 1.3rem 0.55rem 0.6rem; }
+.gh-welcome__face { grid-row: span 2; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+.gh-welcome__photo figcaption b { align-self: end; }
+.gh-welcome__photo figcaption span { align-self: start; }
+
+/* While Reece looks at you, his name card opens and he speaks, word by word. */
+.gh-home .gh-welcome__invite { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; max-width: 19rem; font: 400 clamp(1.3rem, 1.7vw, 1.65rem)/1.22 var(--gh-font-display); color: var(--ink); transition: grid-template-rows 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.gh-welcome__photo figcaption .gh-welcome__invite > span { min-height: 0; overflow: hidden; font-size: inherit; color: inherit; }
+.gh-welcome__invite i { display: inline-block; margin-right: 0.24em; font-style: normal; opacity: 0; translate: 0 0.4em; transition: opacity 0.45s ease, translate 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.gh-welcome__invite > span { padding-inline: 0.4rem; }
+[data-speaking] .gh-welcome__invite > span::after { content: ""; display: block; height: 0.6rem; }
+[data-speaking] .gh-welcome__invite { grid-template-rows: 1fr; }
+[data-speaking] .gh-welcome__invite i { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .gh-home .gh-welcome__invite { grid-template-rows: 1fr; }
+  .gh-welcome__invite i { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 1023px) {
+  .gh-reece--ride { height: 62%; }
+}
+@media (max-width: 639px) {
+  .gh-reece--mark { height: 180px; margin-top: -1.4rem; }
+  .gh-reece--ride { height: 56%; }
+  .gh-reece--talk { height: 68%; }
+  .gh-welcome__photo figcaption:has(.gh-welcome__face) { left: 14px; bottom: 14px; max-width: calc(100% - 28px); column-gap: 0.7rem; padding: 0.4rem 0.9rem 0.4rem 0.45rem; }
+  .gh-welcome__photo figcaption b { font-size: 1.2rem; }
+  .gh-welcome__photo figcaption span { font-size: 0.84rem; }
+  .gh-welcome__face { width: 46px; height: 46px; border-radius: 12px; }
+}
+
+/* The hill at the end of Buying in Lombok rises out of the closing panel; placed in gh-buying.css. */
+.gh-reece--meet > button { top: auto; bottom: 8px; }
+.gh-reece--meet canvas { pointer-events: none; }

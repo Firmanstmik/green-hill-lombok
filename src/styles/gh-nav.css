@@ -1,0 +1,162 @@
+/* Navbar: links, their dropdown, and the language and currency panel. */
+.gh-nav--solid { background: rgba(253, 252, 249, 0.86); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
+
+.gh-nav .gh-nav-hero__link,
+.gh-nav .gh-nav-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  font-variation-settings: normal; /* one weight: the row never shifts on hover */
+  letter-spacing: 0.01em;
+  color: #17382e;
+}
+.gh-nav .gh-nav-hero__link:is(:hover, .is-active, .is-open, :focus-visible),
+.gh-nav .gh-nav-bar__link:is(:hover, .is-active, .is-open, :focus-visible) { color: #17382e; font-weight: 500; font-variation-settings: normal; }
+.gh-nav .gh-nav-hero__link span,
+.gh-nav .gh-nav-bar__link span { transform: none; }
+
+/* The wave underline of the hero, drawn from the left. */
+.gh-nav .gh-nav-hero__link::after,
+.gh-nav .gh-nav-bar__link::after {
+  bottom: 3px;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5c20-5 40-5 59-1s39 4 59-1' fill='none' stroke='%23b98c46' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-2px 100% -2px 0);
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gh-nav .gh-nav-hero__link:is(:hover, .is-active, .is-open, :focus-visible)::after,
+.gh-nav .gh-nav-bar__link:is(:hover, .is-active, .is-open, :focus-visible)::after { transform: none; clip-path: inset(-2px 0 -2px 0); }
+
+.gh-nav-chevron { flex: none; width: 9px; height: 6px; overflow: visible; transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.gh-nav-chevron path { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.is-open > .gh-nav-chevron { transform: rotate(180deg); }
+
+/* Bar and phone menu: shared by every page */
+.gh-nav .gh-nav-hero__mobile .gh-nav-logo__img { height: 2.35rem; }
+.gh-nav--hero :is(.gh-nav-hero__end, .gh-nav-hero__mobile) button[aria-label="Language & Currency"] { color: #17382e; }
+.gh-nav--hero :is(.gh-nav-hero__end, .gh-nav-hero__mobile) button[aria-label="Language & Currency"]:hover { color: #17382e; background: rgba(23, 56, 46, 0.07); }
+.gh-nav .gh-nav-cta { gap: 0.6rem; height: 3rem; padding: 0 1.4rem; border: 0; border-radius: 999px; background: #2f5d3a; box-shadow: none; color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.005em; transform: none; transition: background-color 0.3s ease; }
+.gh-nav .gh-nav-cta:hover { background: #24492d; color: #fff; box-shadow: none; transform: none; }
+.gh-nav .gh-nav-cta svg { display: block; width: 18px; height: 18px; transform: none; opacity: 1; }
+@media (max-width: 900px) {
+  .gh-nav-hero, .gh-nav-bar { padding-inline: clamp(1.5rem, 5vw, 4.25rem); }
+  /* The strokes, not their 44px target, meet the right-hand edge of the page. */
+  .gh-nav-menu-btn { margin-right: -0.8rem; }
+}
+@media (max-width: 1023px) {
+  .gh-nav--solid .gh-nav-logo__img { height: 2.35rem; }
+}
+
+/* The panel: clear glass, one soft edge of light, one deep shadow. */
+.gh-glass {
+  z-index: 90;
+  max-width: calc(100vw - 2rem);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 0 0 0.5px rgba(23, 56, 46, 0.16), 0 24px 60px -12px rgba(10, 30, 23, 0.32);
+  color: #17382e;
+  font-family: var(--gh-font-body);
+  outline: none;
+  will-change: transform, opacity;
+}
+
+/* Trigger */
+.gh-nav .gh-locale-trigger, .gh-menu .gh-locale-trigger { gap: 0.45rem; padding: 0 0.85rem; border-radius: 999px; transform: none; }
+.gh-locale-globe { width: 23px; height: 23px; }
+.gh-locale-trigger__code { min-width: 1.35em; font-size: 14px; font-weight: 600; letter-spacing: 0.03em; }
+.gh-nav .gh-locale-trigger { color: #17382e; }
+.gh-locale-trigger:active { transform: scale(0.95); }
+
+/* Language */
+.gh-locale { width: 17.5rem; padding: 7px; }
+.gh-locale ul { position: relative; margin: 0; padding: 0; list-style: none; }
+.gh-locale__thumb { position: absolute; inset: 0 0 auto; height: 48px; border-radius: 17px; background: rgba(23, 56, 46, 0.075); }
+.gh-locale__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  padding: 0 1rem;
+  border-radius: 17px;
+  font-size: 1rem;
+  font-weight: 450;
+  text-align: left;
+  color: #2f4d42;
+  -webkit-tap-highlight-color: transparent;
+}
+.gh-locale__item.is-current { font-weight: 600; color: #17382e; }
+.gh-locale__item > span:first-child { transition: transform 0.25s ease; }
+.gh-locale__item:active > span:first-child { transform: scale(0.97); }
+.gh-locale__wave { width: 32px; flex: none; }
+.gh-locale__wave svg { display: block; width: 100%; height: auto; }
+
+/* Currency: one track, one sliding thumb. */
+.gh-locale__head { margin: 0.75rem 1rem 0.5rem; font-size: 0.8125rem; font-weight: 500; color: #55695f; }
+.gh-locale__units { display: flex; padding: 0; border-radius: 17px; background: rgba(23, 56, 46, 0.075); }
+.gh-locale__units li:not(.gh-locale__unit-thumb) { flex: 1; }
+.gh-locale__unit-thumb { position: absolute; inset: 0 auto 0 0; padding: 3px; }
+.gh-locale__unit-thumb::before { content: ""; display: block; height: 100%; border-radius: 14px; background: #fff; box-shadow: 0 1px 1px rgba(10, 30, 23, 0.08), 0 3px 10px rgba(10, 30, 23, 0.14); }
+.gh-locale__unit { position: relative; width: 100%; height: 44px; font-size: 0.875rem; font-weight: 500; color: #3f5a50; transition: color 0.25s ease; -webkit-tap-highlight-color: transparent; }
+.gh-locale__unit.is-current { font-weight: 600; color: #17382e; }
+
+/* Why Lombok: the bar unrolls into a sheet of the same paper. Its edges are the page's own. */
+.gh-nav:has(.gh-nav-group.is-open) { border-color: transparent; background: #fbfbf6; box-shadow: none; }
+.gh-mega {
+  z-index: 49; /* under the bar it comes from */
+  width: var(--radix-popover-trigger-width);
+  padding: 1.25rem clamp(1.6rem, 5vw, 4.25rem) 2.5rem;
+  border-bottom: 1px solid rgba(23, 56, 46, 0.12);
+  background: #fbfbf6;
+  color: #17382e;
+  font-family: var(--gh-font-body);
+  outline: none;
+}
+.gh-mega--home { padding-inline: clamp(1.25rem, 5vw, 6rem); }
+.gh-mega__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 2rem); margin: 0; padding: 0; list-style: none; }
+.gh-mega__link { display: block; color: inherit; text-decoration: none; }
+.gh-mega__photo { display: block; overflow: hidden; height: clamp(170px, 31vh, 320px); border-radius: 20px; background: #dfe6df; }
+.gh-mega__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+.gh-mega__label { display: block; margin-top: 1.1rem; font: 400 clamp(1.4rem, 1.75vw, 1.8rem)/1.2 var(--gh-font-display); }
+.gh-mega__label > span { position: relative; display: inline-block; padding-bottom: 7px; }
+/* The same wave the bar draws under its links. */
+.gh-mega__label > span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5c20-5 40-5 59-1s39 4 59-1' fill='none' stroke='%23b98c46' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  clip-path: inset(-2px 100% -2px 0);
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gh-mega__desc { display: block; margin-top: 0.3rem; font-size: 1rem; line-height: 1.45; color: #4a6258; }
+.gh-mega__link:is(:hover, :focus-visible) .gh-mega__photo img { transform: scale(1.035); }
+.gh-mega__link:is(:hover, :focus-visible, [aria-current]) .gh-mega__label > span::after { clip-path: inset(-2px 0 -2px 0); }
+.gh-mega__link:focus-visible { outline: 2px solid #b98c46; outline-offset: 6px; border-radius: 20px; }
+
+.gh-glass :is(a, button):focus-visible { outline: 2px solid #b98c46; outline-offset: -2px; }
+
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .gh-nav .gh-nav-hero__link, .gh-nav .gh-nav-bar__link { font-size: 14px; }
+  .gh-nav-hero__links, .gh-nav-bar__links { gap: 1.15rem; }
+  .gh-nav .gh-nav-logo__img { height: 2.9rem; }
+  .gh-nav .gh-locale-globe { display: none; }
+  .gh-nav .gh-nav-cta { padding-inline: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-nav-chevron, .gh-mega__photo img, .gh-mega__label > span::after, .gh-nav .gh-nav-hero__link::after, .gh-nav .gh-nav-bar__link::after { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .gh-glass { background: #fff; }
+}

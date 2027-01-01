@@ -1,0 +1,188 @@
+/*
+ * Green Hill Private. Photographs are cut along the swell of the logo, the
+ * four audiences sit on a board of words and pictures, and the page ends at a
+ * gate that Reece opens.
+ */
+.gh-pv { --deep: #17382e; --settle: cubic-bezier(0.16, 1, 0.3, 1); }
+.gh-pv-shapes { position: absolute; }
+.gh-home.gh-pv main img { filter: saturate(0.8) contrast(0.98) sepia(0.05); }
+
+/* Opening: the button rests in the hollow of the photograph */
+.gh-pv-hero { padding: clamp(1.75rem, 4.4svh, 3.5rem) var(--gut) 0; background: linear-gradient(to bottom, var(--paper), #e9efdc 46%, var(--paper)); }
+.gh-pv-hero__words { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.9rem; text-align: center; }
+.gh-pv-hero .gh-home__title { font-size: clamp(2.7rem, 4.7vw, 5.2rem); line-height: 1.04; }
+.gh-pv-hero__lead { max-width: 37em; color: var(--soft); text-wrap: balance; }
+.gh-pv-hero__view { position: relative; display: grid; justify-items: center; margin-top: clamp(-4.5rem, -4.4vw, -2rem); }
+.gh-pv-hero__view > .gh-pill { position: absolute; z-index: 1; top: calc(clamp(26rem, 41vw, 42rem) * 0.2 - 32px); margin-top: 0.4rem; }
+.gh-pv-hero__photo { width: 100%; height: clamp(26rem, 41vw, 42rem); overflow: hidden; clip-path: url(#gh-pv-wave); }
+.gh-pv-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+
+/* Headline left, the thought behind it right */
+.gh-pv-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1rem clamp(2rem, 6vw, 7rem); align-items: end; margin-bottom: clamp(1.8rem, 3vw, 3rem); }
+.gh-pv-head > p { max-width: 30em; padding-bottom: 0.5rem; color: var(--soft); text-wrap: pretty; }
+
+/* Who it is for */
+.gh-pv-board { --tile: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.8rem, 1.2vw, 1.25rem); }
+.gh-pv-tile { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; min-height: clamp(17.5rem, 22vw, 23rem); }
+.gh-pv-tile:nth-child(n + 3) .gh-pv-tile__words { order: 1; }
+.gh-pv-tile__words { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: clamp(1.2rem, 1.8vw, 1.9rem); border-radius: var(--tile); background: linear-gradient(165deg, #f0f3e6, #dfe7cf); }
+.gh-pv-tile:is(:nth-child(2), :nth-child(3)) .gh-pv-tile__words { background: linear-gradient(165deg, #e6ecd9, #cfdbbd); }
+.gh-pv-tile__words > svg { width: 40px; height: 40px; margin-bottom: auto; color: #2f5d3a; }
+.gh-pv-tile h3 { padding-top: 1rem; font: 400 clamp(1.4rem, 1.75vw, 1.95rem)/1.14 var(--gh-font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.gh-pv-tile p { padding-right: 3.2rem; color: var(--soft); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.gh-pv-tile button { position: absolute; z-index: 1; inset: 0; border: 0; border-radius: var(--tile); background: none; color: #fff; cursor: pointer; }
+.gh-pv-tile button svg { position: absolute; right: auto; left: calc(50% - 0.6rem - 62px); bottom: 18px; width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: #2f5d3a; transition: background-color 0.3s ease, translate 0.5s var(--settle); }
+.gh-pv-tile:nth-child(n + 3) button svg { left: auto; right: 18px; }
+.gh-pv-tile__photo { --round: var(--tile); }
+.gh-pv-tile__photo img { transition: scale 1.4s var(--settle); }
+@media (hover: hover) {
+  .gh-pv-tile:hover .gh-pv-tile__photo img { scale: 1.045; }
+  .gh-pv-tile button:hover svg { background: #24492d; translate: 3px 0; }
+}
+
+/* Why it is quiet: the view comes out of the page, and the reasons lie over it like glass */
+.gh-pv-why__words { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1.1rem; max-width: 52rem; margin-inline: auto; text-align: center; }
+.gh-pv-why__words p { max-width: 38em; color: var(--soft); text-wrap: balance; }
+.gh-pv-why__scene { position: relative; margin: clamp(-4.5rem, -4vw, -2rem) calc(var(--gut) * -1) 0; }
+.gh-pv-why__photo { --rise: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.05) 7%, rgba(0, 0, 0, 0.3) 17%, rgba(0, 0, 0, 0.78) 29%, #000 38%); height: clamp(34rem, 47vw, 50rem); overflow: hidden; clip-path: url(#gh-pv-foot); -webkit-mask-image: var(--rise); mask-image: var(--rise); }
+.gh-pv-why__photo img { width: 100%; height: 100%; object-fit: cover; }
+.gh-pv-points { position: absolute; left: var(--gut); right: var(--gut); bottom: -1.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 76rem; margin-inline: auto !important; padding: clamp(1.3rem, 2vw, 2.1rem) 0 !important; border-radius: 32px; background: linear-gradient(rgba(23, 62, 44, 0.8), rgba(23, 62, 44, 0.97) 62%); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); color: #fff; }
+.gh-pv-points li { display: grid; align-content: start; gap: 0.9rem; padding: 0 clamp(1.1rem, 1.8vw, 1.9rem); font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+.gh-pv-points li + li { box-shadow: -1px 0 0 rgba(255, 255, 255, 0.18); }
+.gh-pv-points svg { width: 34px; height: 34px; color: #dfeac2; }
+
+/* How it goes: four stakes along a rising path, towards the sun */
+.gh-pv-way { position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.8rem, 3.6vw, 4rem); background: #1d4434; color: #fff; }
+.gh-pv-way::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, rgba(23, 56, 46, 0.94) 12%, rgba(29, 70, 50, 0.76)), url("@/assets/greenhill/private/private-leaves.webp") center / cover; }
+.gh-pv-way .gh-home__title { max-width: 13em; color: #fff; }
+.gh-pv-way__path { --high: 11.5rem; position: relative; margin-top: clamp(-5.5rem, -4.5vw, -1rem); }
+.gh-pv-way__path > svg { position: absolute; left: 6px; top: 0; width: calc(100% - 26px); height: var(--high); overflow: visible; fill: none; }
+.gh-pv-way__path path { stroke: #cfe39f; stroke-width: 2; stroke-dasharray: 1 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.gh-pv-way__sun { position: absolute; right: 0; top: calc(var(--high) * 0.07 - 20px); width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #d9a653 0 12px, rgba(217, 166, 83, 0.24) 12.5px); }
+.gh-pv-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gh-pv-steps li { --up: 0.84; position: relative; padding: calc(var(--high) + 1.1rem) clamp(1rem, 2.4vw, 2.6rem) 0 0; }
+.gh-pv-steps li:nth-child(2) { --up: 0.62; }
+.gh-pv-steps li:nth-child(3) { --up: 0.46; }
+.gh-pv-steps li:nth-child(4) { --up: 0.22; }
+.gh-pv-steps li::before { content: ""; position: absolute; left: 6px; top: calc(var(--high) * var(--up)); bottom: calc(100% - var(--high)); width: 1px; background: linear-gradient(rgba(207, 227, 159, 0.8), rgba(207, 227, 159, 0.2)); }
+.gh-pv-steps li::after { content: ""; position: absolute; left: 0; top: calc(var(--high) * var(--up) - 6.5px); width: 13px; height: 13px; border-radius: 50%; background: #cfe39f; box-shadow: 0 0 0 5px rgba(207, 227, 159, 0.2); }
+.gh-pv-steps h3 { font: 400 clamp(1.45rem, 1.8vw, 2rem)/1.15 var(--gh-font-display); }
+.gh-pv-steps p { max-width: 17em; margin-top: 0.5rem; color: rgba(255, 255, 255, 0.82); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+
+.gh-pv-teasers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(0.9rem, 1.4vw, 1.5rem); }
+
+/* The gate, and the conversation behind it */
+.gh-pv { --gate: clamp(19rem, 26vw, 25rem); }
+.gh-pv-enquiry { padding-bottom: clamp(4rem, 7vw, 7rem); }
+.gh-pv .gh-pv-talk { position: relative; display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: clamp(2rem, 4.4vw, 5rem); align-items: start; margin-top: calc(var(--gate) + 1rem); padding: clamp(0.8rem, 1.1vw, 1.2rem); background: var(--deep); color: #fff; animation: none; }
+.gh-pv-talk > .gh-reece--gate { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--gate); }
+.gh-pv-talk > .gh-reece--gate > button { top: auto; bottom: 8px; }
+.gh-pv-talk > .gh-reece--gate canvas { pointer-events: none; }
+.gh-pv-talk__words { position: sticky; top: 7rem; display: grid; justify-items: start; gap: 1.1rem; padding: clamp(1.4rem, 2.8vw, 3rem) 0 clamp(1.4rem, 2.8vw, 3rem) clamp(1rem, 2.4vw, 2.6rem); }
+.gh-pv-talk .gh-home__title { color: #fff; }
+.gh-pv-talk__words > p { max-width: 30em; color: rgba(255, 255, 255, 0.84); text-wrap: pretty; }
+.gh-pv-prompts { justify-self: stretch; margin: 0.6rem 0 0.8rem !important; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.gh-pv-prompts li { border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.gh-pv-prompts button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 62px; padding: 0.7rem 0; border: 0; background: none; color: #fff; font: 400 clamp(1.15rem, 1.4vw, 1.45rem)/1.25 var(--gh-font-display); text-align: left; cursor: pointer; }
+.gh-pv-prompts svg { flex: none; color: #cfe39f; transition: translate 0.5s var(--settle); }
+@media (hover: hover) { .gh-pv-prompts button:hover svg { translate: 5px 0; } .gh-pv-prompts button:hover { color: #dfeac2; } }
+.gh-pv-talk .gh-home__link { color: #fff; }
+
+.gh-pv-form { padding: clamp(1.4rem, 2.6vw, 2.8rem); border-radius: clamp(18px, 2vw, 30px); background: var(--paper); color: var(--ink); }
+.gh-pv-form:focus { outline: none; }
+.gh-pv-form h2 { font: 400 clamp(1.6rem, 2.1vw, 2.3rem)/1.15 var(--gh-font-display); letter-spacing: -0.012em; text-wrap: balance; }
+.gh-pv-form h2 + p { margin: 0.7rem 0 1.6rem; color: var(--soft); font-size: 1rem; text-wrap: pretty; }
+
+@media (max-width: 1199px) {
+  .gh-pv-board { grid-template-columns: minmax(0, 1fr); }
+  .gh-pv-tile:nth-child(n) .gh-pv-tile__words { order: 0; }
+  .gh-pv-tile:nth-child(even) .gh-pv-tile__words { order: 1; }
+  .gh-pv-tile:nth-child(n) button svg { left: calc(50% - 0.6rem - 62px); right: auto; }
+  .gh-pv-tile:nth-child(even) button svg { left: auto; right: 18px; }
+  .gh-pv-points { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.6rem; }
+  .gh-pv-points li:nth-child(3) { box-shadow: none; }
+}
+@media (max-width: 899px) {
+  .gh-pv-head { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .gh-pv-way__path { --high: 8rem; margin-top: 1rem; }
+  .gh-pv .gh-pv-talk { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .gh-pv-talk__words { position: static; }
+}
+
+/* In the hand: pictures reach the edge of the screen, and words share one edge */
+@media (max-width: 767px) {
+  .gh-pv { --gate: clamp(16rem, 72vw, 22rem); }
+  .gh-pv-hero { padding: 1.5rem 0 0; }
+  .gh-pv-hero__words { gap: 0.8rem; padding-inline: var(--gut); }
+  .gh-pv-hero .gh-home__title { font-size: clamp(2.5rem, 11.6vw, 3.4rem); }
+  .gh-pv-hero__view { margin-top: 0.1rem; }
+  .gh-pv-hero__photo { height: auto; aspect-ratio: 0.84; clip-path: url(#gh-pv-wave-phone); }
+  .gh-pv-hero__photo img { object-position: 46% 50%; }
+  .gh-pv-hero__view > .gh-pill { top: 1.5rem; margin: 0; }
+
+  /* The audiences are cards to leaf through: one in the hand, the next one waiting. */
+  .gh-pv-who { timeline-scope: --gh-pv-board; }
+  .gh-pv-board { --tile: 30px; scroll-timeline: --gh-pv-board inline; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(79vw, 21rem); gap: 0.8rem; margin-inline: calc(var(--gut) * -1) !important; padding-inline: var(--gut) !important; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .gh-pv-board::-webkit-scrollbar { display: none; }
+  .gh-pv-board > .gh-pv-tile[data-motion] { translate: none; }
+  .gh-pv-tile { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0; min-height: 0; overflow: hidden; border-radius: var(--tile); background: #e4ebd6; scroll-snap-align: start; }
+  .gh-pv-tile__photo { --round: 0px; order: -1; aspect-ratio: 0.98; clip-path: url(#gh-pv-foot); }
+  .gh-home .gh-pv-tile__photo > img { inset: 0; height: 100%; translate: none; animation: none; }
+  .gh-pv-tile:nth-child(n) .gh-pv-tile__words { order: 0; gap: 0.5rem; padding: 0.7rem 1.4rem 1.6rem; border-radius: 0; background: none; }
+  .gh-pv-tile__words > svg { display: none; }
+  .gh-pv-tile h3 { padding: 0; font-size: 1.7rem; }
+  .gh-pv-tile p { padding-right: 3.6rem; }
+  .gh-pv-tile:nth-child(n) button svg { left: auto; right: 1.2rem; bottom: 1.4rem; }
+  .gh-pv-swipe { display: none; }
+  @supports (animation-timeline: scroll()) {
+    .gh-pv-swipe { display: block; width: 7rem; height: 3px; margin: 1.5rem auto 0; overflow: hidden; border-radius: 9px; background: rgba(23, 56, 46, 0.14); }
+    .gh-pv-swipe b { display: block; width: 25%; height: 100%; border-radius: 9px; background: #2f5d3a; animation: gh-pv-swipe linear both; animation-timeline: --gh-pv-board; }
+  }
+
+  .gh-pv-why__scene { margin-top: -2.5rem; }
+  .gh-pv-why__photo { height: auto; aspect-ratio: 0.88; }
+  .gh-pv-points { position: static; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: none; margin: 0.6rem var(--gut) 0 !important; padding: 0 !important; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink); }
+  .gh-pv-points li { grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 1rem; padding: 1rem 0; }
+  .gh-pv-points li + li, .gh-pv-points li:nth-child(3) { box-shadow: 0 -1px 0 rgba(23, 56, 46, 0.13); }
+  .gh-pv-points svg { width: 52px; height: 52px; padding: 11px; border-radius: 50%; background: #e4ebd6; color: #2f5d3a; }
+
+  /* The path goes down the page here, one stake under the other. */
+  .gh-pv .gh-pv-way { padding: 2.8rem var(--gut); border-radius: 34px; background: #e4ebd6; color: var(--ink); animation: none; }
+  .gh-pv-way::before { content: none; }
+  .gh-pv-way .gh-home__title { color: var(--ink); }
+  .gh-pv-steps p { color: var(--soft); }
+  .gh-pv-way__path { margin-top: 2rem; }
+  .gh-pv-way__path > svg, .gh-pv-way__sun { display: none; }
+  .gh-pv-steps { grid-template-columns: minmax(0, 1fr); }
+  .gh-pv-steps li:nth-child(n) { padding: 0 0 2rem 2.3rem; }
+  .gh-pv-steps li:nth-child(n)::before { left: 6px; top: 1.2rem; bottom: -0.6rem; width: 2px; background: radial-gradient(circle, #4a6f38 1px, transparent 1.3px) 0 0 / 2px 9px; }
+  .gh-pv-steps li:nth-child(n)::after { top: 0.5rem; background: #2f5d3a; box-shadow: 0 0 0 5px rgba(47, 93, 58, 0.16); }
+  .gh-pv-steps li:last-child { padding-bottom: 0; }
+  .gh-pv-steps li:last-child::before { content: none; }
+  .gh-pv-steps li:nth-child(n):last-child::after { left: -3px; width: 19px; height: 19px; background: #d9a653; box-shadow: 0 0 0 6px rgba(217, 166, 83, 0.24); }
+  .gh-pv-steps p { max-width: none; }
+
+  .gh-home.gh-pv main > .gh-pv-enquiry { padding-bottom: 0; }
+  .gh-pv .gh-pv-talk { padding: 0; border-radius: 34px 34px 0 0; }
+  .gh-pv-talk__words { padding: 1.5rem var(--gut) 2.2rem; }
+  .gh-pv-form { padding: 2.6rem var(--gut) 0; border-radius: 34px 34px 0 0; }
+  .gh-pv-teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
+
+@media (min-width: 560px) and (max-width: 767px) {
+  .gh-pv-hero__photo, .gh-pv-why__photo { aspect-ratio: 1.2; }
+  .gh-pv-tile__photo { aspect-ratio: 1.1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gh-pv-hero__photo, .gh-pv-hero__view > .gh-pill { animation: gh-pv-in 1.3s var(--settle) 0.15s both; }
+  .gh-pv-hero__view > .gh-pill { animation-delay: 0.5s; }
+  @supports (animation-timeline: view()) {
+    .gh-pv-hero__photo img { animation: gh-hero-leave linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .gh-pv-why__photo img { scale: 1.1; animation: gh-view-drift linear both; animation-timeline: view(); }
+    .gh-pv-way__path > svg { animation: gh-pv-path linear both; animation-timeline: view(); animation-range: entry 60% cover 52%; }
+  }
+}
+@keyframes gh-pv-swipe { to { translate: 300% 0; } }
+@keyframes gh-pv-in { from { opacity: 0; translate: 0 28px; } }
+@keyframes gh-pv-path { from { clip-path: inset(-20px 100% -20px -10px); } to { clip-path: inset(-20px -10px -20px -10px); } }

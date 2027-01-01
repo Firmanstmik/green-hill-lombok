@@ -1,0 +1,31 @@
+.gh-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: #fbfbf6;
+  animation: gh-curtain-in var(--close) ease-out both;
+}
+.gh-curtain[data-open] { pointer-events: none; animation: gh-curtain-out var(--open) cubic-bezier(0.33, 0, 0.2, 1) both; }
+.gh-curtain__mark { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; height: 100dvh; }
+.gh-curtain__mark img { display: block; width: 176px; height: auto; animation: gh-curtain-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.gh-curtain__line { position: relative; width: 96px; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(207, 157, 76, 0.22); }
+/* Fills to most of its length while the page loads and finishes as the curtain lifts. */
+.gh-curtain__line::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #cf9d4c; transform-origin: left; animation: gh-curtain-fill calc(var(--least) * 1.1) cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+.gh-curtain[data-open] .gh-curtain__line::after { transform: none; animation: none; }
+.gh-curtain__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* In the admin only the page area is covered; the menu stays in reach. */
+.gh-curtain--inside { position: absolute; z-index: 45; }
+.gh-curtain--inside .gh-curtain__mark img { width: 148px; }
+.gh-curtain--inside .gh-curtain__mark { gap: 16px; }
+
+html[data-turning] :is(.gh-home, .gha-content) :is(*, *::before, *::after) { animation-play-state: paused !important; }
+
+@keyframes gh-curtain-in { from { opacity: 0; } }
+@keyframes gh-curtain-out { to { opacity: 0; } }
+@keyframes gh-curtain-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes gh-curtain-fill { from { transform: scaleX(0); } to { transform: scaleX(0.86); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-curtain__mark img, .gh-curtain__line::after { animation: none; }
+}

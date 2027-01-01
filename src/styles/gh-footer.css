@@ -1,0 +1,55 @@
+/* Footer and contact tab, in the shapes and greens of the homepage. */
+.gh-footer { --footer-muted: rgba(23, 56, 46, 0.82); --footer-soft: rgba(23, 56, 46, 0.7); --footer-gold: #4a6f38; --footer-gold-soft: rgba(74, 111, 56, 0.4); --footer-chip: #eaeedf; }
+.gh-footer :is(.gh-footer__eyebrow, .gh-footer__chip-title, .gh-footer__card-badge, .gh-footer__card-place, .gh-footer__card-btn, .gh-footer__map-meta-text, .gh-footer__copy, .gh-footer__baseline-mark, .gh-footer__credit),
+.gh-contact-dock :is(.gh-contact-dock__brand-note, .gh-contact-dock__action-label, .gh-contact-dock__action-meta) { font-family: var(--gh-font-body); letter-spacing: 0; text-transform: none; }
+
+.gh-footer .gh-footer__eyebrow { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: #4a6f38; }
+.gh-footer .gh-footer__col-title { font: 400 1.4rem/1.2 var(--gh-font-display); color: #17382e; }
+.gh-footer :is(.gh-footer__link, .gh-footer__intro, .gh-footer__contact-link, .gh-footer__contact-text) { font-size: 1.0625rem; }
+.gh-footer .gh-footer__chev { display: none; }
+.gh-footer .gh-footer__contact-icon { border-color: transparent; background: #eaeedf; color: #2f5d3a; }
+.gh-footer .gh-footer__chip-title { font-size: 1rem; font-weight: 600; }
+.gh-footer .gh-footer__chip-sub { font-size: 0.9375rem; letter-spacing: 0; }
+
+.gh-footer :is(.gh-footer__card, .gh-footer__map) { border-radius: 28px; box-shadow: none; }
+.gh-footer .gh-footer__card-img { filter: saturate(0.85); }
+.gh-footer .gh-footer__card-badge { left: 16px; top: 16px; padding: 0.4rem 1rem; border-radius: 99px; background: #fbfbf6; color: #17382e; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.gh-footer .gh-footer__card-name { font: 400 1.7rem/1.2 var(--gh-font-display); }
+.gh-footer .gh-footer__card-place { font-size: 1rem; }
+.gh-footer .gh-footer__card-actions { background: #2f5d3a; }
+.gh-footer .gh-footer__card-btn { min-height: 56px; background: none; border-color: rgba(255, 255, 255, 0.2); color: #fff; font-size: 1.0625rem; font-weight: 600; }
+.gh-footer .gh-footer__card-btn:is(:hover, :focus-visible) { background: #24492d; color: #fff; }
+.gh-footer .gh-footer__map-meta-text { font-size: 1rem; font-weight: 600; }
+.gh-footer .gh-footer__map-open { min-height: 44px; padding-inline: 1.2rem; background: #2f5d3a; font-size: 1rem; font-weight: 600; }
+
+.gh-footer .gh-footer__trust { border: 0; border-radius: 28px; background: #eaeedf; box-shadow: none; }
+.gh-footer .gh-footer__trust-icon { border-color: transparent; background: #fff; color: #2f5d3a; }
+.gh-footer .gh-footer__trust-title { font: 400 1.25rem/1.25 var(--gh-font-display); }
+.gh-footer .gh-footer__trust-text { font-size: 1rem; }
+.gh-footer .gh-footer__baseline p { font-size: 0.9375rem; color: rgba(23, 56, 46, 0.74); }
+
+.gh-footer :is(.gh-footer__col-title, .gh-footer__trust-title) { letter-spacing: 0; text-transform: none; }
+.gh-footer .gh-footer__contact-item { align-items: center; }
+.gh-footer .gh-footer__contact-icon { width: 2.5rem; height: 2.5rem; margin-top: 0; padding: 0.5rem; }
+.gh-footer .gh-footer__contact-text { padding-top: 0; }
+.gh-footer .gh-footer__trust-icon { width: 3.25rem; height: 3.25rem; }
+.gh-footer .gh-footer__trust-icon svg { width: 1.8rem; height: 1.8rem; }
+
+/* Contact tab */
+.gh-contact-dock .gh-contact-dock__toggle { min-height: 44px; padding-inline: 1.2rem; border: 0; border-radius: 20px 20px 0 0; background: #2f5d3a; color: #fff; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.gh-contact-dock .gh-contact-dock__toggle:hover { background: #24492d; }
+.gh-contact-dock .gh-contact-dock__action { border-radius: 20px; }
+.gh-contact-dock .gh-contact-dock__action-icon { border-radius: 50%; }
+.gh-contact-dock [href^='mailto'] .gh-contact-dock__action-icon { border-color: transparent; background: #eaeedf; color: #2f5d3a; }
+.gh-contact-dock .gh-contact-dock__action-label { font-size: 1rem; }
+.gh-contact-dock .gh-contact-dock__action-meta { font-size: 0.9375rem; color: rgba(23, 56, 46, 0.76); }
+.gh-contact-dock .gh-contact-dock__action--accent { border-color: transparent; background: #2f5d3a; color: #fff; }
+.gh-contact-dock .gh-contact-dock__action--accent :is(.gh-contact-dock__action-label, .gh-contact-dock__action-meta) { color: #fff; }
+.gh-contact-dock .gh-contact-dock__action--accent .gh-contact-dock__action-icon { border-color: transparent; background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+@media (max-width: 639px) {
+  .gh-footer .gh-footer__brand { align-items: flex-start; text-align: left; }
+  .gh-footer :is(.gh-footer__logo, .gh-footer__eyebrow) { align-self: flex-start; text-align: left; }
+}
+
+/* Icons on the inner pages: forest drawing, gold sun. On gold the sun joins the drawing. */

@@ -1,0 +1,146 @@
+/*
+ * Buying in Lombok, in the homepage's design: the questions as stops along
+ * one dashed line. The logo's sun follows the line while someone reads, each
+ * photograph opens out of its green tab as the sun arrives, and the line
+ * ends with Reece.
+ */
+.gh-by { --settle: cubic-bezier(0.16, 1, 0.3, 1); --tab: 50px; }
+.gh-by-stop:focus { outline: none; }
+
+/* Photograph */
+.gh-by-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: clamp(480px, 70svh, 720px); margin: 6px var(--gut) 0; padding: clamp(2rem, 4vw, 4rem); overflow: hidden; border-radius: 36px; color: #fff; }
+.gh-by-hero__photo { --round: 36px; position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: var(--round); }
+.gh-by-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.gh-by-hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(78deg, rgba(10, 32, 18, 0.8), rgba(10, 32, 18, 0.5) 38%, rgba(10, 32, 18, 0) 72%), linear-gradient(to top, rgba(10, 32, 18, 0.4), rgba(10, 32, 18, 0) 50%); }
+.gh-by-hero__words { display: grid; gap: 1.2rem; max-width: 44rem; }
+.gh-by-hero .gh-home__title { font-size: clamp(2.7rem, 5vw, 5.6rem); line-height: 1.04; color: #fff; }
+.gh-by-hero .gh-home__title .is-leaf { color: #fff; }
+.gh-by-hero__words > p { max-width: 35em; text-wrap: pretty; }
+
+/* The way through */
+.gh-by-lead { max-width: 25em; margin-bottom: clamp(2.5rem, 4vw, 4rem) !important; font: 400 clamp(1.6rem, 2.35vw, 2.6rem)/1.24 var(--gh-font-display); letter-spacing: -0.012em; text-wrap: balance; }
+.gh-by-path { position: relative; }
+.gh-by-line { position: absolute; left: 0; top: 0; overflow: visible; fill: none; pointer-events: none; }
+.gh-by-line path { stroke-linecap: round; stroke-linejoin: round; }
+.gh-by-line :is(.gh-by-line__track, .gh-by-line__ink) { stroke-width: 2; stroke-dasharray: 1 8; }
+.gh-by-line .gh-by-line__arrows { stroke-dasharray: none; }
+.gh-by-line__track { stroke: #bccaac; }
+.gh-by-line__ink { stroke: #4a6f38; }
+.gh-by-sun { display: none; fill: #cf9d4c; }
+.gh-by-sun circle:first-child { opacity: 0.22; }
+[data-live] .gh-by-sun { display: block; }
+
+/* Each card starts three quarters down the one before it, on the other side. */
+.gh-by-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: 1fr; column-gap: 6%; }
+.gh-by-stop { position: relative; display: grid; grid-row: span 4; scroll-margin-top: 7rem; }
+.gh-by-stop:nth-child(odd) { grid-column: 1; margin-right: 4%; }
+.gh-by-stop:nth-child(even) { grid-column: 2; margin-right: 4%; }
+.gh-by-stop:nth-child(4n + 3), .gh-by-stop:nth-child(4n + 4) { margin-right: 0; margin-left: 4%; }
+.gh-by-stop:nth-child(1) { grid-row: 1 / span 4; }
+.gh-by-stop:nth-child(2) { grid-row: 4 / span 4; }
+.gh-by-stop:nth-child(3) { grid-row: 7 / span 4; }
+.gh-by-stop:nth-child(4) { grid-row: 10 / span 4; }
+.gh-by-stop:nth-child(5) { grid-row: 13 / span 4; }
+.gh-by-stop:nth-child(6) { grid-row: 16 / span 4; }
+.gh-by-stop:nth-child(7) { grid-row: 19 / span 4; }
+.gh-by-stop:nth-child(8) { grid-row: 22 / span 4; }
+.gh-by-stop:nth-child(9) { grid-row: 25 / span 4; }
+.gh-by-stop:nth-child(10) { grid-row: 28 / span 4; }
+.gh-by-stop:nth-child(11) { grid-row: 31 / span 4; }
+
+.gh-by-step { display: grid; grid-template-columns: var(--tab) minmax(0, 0.44fr) minmax(0, 1fr); min-height: 22rem; padding: 0.8rem; border-radius: 36px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 56, 46, 0.07); }
+.gh-by-stop:is(:nth-child(4n + 1), :nth-child(4n + 4)) .gh-by-step { background: var(--panel); box-shadow: none; }
+.gh-by-step__tab { position: relative; z-index: 1; display: grid; align-items: end; justify-items: center; padding-bottom: 1.5rem; border-radius: 25px 0 0 25px; background: #2f5d3a; color: #fff; font-weight: 600; line-height: 1; }
+.gh-by-step__tab > span { writing-mode: vertical-rl; rotate: 180deg; }
+.gh-by-step__photo { --round: 0 25px 25px 0; min-height: 100%; }
+.gh-home.gh-by main :is(.gh-by-step__photo, .gh-by-end__photo) img { filter: saturate(0.76) contrast(0.97) sepia(0.05); }
+.gh-by-step__words { display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; padding: 1.25rem clamp(0.9rem, 1.5vw, 1.6rem) 1.25rem clamp(1.3rem, 2vw, 2.2rem); }
+.gh-by-step__words > svg { flex: none; width: 40px; height: 40px; color: #2f5d3a; }
+.gh-by-step h2 { font: 400 clamp(1.55rem, 1.95vw, 2.25rem)/1.14 var(--gh-font-display); letter-spacing: -0.012em; text-wrap: balance; }
+.gh-by-step p { color: var(--soft); font-size: 1rem; line-height: 1.58; text-wrap: pretty; }
+
+/* Before the sun arrives a card shows its tab alone. */
+[data-live] .gh-by-step__tab { transition: border-radius 0.5s ease; }
+[data-live] .gh-by-step__photo { transition: clip-path 1.3s var(--settle) 0.1s; clip-path: inset(0); }
+[data-live] .gh-by-step__photo img { transition: scale 1.9s var(--settle) 0.1s; }
+[data-live] .gh-by-stop:not([data-reached]) .gh-by-step__tab { border-radius: 25px; }
+[data-live] .gh-by-stop:not([data-reached]) .gh-by-step__photo { clip-path: inset(0 100% 0 0); }
+[data-live] .gh-by-stop:not([data-reached]) .gh-by-step__photo img { scale: 1.18; }
+[data-live] .gh-by-stop .gh-by-step .gh-sun { transition: opacity 0.6s ease 0.45s, translate 1.2s var(--settle) 0.45s; }
+[data-live] .gh-by-stop:not([data-reached]) .gh-by-step .gh-sun { opacity: 0; translate: 0 9px; }
+
+/* Where it ends. The panel swells into a hill; the line lands on its crest, where Reece waits.
+   --view, 55% and a quarter are the picture's own measures (the "meet" scene). */
+.gh-by { --view: clamp(18rem, 24vw, 23rem); --wide: 55%; }
+.gh-by-end { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); margin-top: clamp(6.5rem, 9vw, 9rem); padding: clamp(0.8rem, 1.1vw, 1.2rem); background: #17382e; color: #fff; }
+/* It carries the end of the line, so it stays its own size while it arrives. */
+.gh-by .gh-by-end { animation: none; }
+.gh-by-end > .gh-reece--meet { position: absolute; left: 0; bottom: calc(100% - 1px); width: var(--wide); height: var(--view); }
+.gh-by-end__crest { position: absolute; left: calc(var(--wide) * 0.55); bottom: calc(100% + var(--view) * 0.25 + 3px); width: 0; height: 0; }
+.gh-by-sun circle { transition: r 1.4s var(--settle); }
+.gh-by-sun[data-up] circle:first-child { r: 40px; }
+.gh-by-sun[data-up] circle:last-child { r: 22px; }
+.gh-by-end__photo { --round: clamp(18px, 2vw, 30px); min-height: clamp(24rem, 34vw, 33rem); }
+.gh-by-end__words { display: grid; align-content: center; justify-items: start; gap: 1.2rem; padding: clamp(1.5rem, 3.4vw, 3.6rem) 0 clamp(1.5rem, 3.4vw, 3.6rem) clamp(1rem, 2.6vw, 2.8rem); }
+.gh-by-end .gh-home__title { color: #fff; }
+.gh-by-end .gh-home__title .is-leaf { color: #cfe39f; }
+.gh-by-end__words > p { max-width: 30em; color: rgba(255, 255, 255, 0.84); text-wrap: pretty; }
+.gh-by-end .gh-home__actions { margin-top: 0.5rem; }
+.gh-by-end .gh-home__link { color: #fff; }
+.gh-by-legal { max-width: 60rem; margin: 1.75rem auto clamp(3.5rem, 6vw, 6rem) !important; color: var(--soft); font-size: 0.9375rem; text-align: center; text-wrap: balance; }
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .gh-by-step { grid-template-columns: var(--tab) minmax(0, 1fr); grid-template-rows: 11rem 1fr; }
+  .gh-by-step__tab { grid-row: 1 / -1; }
+  .gh-by-step__words { justify-content: flex-start; }
+  .gh-by-step__photo { --round: 0 25px 25px 0; }
+}
+
+/* In the hand: no boxes. Each photograph runs off one side of the screen, its tab stands on
+   the edge of the text, and the line crosses the whole page to the next tab. */
+@media (max-width: 899px) {
+  .gh-by { --tab: 46px; --turn-gap: 6.75rem; }
+  .gh-by-steps { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--turn-gap); }
+  .gh-by .gh-by-stop:nth-child(n) { grid-column: 1; grid-row: auto; margin: 0; background: var(--paper); }
+  .gh-by .gh-by-stop:nth-child(n) .gh-by-step { grid-template-columns: var(--tab) minmax(0, 1fr); min-height: 0; margin-right: calc(var(--gut) * -1); padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .gh-by .gh-by-stop:nth-child(even) .gh-by-step { grid-template-columns: minmax(0, 1fr) var(--tab); margin: 0 0 0 calc(var(--gut) * -1); }
+  .gh-by-step__tab { grid-row: 1; padding-bottom: 1.4rem; border-radius: 28px 0 0 28px; }
+  .gh-by-step__photo { --round: 0px; grid-row: 1; min-height: 0; aspect-ratio: 1.02; }
+  .gh-by-stop:nth-child(even) .gh-by-step__tab { grid-column: 2; border-radius: 0 28px 28px 0; }
+  .gh-by-stop:nth-child(even) .gh-by-step__photo { grid-column: 1; }
+  .gh-by-step__words { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.8rem 1rem; max-width: 40rem; padding: 1.6rem var(--gut) 0 0; }
+  .gh-by-stop:nth-child(even) .gh-by-step__words { padding: 1.6rem 0 0 var(--gut); }
+  .gh-by-step__words > svg { order: 1; width: 38px; height: 38px; }
+  .gh-by-step h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); }
+  .gh-by-step p { order: 2; grid-column: 1 / -1; line-height: 1.62; }
+  [data-live] .gh-by-stop:nth-child(n):not([data-reached]) .gh-by-step__tab { border-radius: 28px; }
+  [data-live] .gh-by-stop:nth-child(even):not([data-reached]) .gh-by-step__photo { clip-path: inset(0 0 0 100%); }
+
+  /* The end is a band of forest from side to side: Reece, what he says, then the view. */
+  .gh-by { --view: clamp(15.5rem, 62vw, 21rem); --wide: 100%; }
+  .gh-by-end { grid-template-columns: minmax(0, 1fr); gap: 0; margin: calc(var(--view) + 4.25rem) calc(var(--gut) * -1) 0; padding: 0; border-radius: 34px; }
+  .gh-by-end__photo { --round: 0 0 34px 34px; min-height: 0; aspect-ratio: 1.12; }
+  .gh-by-end__words { gap: 1rem; padding: 1.5rem var(--gut) 2.5rem; }
+  .gh-by-end > .gh-reece--meet > button { right: 6px; bottom: 0; }
+  .gh-by-end > .gh-reece--meet > button::before { content: none; }
+  .gh-home .gh-by-guide .gh-by-end .gh-home__title { font-size: clamp(1.8rem, 8.1vw, 2.6rem); }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .gh-by-step__photo, .gh-by-end__photo { aspect-ratio: 1.75; }
+}
+@media (max-width: 767px) {
+  .gh-by-hero { height: auto; min-height: min(38rem, 80svh); margin: calc(var(--bar) - 84px) 0 0; padding: 12rem var(--gut) 2.5rem; border-radius: 0; }
+  .gh-by-hero__photo { --round: 0px; }
+  .gh-by-hero__photo img { object-position: 74% 50%; }
+  .gh-by-hero__photo::after { background: linear-gradient(to top, rgba(10, 32, 18, 0.86), rgba(10, 32, 18, 0.64) 38%, rgba(10, 32, 18, 0.12) 68%, rgba(10, 32, 18, 0)); }
+  .gh-by-hero__words { gap: 1rem; }
+  .gh-by-hero .gh-home__title { font-size: clamp(2.5rem, 12vw, 3.6rem); }
+  .gh-by-lead { margin-bottom: 2.5rem !important; font-size: clamp(1.5rem, 6.6vw, 1.9rem); }
+  .gh-by-legal { text-align: left; text-wrap: pretty; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gh-by-hero__photo img { animation: gh-hero-leave linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .gh-by-hero__words { animation: gh-hero-copy linear both; animation-timeline: scroll(root); animation-range: 12svh 66svh; }
+  }
+}

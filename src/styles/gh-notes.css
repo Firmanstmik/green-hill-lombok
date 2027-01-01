@@ -1,0 +1,245 @@
+/*
+ * Green Hill Notes: a lead note resting on the photograph, then the rest along
+ * a vine that grows while someone reads.
+ */
+.gh-nt { --settle: cubic-bezier(0.16, 1, 0.3, 1); --vine: 104px; }
+
+/* Photograph, with room below for the lead note */
+.gh-nt-hero { position: relative; isolation: isolate; display: flex; align-items: center; height: clamp(500px, 74svh, 760px); margin: 6px var(--gut) 0; padding: 0 clamp(2rem, 4vw, 4rem) 7rem; overflow: hidden; border-radius: 36px; color: #fff; }
+.gh-nt-hero__photo { --round: 36px; position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: var(--round); }
+.gh-nt-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.gh-home.gh-nt .gh-nt-hero__photo img { filter: saturate(0.84) brightness(1.16) sepia(0.08); }
+.gh-nt-hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(84deg, rgba(10, 32, 18, 0.8), rgba(10, 32, 18, 0.5) 40%, rgba(10, 32, 18, 0) 76%); }
+.gh-nt-hero__words { display: grid; gap: 1.2rem; max-width: 46rem; }
+.gh-nt-hero .gh-home__title { font-size: clamp(2.7rem, 5vw, 5.6rem); line-height: 1.04; }
+.gh-nt-hero .gh-home__title, .gh-nt-hero .gh-home__title .is-leaf { color: #fff; }
+.gh-nt-hero__words > p { max-width: 34em; text-wrap: pretty; }
+
+/* Words shared by every note */
+.gh-nt-meta { display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; color: var(--soft); font-size: 0.975rem; line-height: 1.45; }
+.gh-nt-meta b { color: var(--leaf); font-weight: 650; }
+.gh-nt :is(h2, h3) a { color: inherit; text-decoration: none; }
+.gh-nt :is(.gh-nt-lead, .gh-nt-row, .gh-nt-card) :is(h2, h3) a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
+.gh-nt .gh-view { background: #dfe5d2; }
+.gh-nt .gh-view > img { transition: scale 1.4s var(--settle); }
+.gh-nt-words { display: grid; align-content: center; gap: 0.75rem; }
+.gh-nt-words h3 { font: 400 clamp(1.6rem, 2.1vw, 2.35rem)/1.16 var(--gh-font-display); letter-spacing: -0.012em; text-wrap: balance; transition: color 0.3s ease; }
+.gh-nt-words p:not(.gh-nt-meta) { color: var(--soft); text-wrap: pretty; }
+
+/* Lead note */
+.gh-nt-lead { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); width: min(100% - 2 * var(--gut) - clamp(2rem, 7vw, 8rem), 82rem); margin: -6.5rem auto 0; padding: clamp(0.8rem, 1vw, 1.1rem); border-radius: 36px; background: #fff; box-shadow: 0 34px 70px -46px rgba(23, 56, 46, 0.5), 0 0 0 1px rgba(23, 56, 46, 0.05); }
+.gh-nt-lead__photo { --round: 25px; min-height: clamp(21rem, 30vw, 29rem); }
+.gh-nt-lead__words { display: grid; align-content: center; justify-items: start; gap: 1.1rem; padding: clamp(1.5rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3.2rem); }
+.gh-nt-lead h2 { font: 400 clamp(1.95rem, 2.9vw, 3.3rem)/1.1 var(--gh-font-display); letter-spacing: -0.016em; text-wrap: balance; transition: color 0.3s ease; }
+.gh-nt-lead__words > p:not(.gh-nt-meta) { color: var(--soft); text-wrap: pretty; }
+.gh-nt-lead .gh-pill { position: relative; z-index: 2; margin-top: 0.5rem; }
+
+/* Along the vine */
+.gh-nt-trail { position: relative; display: grid; gap: clamp(2.4rem, 3.6vw, 3.6rem); padding-left: calc(var(--vine) + clamp(1rem, 2.4vw, 2.6rem)); }
+.gh-nt-trail > ul { display: grid; gap: clamp(2.2rem, 3.4vw, 3.4rem); }
+.gh-nt-head { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1rem clamp(1.6rem, 3vw, 3.2rem); align-items: end; }
+.gh-nt-head > p { color: var(--soft); text-wrap: pretty; }
+.gh-nt-head--plain { margin-bottom: clamp(1.8rem, 2.6vw, 2.6rem); }
+.gh-nt-row { position: relative; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 3.2rem); border-radius: 30px; }
+.gh-nt-row .gh-view { aspect-ratio: 2.1; }
+.gh-nt-vine { position: absolute; left: 0; top: 0; bottom: 0; width: var(--vine); pointer-events: none; }
+.gh-nt-vine svg { position: absolute; left: 0; top: 0; overflow: visible; fill: none; }
+.gh-nt-vine__stem { stroke: #4a6f38; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.gh-nt-vine__stalk { fill: none; stroke: #4a6f38; stroke-width: 1.6; }
+.gh-nt-vine__leaf { fill: #4a6f38; }
+.gh-nt-vine__leaf[data-tone="1"] { fill: #6d8a45; }
+.gh-nt-vine__leaf[data-tone="2"] { fill: #2f5d3a; }
+.gh-nt-vine__veins { fill: none; stroke: #fbfbf6; stroke-opacity: 0.34; stroke-width: 0.9; stroke-linecap: round; }
+.gh-nt-vine[data-live] .gh-nt-vine__stem { stroke-dasharray: 1 1; }
+.gh-nt-vine[data-live] .gh-nt-vine__leaf { transform-origin: 0 0; transition: transform 1.3s var(--settle); }
+.gh-nt-vine[data-live] .gh-nt-vine__leaf:not([data-open]) { transform: rotate(38deg) scale(0); }
+
+/* Earlier notes */
+.gh-nt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.7vw, 1.8rem); }
+.gh-nt-trail + .gh-nt-cards { margin-top: clamp(3.5rem, 5.5vw, 6rem); }
+.gh-nt-card { position: relative; display: grid; grid-template-rows: auto 1fr; padding: 0.7rem; border-radius: 32px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 56, 46, 0.07); }
+.gh-nt-card .gh-view { --round: 24px; aspect-ratio: 1.45; }
+.gh-nt-card .gh-nt-words { align-content: start; gap: 0.65rem; padding: 1.4rem 1rem 1.3rem; }
+.gh-nt-card h3 { font-size: clamp(1.4rem, 1.65vw, 1.8rem); }
+@media (hover: hover) {
+  .gh-nt :is(.gh-nt-row:not(.gh-nt-row--theme), .gh-nt-card, article.gh-nt-lead):hover .gh-view > img { scale: 1.04; }
+  .gh-nt :is(.gh-nt-row:not(.gh-nt-row--theme), .gh-nt-card, article.gh-nt-lead):hover :is(h2, h3) { color: var(--leaf); }
+}
+
+/* How Green Hill looks at it, and where to go next */
+.gh-nt-view { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(2rem, 6vw, 7rem); padding: clamp(2rem, 4.6vw, 5rem); }
+.gh-nt-view { grid-template-rows: auto minmax(0, 1fr); row-gap: 1.5rem; overflow: hidden; --pad: clamp(2rem, 4.6vw, 5rem); }
+.gh-nt-view nav { grid-column: 2; grid-row: 1 / span 2; }
+@media (min-width: 1100px) { .gh-nt-view .gh-nt-more a { padding-block: 1.35rem; } }
+/* Reece writes at the foot of the panel; the hill is its lower edge. */
+.gh-nt-view .gh-reece--write { align-self: end; height: clamp(230px, 19vw, 310px); margin: 0 calc(var(--pad) * -0.6) calc(var(--pad) * -1 - 1px) calc(var(--pad) * -1); }
+.gh-nt-view .gh-reece--write > button { top: auto; bottom: 10px; right: auto; left: 18px; }
+.gh-nt-view__words { display: grid; align-content: start; gap: 1.3rem; }
+.gh-nt-view__words > p { max-width: 30em; color: var(--soft); text-wrap: pretty; }
+.gh-nt-view nav h3 { padding-bottom: 0.9rem; color: var(--leaf); font: 650 1.0625rem/1.3 var(--gh-font-body); }
+.gh-nt-more li { border-top: 1px solid rgba(23, 56, 46, 0.15); }
+.gh-nt-more a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1.2rem; padding: 1.05rem 0; color: inherit; text-decoration: none; }
+.gh-nt-more b { font: 400 1.5rem/1.2 var(--gh-font-display); }
+.gh-nt-more span { grid-row: 2; color: var(--soft); font-size: 1rem; line-height: 1.45; }
+.gh-nt-more svg { grid-row: 1 / span 2; grid-column: 2; color: var(--leaf); transition: translate 0.45s var(--settle); }
+@media (hover: hover) { .gh-nt-more a:hover svg { translate: 6px 0; } }
+
+/* The last view */
+.gh-nt-close { position: relative; isolation: isolate; display: grid; place-items: center; min-height: clamp(30rem, 44vw, 42rem); margin: clamp(4.5rem, 7.5vw, 8rem) var(--gut) clamp(3rem, 5vw, 5rem); padding: 4rem clamp(1.5rem, 5vw, 5rem); color: #fff; text-align: center; }
+.gh-nt-close__photo { --round: 36px; position: absolute !important; z-index: -1; inset: 0; }
+.gh-nt-close__photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(62% 74% at 50% 52%, rgba(10, 32, 18, 0.66), rgba(10, 32, 18, 0.48) 52%, rgba(10, 32, 18, 0.16)); }
+.gh-nt-close__words { display: grid; justify-items: center; gap: 1.2rem; max-width: 46rem; }
+.gh-nt-close .gh-home__title, .gh-nt-close .gh-home__title .is-leaf, .gh-nt-close .gh-home__link { color: #fff; }
+.gh-nt-close__words > p { max-width: 32em; text-wrap: balance; }
+.gh-nt-close .gh-home__actions { justify-content: center; margin-top: 0.5rem; }
+
+/* A note on its own page. The title is as wide as the photograph, with its opening line
+   close beneath it on the same edge. The facts are in the margin before it, the contents after. */
+.gh-nt-note { --cols: minmax(10.5rem, 1fr) var(--vine) minmax(0, 42rem) minmax(13rem, 1fr); --col-gap: clamp(1.2rem, 2vw, 2.4rem); padding: clamp(1.2rem, 1.8vw, 2rem) var(--gut) 0; }
+.gh-nt-note header { display: grid; row-gap: clamp(1.3rem, 2vw, 2rem); justify-items: start; margin-bottom: clamp(2rem, 3vw, 3rem); }
+.gh-nt-back { display: inline-flex; align-items: center; gap: 0.85rem; min-height: 48px; color: var(--ink); font-size: 1.0313rem; font-weight: 600; text-decoration: none; }
+.gh-nt-back > span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--panel); color: #2f5d3a; transition: background 0.35s ease, color 0.35s ease; }
+.gh-nt-back svg { rotate: 180deg; transition: translate 0.45s var(--settle); }
+@media (hover: hover) {
+  .gh-nt-back:hover > span { background: #2f5d3a; color: #fff; }
+  .gh-nt-back:hover svg { translate: -3px 0; }
+}
+.gh-nt-note__title { display: grid; gap: clamp(1rem, 1.3vw, 1.35rem); width: 100%; }
+.gh-nt-note .gh-home__title { font-size: clamp(2.7rem, 4.75vw, 5.9rem); line-height: 1.04; letter-spacing: -0.024em; text-wrap: balance; }
+.gh-nt-note__dek { max-width: 34em; color: var(--soft); font-size: 1.125rem; line-height: 1.55; text-wrap: balance; }
+.gh-nt-note__photo { --round: 36px; aspect-ratio: 2.25; max-height: 82svh; width: 100%; }
+.gh-nt-note__photo > img { object-position: 50% 24%; }
+.gh-nt-read { display: grid; grid-template-columns: var(--cols); column-gap: var(--col-gap); margin-top: clamp(2.8rem, 4.6vw, 4.6rem); }
+.gh-nt-read .gh-nt-vine { position: relative; grid-column: 2; grid-row: 1; width: auto; }
+.gh-nt-facts { grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: calc(var(--bar) + 3rem); display: grid; justify-items: start; gap: 1.6rem; }
+@media (min-width: 1100px) { .gh-nt-note header .gh-nt-meta { display: none; } }
+.gh-nt-facts dl { display: grid; gap: 1.15rem; margin: 0; }
+.gh-nt-facts dt { color: var(--soft); font-size: 0.975rem; line-height: 1.4; }
+.gh-nt-facts dd { margin: 0.1rem 0 0; font: 400 1.3rem/1.25 var(--gh-font-display); font-variant-numeric: lining-nums; }
+.gh-nt-facts button { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 1.15rem 0 0.95rem; border: 0; border-radius: 99px; background: var(--panel); color: var(--leaf); font: 600 1rem/1 var(--gh-font-body); cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+.gh-nt-facts button[data-copied] { background: #2f5d3a; color: #fff; }
+@media (hover: hover) { .gh-nt-facts button:not([data-copied]):hover { background: #dde5cd; } }
+.gh-nt-toc { grid-column: 4; grid-row: 1; align-self: start; position: sticky; top: calc(var(--bar) + 3rem); padding-left: clamp(0.5rem, 2vw, 2.4rem); }
+.gh-nt-toc h2 { margin-bottom: 0.9rem; color: var(--soft); font: 400 0.975rem/1.4 var(--gh-font-body); }
+.gh-nt-toc a { position: relative; display: block; padding: 0.55rem 0 0.55rem 1.7rem; color: var(--soft); font-size: 1.0313rem; line-height: 1.4; text-decoration: none; text-wrap: balance; transition: color 0.35s ease; }
+.gh-nt-toc a svg { position: absolute; left: -0.1rem; top: 0.66rem; color: #4a6f38; transform-origin: 50% 50%; rotate: 110deg; scale: 0; transition: scale 0.7s var(--settle), rotate 0.7s var(--settle); }
+.gh-nt-toc a[aria-current] { color: var(--ink); font-weight: 600; }
+.gh-nt-toc a[aria-current] svg { scale: 1; rotate: 58deg; }
+@media (hover: hover) { .gh-nt-toc a:hover { color: var(--leaf); } }
+.gh-nt-note__body { grid-column: 3; grid-row: 1; display: grid; align-content: start; gap: clamp(2.2rem, 3vw, 3rem); font-size: clamp(1.0938rem, 1.2vw, 1.2rem); line-height: 1.75; }
+.gh-nt-note__body section { scroll-margin-top: calc(var(--bar) + 2.5rem); outline: none; }
+.gh-nt-note__body > section:first-child > p:first-of-type::first-letter { float: left; margin: 0.08em 0.1em 0 0; color: var(--leaf); font: 400 3.9em/0.8 var(--gh-font-display); }
+.gh-nt-note__body section { display: grid; gap: 1.15rem; }
+.gh-nt-note__body h2 { font: 400 clamp(1.65rem, 2.1vw, 2.2rem)/1.2 var(--gh-font-display); letter-spacing: -0.012em; text-wrap: balance; }
+.gh-nt-note__body p { text-wrap: pretty; }
+.gh-nt-note__body blockquote { margin: 0.6rem 0 1.4rem !important; color: var(--leaf); font: 400 clamp(1.7rem, 2.6vw, 2.6rem)/1.24 var(--gh-font-display); letter-spacing: -0.014em; text-wrap: balance; }
+.gh-nt-note__body figure img { width: 100%; height: auto; margin-top: 0.6rem; border-radius: 30px; }
+.gh-nt-note__body figcaption { margin-top: 0.7rem; color: var(--soft); font-size: 0.975rem; }
+.gh-nt-note.gh-nt-missing { min-height: 70svh; }
+.gh-nt-missing header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+
+@media (max-width: 1099px) {
+  .gh-nt { --vine: 72px; }
+  .gh-nt-row, .gh-nt-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .gh-nt-row .gh-view { aspect-ratio: 1.5; }
+  .gh-nt-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 2.5rem; }
+  .gh-nt-view nav { grid-column: auto; grid-row: auto; }
+  /* No margins to stand in: the facts go under the title, and the link to share ends the text. */
+  .gh-nt-note { --cols: var(--vine) minmax(0, 1fr); padding-top: 2.75rem; }
+  .gh-nt-read .gh-nt-vine { grid-column: 1; }
+  .gh-nt-note__body { grid-column: 2; }
+  .gh-nt-toc, .gh-nt-facts dl { display: none; }
+  .gh-nt-facts { position: static; grid-column: 2; grid-row: 2; margin-top: 2.4rem; }
+  .gh-nt-view .gh-reece--write { height: 250px; margin-right: calc(var(--pad) * -1); }
+}
+
+/* In the hand: no boxes. The lead is a sheet drawn up over the photograph, the vine keeps the
+   left side and every photograph beside it runs off the right of the screen. */
+@media (max-width: 767px) {
+  .gh-nt { --vine: 34px; }
+  .gh-nt-hero { align-items: flex-end; height: auto; min-height: min(36rem, 76svh); margin: calc(var(--bar) - 84px) 0 0; padding: 11rem var(--gut) 5rem; border-radius: 0; }
+  .gh-nt-hero__photo { --round: 0px; }
+  .gh-nt-hero__photo::after { background: linear-gradient(to top, rgba(10, 32, 18, 0.84), rgba(10, 32, 18, 0.58) 42%, rgba(10, 32, 18, 0.14) 72%, rgba(10, 32, 18, 0.06)); }
+  .gh-nt-hero__words { gap: 1rem; }
+  .gh-nt-hero .gh-home__title { font-size: clamp(2.5rem, 12vw, 3.6rem); }
+
+  .gh-nt-lead { display: flex; flex-direction: column; width: auto; margin: -34px 0 0; padding: 0; border-radius: 34px 34px 0 0; background: var(--paper); box-shadow: none; }
+  .gh-nt-lead__words { display: contents; }
+  .gh-nt-lead__words > * { margin-inline: var(--gut) !important; }
+  .gh-nt-lead :is(.gh-nt-meta, h2) { order: -1; }
+  .gh-nt-lead .gh-nt-meta { padding-top: 2.4rem; }
+  .gh-nt-lead h2 { margin-block: 0.7rem 1.5rem !important; font-size: clamp(2rem, 9vw, 2.8rem); }
+  section.gh-nt-lead h2 { padding-top: 2.4rem; }
+  .gh-nt-lead__photo { --round: 0px; flex: none; min-height: 0; aspect-ratio: 1.16; }
+  .gh-nt-lead__words > p:not(.gh-nt-meta) { margin-top: 1.5rem; }
+  .gh-nt-lead .gh-pill { align-self: flex-start; margin-top: 1.4rem; }
+
+  .gh-nt-list { padding-left: calc(var(--gut) * 0.45); }
+  .gh-nt-trail { gap: 2.25rem; padding-left: calc(var(--vine) + 0.75rem); }
+  .gh-nt-trail > ul { gap: 3.25rem; }
+  .gh-nt-row, .gh-nt-head { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .gh-nt-row .gh-view { --round: 28px 0 0 28px; aspect-ratio: 1.28; margin-right: calc(var(--gut) * -1); }
+  .gh-nt-words { gap: 0.55rem; }
+  .gh-nt-words h3 { font-size: clamp(1.55rem, 6.8vw, 2rem); }
+
+  /* Earlier notes: one row of tall photographs, moved with the thumb. */
+  .gh-home.gh-nt .gh-nt-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 19rem); gap: 0.9rem; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .gh-nt-cards::-webkit-scrollbar { display: none; }
+  /* A row that moves sideways must not have anything below or above it to scroll to. */
+  .gh-home.gh-nt .gh-nt-cards > .gh-nt-card[data-motion] { translate: none; }
+  .gh-home.gh-nt .gh-nt-cards .gh-view > img { inset: 0; height: 100%; translate: none; animation: none; }
+  .gh-home.gh-nt .gh-nt-list .gh-nt-cards { margin-left: calc(var(--gut) * -0.45); }
+  .gh-home.gh-nt .gh-nt-trail + .gh-nt-cards { margin-top: 4rem; }
+  .gh-nt-card { scroll-snap-align: start; padding: 0; border-radius: 28px; background: none; box-shadow: none; }
+  .gh-nt-card .gh-view { --round: 28px; aspect-ratio: 0.86; }
+  .gh-nt-card .gh-nt-words { gap: 0.45rem; padding: 1.1rem 0.25rem 0; }
+  .gh-nt-card .gh-nt-words h3 { font-size: 1.5rem; }
+  .gh-nt-card .gh-nt-words p:not(.gh-nt-meta) { display: none; }
+
+  .gh-home .gh-nt-view.gh-home__panel { --pad: var(--gut); padding: 3rem var(--gut) 0; border-radius: 34px; }
+  .gh-nt-view .gh-reece--write { height: 232px; margin-bottom: -1px; }
+  .gh-nt-close { place-items: end start; min-height: min(36rem, 84svh); margin: 4.5rem 0 0; padding: 9rem var(--gut) 3rem; text-align: left; }
+  .gh-nt-close__photo { --round: 34px 34px 0 0; }
+  .gh-nt-close__photo::after { background: linear-gradient(to top, rgba(10, 32, 18, 0.88), rgba(10, 32, 18, 0.66) 46%, rgba(10, 32, 18, 0.12)); }
+  .gh-nt-close__words { justify-items: start; gap: 1rem; }
+  .gh-nt-close__words > p { text-wrap: pretty; }
+  .gh-nt-close .gh-home__actions { justify-content: flex-start; }
+
+  /* The photograph first, then the note as a sheet drawn up over it. */
+  .gh-nt-note { --cols: minmax(0, 1fr); display: flex; flex-direction: column; padding-top: 2.5rem; }
+  .gh-nt-note:has(> .gh-nt-note__photo) { padding-top: 0; }
+  .gh-nt-note__photo { --round: 0px; order: -1; flex: none; width: auto; height: min(52svh, 26rem); aspect-ratio: auto; margin: calc(var(--bar) - 84px) calc(var(--gut) * -1) 0; }
+  .gh-nt-note header { position: relative; z-index: 1; margin-bottom: 0; }
+  .gh-nt-note__title { gap: 0.9rem; }
+  .gh-nt-note__dek { font-size: 1.0625rem; }
+  /* On the photograph, where a thumb looks for it. */
+  .gh-nt-note:has(> .gh-nt-note__photo) .gh-nt-back { position: absolute; left: var(--gut); bottom: calc(100% + 1rem); min-height: 46px; gap: 0.5rem; padding: 0 1.15rem 0 0.3rem; border-radius: 99px; background: rgba(251, 251, 246, 0.94); font-size: 1rem; }
+  .gh-nt-note:has(> .gh-nt-note__photo) .gh-nt-back > span { width: 38px; height: 38px; }
+  .gh-nt-note:has(> .gh-nt-note__photo) header { margin: -34px calc(var(--gut) * -1) 0; padding: 2.3rem var(--gut) 0; border-radius: 34px 34px 0 0; background: var(--paper); }
+  .gh-nt-note .gh-home__title { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.1; }
+  .gh-nt-read { margin-top: 2.4rem; }
+  .gh-nt-read .gh-nt-vine { display: none; }
+  .gh-nt-note__body, .gh-nt-facts { grid-column: 1; }
+  .gh-nt-note header .gh-nt-meta > :not(b) { display: none; }
+  /* Who and when, with the link to share at the thumb's side. */
+  .gh-nt-facts { grid-row: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 0; padding-block: 1.1rem; border-block: 1px solid rgba(23, 56, 46, 0.14); }
+  .gh-nt-facts dl { display: grid; gap: 0.1rem; }
+  .gh-nt-facts :is(dt, .gh-nt-facts__topic) { display: none; }
+  .gh-nt-facts dd { margin: 0; color: var(--soft); font: 400 1rem/1.45 var(--gh-font-body); }
+  .gh-nt-facts div:first-child dd { color: var(--ink); font: 400 1.25rem/1.3 var(--gh-font-display); }
+  .gh-nt-note__body { grid-row: 2; gap: 2.9rem; margin-top: 2.6rem; font-size: 1.0938rem; line-height: 1.74; }
+  .gh-nt-note__body section { gap: 1rem; }
+  .gh-nt-note__body h2 { font-size: clamp(1.7rem, 7.4vw, 2.1rem); line-height: 1.16; }
+  /* The one sentence to remember has the whole width of the screen. */
+  .gh-nt-note__body section > blockquote { margin: 0 calc(var(--gut) * -1) 1.9rem !important; padding: 2.6rem var(--gut) 2.9rem; border-radius: 34px; background: var(--panel); color: var(--ink); font-size: clamp(1.8rem, 8vw, 2.3rem); line-height: 1.2; }
+  .gh-nt-note__body section > blockquote::before { content: ""; display: block; width: 30px; height: 35px; margin-bottom: 1.1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -34 30 35'%3E%3Cpath d='M0 0C-3-5-11-5-14-12C-10-13-8-14-8-17C-7-23-3-27 0-33C3-27 7-23 8-17C8-14 10-13 14-12C11-5 3-5 0 0Z' fill='%234a6f38'/%3E%3Cpath d='M0-2V-27M0-9L-8-12M0-9L8-12M0-16L-4-20M0-16L4-20' fill='none' stroke='%23e9eedd' stroke-opacity='.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; rotate: 32deg; }
+  .gh-nt-note__body figure { margin-inline: calc(var(--gut) * -1); }
+  .gh-nt-note__body figure img { border-radius: 0; }
+  .gh-nt-note__body figcaption { padding-inline: var(--gut); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gh-nt-hero__photo img { animation: gh-hero-leave linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .gh-nt-hero__words { animation: gh-hero-copy linear both; animation-timeline: scroll(root); animation-range: 12svh 66svh; }
+  }
+}

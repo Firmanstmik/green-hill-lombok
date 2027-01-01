@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Secrets — keep .env.example tracked
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local tooling
+*.tsbuildinfo
+
+
+# Supabase CLI link metadata (local only)
+supabase/.temp/
+
+.vercel
+.env*
+
+# Internal working papers (kept on this computer only)
+docs/audits/
+docs/green-hill-legacy-inventory.md

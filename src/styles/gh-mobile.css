@@ -1,0 +1,228 @@
+/*
+ * The homepage in the hand. Three rules: one line for every edge of text,
+ * colour and photographs that run to the sides of the screen, and hairlines
+ * instead of boxes inside boxes. Nothing here applies above 639px.
+ */
+@media (max-width: 639px) {
+  .gh-home { --gut: 1.375rem; --hair: rgba(23, 56, 46, 0.14); font-size: 1rem; }
+  .gh-home main > .gh-home__section { margin-top: 4.25rem; }
+  .gh-home .gh-home__section .gh-home__title { font-size: clamp(2rem, 8.7vw, 2.4rem); line-height: 1.12; text-wrap: balance; }
+  .gh-home .gh-home__from { font-size: 0.95rem; }
+
+  /* Panels are bands of colour, not cards. They keep their text on the page's own line. */
+  .gh-home main > .gh-home__section:has(> .gh-home__panel:only-child) { padding-inline: 0; }
+  .gh-home .gh-home__panel:is(.gh-welcome, .gh-quiet, .gh-buying, .gh-talk) { padding: 1.375rem var(--gut) 2.75rem; border-radius: 34px; }
+  .gh-home .gh-home__panel > :is(.gh-welcome__words, .gh-quiet__words, .gh-talk__words, header) { padding: 0; }
+  .gh-home :is(.gh-welcome, .gh-quiet, .gh-talk) { gap: 2rem; }
+  .gh-home :is(.gh-welcome__words, .gh-quiet__words, .gh-talk__words, .gh-why__words) { gap: 1rem; }
+
+  /* Buttons are as wide as what they say; second choices are plain links. */
+  .gh-home .gh-pill { min-height: 52px; padding: 5px 6px 5px 1.4rem; font-size: 1rem; }
+  .gh-home .gh-pill__arrow { width: 40px; height: 40px; }
+  .gh-home .gh-pill__arrow svg { inset: 9px; }
+  .gh-home :is(.gh-home__actions, .gh-places__all, .gh-buying header) .gh-pill { width: auto; }
+  .gh-home .gh-home__actions { gap: 0.6rem 1.4rem; margin-top: 0.35rem; }
+  .gh-home :is(.gh-home__link, .gh-home__more) { background: none; font-size: 1rem; line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+  /* Hero */
+  .gh-home .gh-hero__frame { padding-inline: var(--gut); }
+  .gh-home .gh-hero__copy > :last-child, .gh-home .gh-hero__cta { width: auto; }
+  .gh-home .gh-home__tag { gap: 0.5rem; font-size: 0.875rem; }
+  .gh-home .gh-home__tag .gh-living { width: 20px; height: 20px; }
+  .gh-home .gh-hero__copy { position: relative; gap: 0.8rem; }
+  .gh-home .gh-hero .gh-hero__copy .gh-home__title { font-size: clamp(2.2rem, 11.3vw, 3.2rem); line-height: 1.08; }
+  /* The shade begins where the words begin, however tall the phone. */
+  .gh-home .gh-hero__copy::before { content: ""; position: absolute; z-index: -1; inset: -9rem calc(var(--gut) * -1) -30rem; background: linear-gradient(rgba(10, 32, 18, 0), rgba(10, 32, 18, 0.3) 4.5rem, rgba(10, 32, 18, 0.56) 9rem, rgba(10, 32, 18, 0.5) 20rem, rgba(10, 32, 18, 0.2) 30rem); pointer-events: none; }
+
+  /* Reece's line is a caption on the photograph, under the main action. */
+  .gh-home .gh-hero__frame { flex-direction: column; align-items: stretch; justify-content: flex-end; }
+  .gh-home .gh-hero__founder { position: relative; inset: auto; display: flex; gap: 0.875rem; width: auto; margin-top: 1.375rem; padding: 1.125rem 0 0; border-top: 1px solid rgba(255, 255, 255, 0.24); border-radius: 0; background: none; color: #fff; }
+  .gh-home .gh-hero__face { width: 52px; height: 60px; align-self: flex-start; border-radius: 16px; }
+  .gh-home .gh-hero__founder blockquote { font-size: 0.9375rem; line-height: 1.4; text-wrap: pretty; }
+  .gh-home .gh-hero__founder a svg { margin-left: -2px; }
+  .gh-home .gh-hero__founder a { min-height: 44px; margin-bottom: -0.6rem; color: #dcebb8; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+  .gh-home .gh-hero__lead { font-size: 1.0625rem; }
+
+  /* Reece's welcome */
+  .gh-home .gh-welcome__photo { --round: 24px; --frame: 5px; aspect-ratio: 1 / 1.08; }
+  .gh-thread { stroke-width: 1.75px; }
+  .gh-home .gh-welcome__seal { top: -10px; left: -8px; width: 66px; height: 66px; padding: 0 12px; border-width: 4px; }
+  .gh-home .gh-welcome blockquote { margin: 0.4rem 0 0.5rem; font-size: 1.3rem; }
+  .gh-home .gh-welcome blockquote span { text-wrap: balance; }
+
+  /* The selection: photograph first, then one line for the price and the way in. */
+  .gh-home .gh-places .gh-home__head { justify-items: start; margin-bottom: 1.6rem; text-align: left; }
+  .gh-home .gh-places .gh-home__head > p { text-wrap: pretty; }
+  .gh-home .gh-places__row { grid-auto-columns: calc(100% - 3.4rem); column-gap: 0.9rem; padding-bottom: 1.6rem; }
+  .gh-home .gh-place { border-radius: 26px; box-shadow: 0 0 0 1px rgba(23, 56, 46, 0.07); }
+  .gh-home .gh-place__photo { aspect-ratio: 1 / 1.02; }
+  .gh-home .gh-place__type { left: 14px; top: 14px; padding: 0.3rem 0.85rem; font-size: 0.875rem; }
+  .gh-home .gh-place__words { position: relative; padding: 1.25rem 1.25rem 1.1rem; }
+  .gh-home .gh-place h3 { font-size: 1.5rem; }
+  .gh-home .gh-place :is(.gh-place__where, li) > svg { width: 20px; height: 20px; }
+  .gh-home .gh-place ul { margin: 0.7rem 0 1rem; font-size: 0.95rem; }
+  .gh-home .gh-place__price { display: flex; align-items: center; min-height: 64px; padding: 0.8rem 4rem 0 0; font-size: 1rem; font-weight: 600; }
+  .gh-home .gh-place .gh-pill { position: absolute; right: 1.25rem; bottom: 1.1rem; width: 48px; min-height: 48px; padding: 0; justify-content: center; border-radius: 50%; box-shadow: none; }
+  .gh-home .gh-place .gh-pill__arrow { width: 48px; height: 48px; background: none; }
+  .gh-home .gh-place .gh-pill__arrow svg { inset: 13px; }
+  .gh-home .gh-place .gh-pill__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .gh-home .gh-places__dots { margin-top: -0.6rem; }
+  .gh-home .gh-places__dots button::before { width: 7px; height: 7px; }
+  .gh-home .gh-places__all { margin-top: 0.2rem; }
+
+  /* Lists: a drawing, a name, a sentence, a hairline. */
+  .gh-home :is(.gh-quiet__paths, .gh-why__place, .gh-buying ul, .gh-talk__steps) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0.4rem !important; }
+  .gh-home :is(.gh-quiet__paths, .gh-why__place, .gh-talk__steps) > li { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 1rem; align-items: start; padding: 1.15rem 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; }
+  .gh-home :is(.gh-quiet__paths, .gh-why__place) svg { grid-row: span 2; width: 46px; height: 46px; margin: 0.15rem 0 0; padding: 8px; }
+  .gh-home__sheet :is(.gh-quiet__paths, .gh-why__place, .gh-talk__steps) li > h3 { margin: 0 0 0.2rem; font-size: 1.3rem; }
+  .gh-home :is(.gh-quiet__paths, .gh-why__place, .gh-talk__steps) li > p { grid-column: 2; line-height: 1.5; }
+
+  /* Green Hill Private: the evening runs to the edges of the band. */
+  .gh-home .gh-quiet { --hair: rgba(255, 255, 255, 0.16); padding-top: 0 !important; overflow: hidden; }
+  .gh-home .gh-quiet__photo { --round: 0px; width: auto; margin-inline: calc(var(--gut) * -1); aspect-ratio: 1 / 0.86; }
+  .gh-home .gh-quiet__words { margin-top: -1rem; }
+  .gh-home .gh-quiet__note { margin-top: -0.8rem !important; padding-top: 1.1rem; border-top: 1px solid var(--hair); font-size: 0.95rem; }
+
+  /* Why Lombok */
+  .gh-home .gh-lombok { gap: 1.6rem; }
+  .gh-home .gh-why__photo { --round: 0px; width: auto; max-height: none; margin-inline: calc(var(--gut) * -1); aspect-ratio: 1 / 1.08; }
+  .gh-home .gh-buying { margin: 1.6rem calc(var(--gut) * -1) 0; padding-top: 2.4rem !important; gap: 1.4rem; }
+  .gh-home .gh-buying h3 { font-size: 1.9rem; }
+  .gh-home .gh-buying ul { order: 0; }
+  .gh-home .gh-buying a:not(.gh-pill) { padding: 1.15rem 3.6rem 1.15rem 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; }
+  .gh-home .gh-buying li b { font-size: 1.3rem; }
+  .gh-home .gh-buying li span { display: block; line-height: 1.5; }
+  .gh-home .gh-buying li i { top: 1.2rem; right: 0; background: rgba(47, 93, 58, 0.1); }
+
+  /* Talk to Reece */
+  .gh-home .gh-talk__photos { grid-template-columns: 1.2fr 1fr; height: 22rem; gap: 0.5rem; }
+  .gh-home .gh-talk__photos .gh-view { --round: 22px; }
+  .gh-home .gh-reece:is(.gh-reece--talk, .gh-reece--ride, .gh-reece--greet) { left: -3px; right: -3px; bottom: -3px; }
+  .gh-home .gh-talk__words .gh-home__actions { flex-direction: column; align-items: flex-start; }
+  .gh-home .gh-talk__steps > li { grid-template-columns: 34px minmax(0, 1fr); column-gap: 0.8rem; }
+  .gh-home .gh-talk__steps i { grid-row: span 2; display: block; width: auto; height: auto; margin-top: 0.1rem; border-radius: 0; background: none; color: #a5762f; font: 400 1.6rem/1 var(--gh-font-display); }
+
+  /* The photograph ends behind the hill, so no sliver of it shows along the lower edge. */
+  .gh-home .gh-view:has(> :is(.gh-reece--talk, .gh-reece--ride, .gh-reece--greet)) > img { inset: 0; height: 97%; animation: none; }
+
+  /* The pause button rests on the hill, clear of the picture. */
+  .gh-reece:is(.gh-reece--talk, .gh-reece--ride, .gh-reece--greet, .gh-reece--mark) > button { top: auto; right: 6px; bottom: 0; }
+  .gh-reece:is(.gh-reece--talk, .gh-reece--ride, .gh-reece--greet, .gh-reece--mark) > button::before { content: none; }
+  .gh-reece--talk > button { color: #cfe39f; }
+  .gh-home .gh-reece--mark { height: 165px; margin: -0.8rem auto 1rem; }
+
+  /* Footer: two quiet columns, contact, the map. The photo card and the two
+     repeated links say what the page has just said, so the phone leaves them out. */
+  .gh-footer.gh-footer { padding-inline: 1.375rem; }
+  .gh-footer .gh-footer__inner { gap: 2.2rem; }
+  .gh-footer .gh-footer__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 1.4rem; }
+  .gh-footer :is(.gh-footer__brand, .gh-footer__contact-col) { grid-column: 1 / -1; }
+  .gh-footer .gh-footer__logo-img { width: auto; height: 84px; }
+  .gh-footer .gh-footer__col-title { margin-bottom: 0.5rem; font-size: 1.25rem; }
+  .gh-footer .gh-footer__list { display: grid; gap: 0; }
+  .gh-footer .gh-footer__link { display: flex; align-items: center; min-height: 42px; padding-block: 0; }
+  .gh-footer .gh-footer__col:nth-child(4) { grid-column: 1 / -1; }
+  .gh-footer .gh-footer__col:nth-child(4) .gh-footer__list { grid-template-columns: 1fr 1fr; column-gap: 1.4rem; }
+  .gh-footer :is(.gh-footer__link, .gh-footer__intro, .gh-footer__contact-link, .gh-footer__contact-text, .gh-footer__eyebrow) { font-size: 1rem; }
+  .gh-footer .gh-footer__contact-item:nth-child(n + 4), .gh-footer .gh-footer__card, .gh-footer .gh-footer__map-pin-wrap { display: none; }
+  .gh-footer .gh-footer__place { grid-template-columns: minmax(0, 1fr); }
+  .gh-footer .gh-footer__map { min-height: 0; aspect-ratio: 4 / 3; border-radius: 24px; }
+  .gh-footer .gh-footer__trust { padding: 0; border-radius: 0; background: none; }
+  .gh-footer .gh-footer__trust-item { padding: 1rem 0; border: 0; border-top: 1px solid rgba(23, 56, 46, 0.14); }
+  .gh-footer .gh-footer__trust-icon { width: 2.875rem; height: 2.875rem; background: #eaeedf; }
+  .gh-footer .gh-footer__trust-icon svg { width: 1.6rem; height: 1.6rem; }
+  .gh-contact-dock .gh-contact-dock__toggle { min-height: 44px; padding-inline: 1rem; border-radius: 18px 18px 0 0; font-size: 0.95rem; }
+
+  /*
+   * One scale for everything that is pressed: 46px for an action, 44px for a
+   * round one, 44px at least for a finger.
+   */
+  .gh-home .gh-pill { gap: 0.8rem; min-height: 46px; padding: 5px 6px 5px 1.25rem; font-size: 0.9375rem; box-shadow: none; }
+  .gh-home .gh-pill--quiet { box-shadow: inset 0 0 0 1px rgba(47, 93, 58, 0.34); }
+  .gh-home .gh-pill__arrow { width: 34px; height: 34px; }
+  .gh-home .gh-pill__arrow svg { inset: 8px; width: 18px; height: 18px; }
+  .gh-home :is(.gh-home__link, .gh-home__more) { min-height: 44px; font-size: 0.9375rem; }
+  .gh-home .gh-home__actions { gap: 0.2rem 1.3rem; }
+
+  .gh-home .gh-story > button { min-height: 56px; font-size: 1.15rem; }
+  .gh-home .gh-story > button i { width: 34px; height: 34px; }
+  .gh-home .gh-story > button i::before, .gh-home .gh-story > button i::after { width: 12px; margin-left: -6px; }
+
+  .gh-home .gh-place .gh-pill { width: 44px; min-height: 44px; padding: 0; bottom: 1.2rem; }
+  .gh-home .gh-place .gh-pill__arrow { width: 44px; height: 44px; }
+  .gh-home .gh-place .gh-pill__arrow svg { inset: 13px; }
+  .gh-home .gh-buying li i { width: 34px; height: 34px; }
+  .gh-home .gh-buying li i svg { width: 18px; height: 18px; }
+
+  /* One button per invitation; the second choice sits beside or below it as a link. */
+  .gh-home .gh-talk__words { gap: 1rem; }
+  .gh-home .gh-talk__words .gh-home__actions { flex-direction: row; align-items: center; }
+  .gh-home .gh-talk__words .gh-home__actions .gh-pill--quiet { min-height: 44px; padding: 0; background: none; box-shadow: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .gh-home .gh-talk__words .gh-home__actions .gh-pill--quiet .gh-pill__arrow { display: none; }
+  .gh-home .gh-talk__words > .gh-home__link { margin-top: -0.9rem; }
+
+  /* Reece's pause button */
+  .gh-reece--walk > button { right: 6px; top: 6px; }
+  .gh-reece--walk > button::before { inset: 6px; }
+  .gh-reece > button svg { width: 14px; height: 14px; }
+
+  /* Footer */
+  .gh-footer .gh-footer__chip { min-height: 46px; padding: 0.3rem 1rem 0.3rem 0.4rem; box-shadow: none; }
+  .gh-footer .gh-footer__chip-mark { width: 34px; height: 34px; }
+  .gh-footer .gh-footer__chip-title { font-size: 0.875rem; line-height: 1.25; }
+  .gh-footer .gh-footer__chip-sub { font-size: 0.8125rem; line-height: 1.25; }
+  .gh-footer .gh-footer__ig { width: 46px; height: 46px; box-shadow: none; }
+  .gh-footer :is(.gh-footer__link, .gh-footer__contact-link, .gh-footer__contact-text) { font-size: 0.9375rem; }
+  .gh-footer .gh-footer__contact-list { gap: 0.2rem; }
+  .gh-footer .gh-footer__contact-icon { width: 2.125rem; height: 2.125rem; padding: 0.45rem; }
+  .gh-footer .gh-footer__contact-item { min-height: 44px; }
+  .gh-footer .gh-footer__contact-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .gh-footer .gh-footer__map-open { min-height: 0; height: 38px; padding: 0 1rem; font-size: 0.875rem; box-shadow: none; }
+  .gh-footer .gh-footer__map-open::after { content: ""; position: absolute; inset: -4px; }
+  .gh-footer .gh-footer__map-meta-text { font-size: 0.875rem; }
+
+  /* Contact tab and its panel: three even lines */
+  .gh-contact-dock .gh-contact-dock__toggle { min-height: 40px; padding-inline: 0.95rem; border-radius: 16px 16px 0 0; font-size: 0.875rem; }
+  .gh-contact-dock .gh-contact-dock__actions { gap: 0; }
+  .gh-contact-dock .gh-contact-dock__action, .gh-contact-dock .gh-contact-dock__action--accent { min-height: 60px; padding: 0.55rem 0; border: 0; border-top: 1px solid rgba(23, 56, 46, 0.14); border-radius: 0; background: none; box-shadow: none; color: #17382e; }
+  .gh-contact-dock .gh-contact-dock__action--accent .gh-contact-dock__action-label { color: #17382e; }
+  .gh-contact-dock .gh-contact-dock__action--accent .gh-contact-dock__action-meta { color: rgba(23, 56, 46, 0.76); }
+  .gh-contact-dock .gh-contact-dock__action--accent .gh-contact-dock__action-icon { background: #2f5d3a; }
+  .gh-contact-dock .gh-contact-dock__action-label { font-size: 0.9375rem; }
+  .gh-contact-dock .gh-contact-dock__action-meta { font-size: 0.875rem; }
+
+  /*
+   * Finding a place: one slim card. Where on the first line with the search
+   * itself, what and how large on the second. It fits in the first screen.
+   */
+  .gh-home .gh-hero__frame { min-height: calc(100svh - var(--bar) - 88px); padding-bottom: 6.25rem; }
+  .gh-home .gh-hero__chapters { bottom: 2.6rem; }
+  .gh-home .gh-search { display: block; width: calc(100% - 2 * var(--gut)); margin-top: -34px; padding: 0; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 56, 46, 0.07), 0 18px 34px -24px rgba(23, 56, 46, 0.5); }
+  .gh-home .gh-search__fields { grid-template-columns: 1fr 1.14fr; border-radius: 24px; background: none; }
+  .gh-home .gh-search__field { height: 50px; gap: 0.5rem; padding: 0 1rem 0 1.125rem; }
+  .gh-home .gh-search__field:first-child { height: 58px; padding-right: 4.4rem; border-radius: 24px 24px 0 0; border-bottom-color: rgba(23, 56, 46, 0.1); }
+  .gh-home .gh-search__field:nth-child(2) { border-radius: 0 0 0 24px; }
+  .gh-home .gh-search__field:last-child { border-radius: 0 0 24px 0; border-left-color: rgba(23, 56, 46, 0.1); }
+  .gh-home .gh-search__field:not(:first-child) { gap: 0.3rem; padding-right: 0.8rem; }
+  .gh-home .gh-search__field:last-child { padding-left: 0.875rem; }
+  .gh-home .gh-search__field > svg:first-child { display: none; }
+  .gh-home .gh-search__field small { font-size: 0.8125rem; line-height: 1.2; }
+  .gh-home .gh-search__field b { font-size: 0.9375rem; line-height: 1.25; }
+  .gh-home .gh-search__caret { width: 10px; height: 7px; opacity: 0.6; }
+  .gh-home .gh-search .gh-pill { position: absolute; right: 7px; top: 7px; width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+  .gh-home .gh-search .gh-pill__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .gh-home .gh-search .gh-pill__arrow { width: 44px; height: 44px; background: none; }
+  .gh-home .gh-search .gh-pill__arrow svg { display: none; }
+  .gh-home .gh-search .gh-pill__arrow::before { content: ""; position: absolute; inset: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='8.600' cy='8.600' r='5.600'/%3E%3Cpath d='m12.900 12.900 4.100 4.100'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+  /* Its list: quiet lines, the chosen one ticked. */
+  .gh-search__list.gh-search__list { min-width: max(12.5rem, var(--radix-popover-trigger-width, 0px)); padding: 6px; border-radius: 22px; }
+  .gh-search__list.gh-search__list button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 0 0.9rem; border-radius: 16px; font-size: 0.9375rem; }
+  .gh-search__list.gh-search__list [aria-current] { background: rgba(47, 93, 58, 0.09) !important; color: #17382e; font-weight: 600; }
+  .gh-search__list.gh-search__list [aria-current]::after { content: ""; flex: none; width: 11px; height: 6px; margin-top: -4px; border: solid #2f5d3a; border-width: 0 0 1.8px 1.8px; transform: rotate(-45deg); }
+}
+
+@media (max-width: 350px) {
+  .gh-home .gh-search__field:not(:first-child) .gh-search__caret { display: none; }
+  .gh-home .gh-search__field b { font-size: 0.875rem; }
+}

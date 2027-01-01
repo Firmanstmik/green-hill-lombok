@@ -1,0 +1,837 @@
+{
+  "reeceScenes": {
+    "walk": "Ilustrasi: Reece berjalan bersama seorang investor di jalur bukit dan menunjuk kavling yang akan ia pilih. Lalu foto Reece sendiri muncul, menatap Anda.",
+    "mark": "Ilustrasi: Reece menancapkan penanda Green Hill di atas bukit.",
+    "talk": "Ilustrasi: Reece dan seorang investor berbincang sambil minum kopi.",
+    "ride": "Ilustrasi: Reece mengendarai skuternya melewati perbukitan.",
+    "greet": "Ilustrasi: Reece datang dan melambaikan tangan.",
+    "meet": "Reece mendaki bukit membawa map dokumen, menunggu matahari di ujung garis, lalu melambai dan mempersilakan Anda",
+    "look": "Ilustrasi: Reece menaiki bukit dan memandang ke depan saat pesisir Lombok dan matahari keemasan muncul.",
+    "write": "Ilustrasi: Reece duduk di atas batu di padang rumput sambil menulis catatan lapangan, lalu sehelai daun jatuh ke bukunya.",
+    "gate": "Ilustrasi: Reece berjalan ke atas bukit, membuka gerbang taman dari kayu, dan mempersilakan Anda masuk saat matahari terbit di baliknya.",
+    "pause": "Jeda animasi",
+    "play": "Lanjutkan animasi",
+    "replay": "Putar ulang animasi",
+    "plant": "Ilustrasi: Reece menanam kelapa muda di bukit. Pohon itu tumbuh saat matahari terbit, lalu seorang tamu datang untuk mengobrol di bawahnya."
+  },
+  "navigation": {
+    "about": "Tentang",
+    "private": "Green Hill Private",
+    "opportunities": "Peluang",
+    "buying": "Membeli di Lombok",
+    "whyLombok": "Mengapa Lombok",
+    "speakWithUs": "Bicara dengan Reece",
+    "menu": "Menu",
+    "close": "Tutup",
+    "notes": "Catatan",
+    "descriptions": {
+      "opportunities": "Lahan dan vila, dipilih langsung di lapangan",
+      "buying": "Kepemilikan, uji tuntas, dan proses pembelian",
+      "whyLombok": "Mengapa Reece memilih Lombok Selatan",
+      "private": "Lahan dan pengembangan besar, disajikan secara privat",
+      "about": "Reece, dan awal mula Green Hill",
+      "notes": "Yang Reece lihat dan pelajari di lapangan"
+    }
+  },
+  "hero": {
+    "search": "Cari properti",
+    "headline": "Bukan listing terbanyak.|Yang tepat.",
+    "headlineMobile": "Bukan listing|terbanyak.|Yang tepat.",
+    "lead": "Tanah, vila, dan pengembangan privat di Lombok Selatan, dikunjungi dan dipilih langsung.",
+    "chapters": {
+      "land": "Tanah",
+      "villas": "Vila",
+      "development": "Pengembangan"
+    },
+    "subheadline": "Dipilih di lapangan. Dipertimbangkan untuk jangka panjang.",
+    "locationLabel": "Lombok Selatan, Indonesia",
+    "speakWithUs": "Berbicara dengan Reece",
+    "whatsappMessage": "Halo Reece, saya ingin mengetahui lebih lanjut tentang Green Hill dan peluang properti di South Lombok.",
+    "founderName": "Reece Green",
+    "founderNote": "Saya secara pribadi mengunjungi dan memilih peluang yang kami wakili.",
+    "exploreOpportunities": "Jelajahi Peluang"
+  },
+  "properties": {
+    "notFound": "Properti tidak ditemukan",
+    "archive": {
+      "viewAll": "Lihat semua",
+      "opportunity": "peluang",
+      "allShort": "Semua",
+      "filters": "Filter",
+      "keyword": "Area atau kata kunci",
+      "shelves": {
+        "land": "Lahan di Lombok",
+        "villa": "Villa di Lombok",
+        "development": "Lahan pengembangan",
+        "private": "Green Hill Private",
+        "other": "Peluang lainnya"
+      },
+      "scrollBack": "Geser ke belakang",
+      "scrollOn": "Geser ke depan",
+      "eyebrow": "Peluang terpilih",
+      "headline": "Peluang terpilih di Lombok.",
+      "lead": "Koleksi kecil peluang yang dipilih langsung di lapangan di Lombok, disajikan dengan konteks agar Anda dapat menilai mana yang layak dijelajahi.",
+      "collectionLabel": "Koleksi",
+      "collectionHeadline": "Seleksi kecil peluang, dipertimbangkan di lapangan.",
+      "collectionLead": "Kami tidak bermaksud menunjukkan semuanya. Hanya peluang yang kami yakini layak dilihat lebih dekat.",
+      "all": "Semua peluang",
+      "land": "Lahan",
+      "villas": "Villa",
+      "development": "Pengembangan",
+      "private": "Privat",
+      "location": "Lokasi",
+      "searchPlaceholder": "Cari kawasan, wilayah, atau kata kunci...",
+      "moreFilters": "Filter lain",
+      "clearAll": "Hapus semua",
+      "size": "Ukuran",
+      "sizeMin": "Min m²",
+      "sizeMax": "Maks m²",
+      "bedrooms": "Kamar",
+      "any": "Semua",
+      "allRegions": "Semua lokasi",
+      "view": "Lihat peluang",
+      "cardView": "Lihat",
+      "details": "Detail",
+      "readMore": "Baca selengkapnya",
+      "readLess": "Tutup cerita",
+      "requestBriefing": "Minta briefing",
+      "share": "Bagikan",
+      "copied": "Tautan disalin",
+      "empty": "Tidak ada peluang yang sesuai dengan kriteria ini.",
+      "clear": "Hapus filter",
+      "closeEyebrow": "Belum yakin yang sesuai?",
+      "closeHeadline": "Ceritakan kepada Reece apa yang Anda cari.",
+      "closeLead": "Beberapa peluang lebih baik dibahas secara pribadi. Jika Anda sudah memiliki lokasi, anggaran, waktu, atau tujuan investasi, mulailah percakapan.",
+      "closePrivate": "Green Hill Private",
+      "privateLabel": "Peluang privat",
+      "sampleLabel": "Contoh peluang",
+      "privateNote": "Tersedia melalui percakapan",
+      "talkToReece": "Bicara dengan Reece",
+      "statusAvailable": "Tersedia",
+      "statusSold": "Terjual",
+      "statusReserved": "Dipesan",
+      "bedroomsWord": "kamar",
+      "opportunities": "peluang",
+      "emptyCollection": "Koleksi sedang dikurasi. Ceritakan apa yang Anda cari dan Reece akan menghubungi Anda dengan yang sesuai.",
+      "emptyCollectionCta": "Bagikan profil investor Anda",
+      "unavailable": "Koleksi sedang tidak dapat dimuat. Silakan coba lagi sebentar lagi, atau hubungi Reece langsung.",
+      "retry": "Coba lagi"
+    },
+    "memo": {
+      "selected": "Peluang terpilih",
+      "privateOpportunity": "Peluang privat",
+      "theOpportunity": "Peluang ini",
+      "whyGreenHill": "Mengapa Green Hill menyukainya",
+      "location": "Lokasi",
+      "openMap": "Buka di Google Maps",
+      "interested": "Tertarik dengan peluang ini?",
+      "interestedLead": "Beberapa peluang lebih mudah dipahami lewat percakapan. Ceritakan kepada Reece apa yang Anda cari, dan lihat apakah peluang ini sesuai.",
+      "exploreOther": "Jelajahi peluang lain",
+      "exploreAll": "Jelajahi semua peluang",
+      "backToCollection": "Kembali ke peluang",
+      "landSize": "Luas lahan",
+      "type": "Jenis",
+      "status": "Status",
+      "price": "Harga",
+      "bedrooms": "Kamar",
+      "bathrooms": "Kamar mandi",
+      "reference": "Referensi",
+      "building": "Luas bangunan",
+      "year": "Tahun",
+      "ownership": "Kepemilikan",
+      "factualLand": "{size} lahan di {place}.",
+      "factualTyped": "{size} di {place}.",
+      "factualPlace": "Sebuah peluang di {place}.",
+      "notFoundLead": "Data ini tidak ada dalam koleksi saat ini.",
+      "loading": "Memuat",
+      "previous": "Foto sebelumnya",
+      "next": "Foto berikutnya",
+      "viewPhoto": "Lihat foto",
+      "viewAllPhotos": "Lihat foto ({count})",
+      "fullView": "Lihat penuh",
+      "film": "Film",
+      "nearby": "Sekitar",
+      "overview": "Ringkasan",
+      "speakWith": "Berbicara dengan",
+      "reeceRole": "Pendiri, Green Hill Lombok",
+      "opportunityTitle": "Tentang peluang ini",
+      "otherOpportunities": "Peluang lain",
+      "otherLead": "Lainnya dari koleksi.",
+      "seeMore": "Lihat lebih banyak",
+      "whatsappMessage": "Halo Reece, saya tertarik dengan {title}{reference}. Saya ingin mengetahui lebih lanjut tentang peluang ini dan membahas langkah selanjutnya.",
+      "sendEnquiry": "Kirim pertanyaan",
+      "requestMemorandum": "Minta memorandum investasi",
+      "privateInformation": "Informasi investasi lengkap tersedia secara privat melalui Green Hill.",
+      "whyLookingAtThis": "Mengapa Green Hill mempertimbangkan ini",
+      "developmentPotential": "Potensi pengembangan",
+      "conceptsNote": "Hanya konsep. Setiap penggunaan bergantung pada zonasi, perizinan, studi kelayakan, dan nasihat profesional independen.",
+      "priceSource": "Harga {price}. Konversi mata uang bersifat perkiraan.",
+      "priceFrom": "Mulai {price}",
+      "priceRange": "{from} sampai {to}",
+      "sizeRange": "{from} sampai {to} m²",
+      "documents": "Dokumen",
+      "brochure": "Brosur (PDF)",
+      "masterplan": "Rencana induk (PDF)",
+      "opensNewTab": "(terbuka di tab baru)",
+      "roadAccess": "Akses jalan",
+      "utilities": "Utilitas",
+      "developer": "Pengembang / pemilik lahan",
+      "unavailableTitle": "Sementara tidak tersedia",
+      "factsTitle": "Fakta",
+      "priceApprox": "{price}, konversi perkiraan",
+      "shareOpportunity": "Bagikan peluang ini"
+    },
+    "exampleVilla": "Villa"
+  },
+  "selected": {
+    "eyebrow": "Peluang Terpilih",
+    "headline": "Seleksi yang dipertimbangkan|dari tempat dengan potensi.",
+    "lead": "Pilihan kecil lahan dan vila di Lombok Selatan, semuanya dikunjungi dan dipilih langsung oleh Reece. Kami tidak menampilkan semuanya, hanya yang menurut kami layak dilihat lebih dekat.",
+    "viewOpportunity": "Lihat peluang",
+    "viewAll": "Lihat seluruh koleksi",
+    "priceOnRequest": "Harga atas permintaan",
+    "empty": "Peluang baru sedang dipilih. Sementara itu, ceritakan kepada Reece apa yang Anda cari."
+  },
+  "private": {
+    "eyebrow": "Green Hill Private",
+    "headline": "Beberapa peluang|lebih baik ditangani secara pribadi.",
+    "lead": "Ketika kebutuhan lebih spesifik, seperti lahan lebih besar, hospitality, pengembangan, atau kemitraan, Green Hill dapat bekerja langsung dengan Anda melalui percakapan yang diskret dan berbasis hubungan dengan Reece.",
+    "cta": "Minta Percakapan Pribadi",
+    "journey": "Jelajahi Green Hill Private",
+    "note": "Ini adalah jalur pertanyaan, bukan katalog publik proyek yang tersedia.",
+    "pathways": {
+      "land": {
+        "title": "Lahan Pribadi",
+        "body": "Untuk kebutuhan lahan spesifik atau pencarian lahan yang lebih besar."
+      },
+      "hospitality": {
+        "title": "Hospitality",
+        "body": "Untuk pertanyaan hospitality, destinasi, atau berorientasi pengembangan."
+      },
+      "development": {
+        "title": "Pengembangan Pribadi",
+        "body": "Untuk diskusi pengembangan atau kemitraan yang lebih kompleks."
+      },
+      "joint": {
+        "title": "Joint Venture",
+        "body": "Untuk peluang berbasis hubungan di mana pendekatan bersama sesuai."
+      }
+    },
+    "page": {
+      "seoTitle": "Green Hill Private | Green Hill Lombok",
+      "seoDescription": "Jalur diskret bagi investor, developer, dan operator hospitality untuk menjelajahi peluang lahan dan pengembangan di luar koleksi publik Green Hill di Lombok Selatan.",
+      "eyebrow": "Green Hill Private",
+      "headline": "Mencari sesuatu|yang spesifik?",
+      "lead": "Untuk investor, developer, dan operator hospitality yang mencari di luar koleksi publik.|Green Hill Private membuka jalur lebih langsung ke peluang yang dipilih di lapangan di Lombok.",
+      "heroAlt": "Senja di atas perbukitan dan teluk Lombok Selatan",
+      "heroSpine": "Di lapangan",
+      "heroCaption": "Lombok Selatan, Dipilih langsung",
+      "talk": "Bicara dengan Reece",
+      "whatsappMessage": "Halo Reece, saya ingin mengetahui lebih lanjut tentang Green Hill Private dan peluang private yang sedang dipertimbangkan.",
+      "explore": "Jelajahi Peluang",
+      "audience": {
+        "eyebrow": "Untuk siapa",
+        "title": "Jalur pribadi|bagi yang mencari|di luar koleksi publik.",
+        "lead": "Dari percakapan pertama hingga pengantar yang tepat. Dijelajahi secara pribadi, dengan kejelasan di setiap langkah.",
+        "step": "Langkah",
+        "of": "dari",
+        "continue": "Lanjut dengan Reece",
+        "prev": "Audiens sebelumnya",
+        "next": "Audiens berikutnya",
+        "items": {
+          "investors": {
+            "title": "Investor Pribadi",
+            "body": "Peluang lahan dan properti terpilih yang dibahas melalui percakapan langsung."
+          },
+          "developers": {
+            "title": "Developer",
+            "body": "Situs lebih besar dan peluang berorientasi pengembangan dengan konteks."
+          },
+          "hospitality": {
+            "title": "Hospitality",
+            "body": "Peluang yang relevan dengan hospitality dan proyek berorientasi destinasi."
+          },
+          "groups": {
+            "title": "Grup Investasi",
+            "body": "Peluang yang lebih besar atau terstruktur, dibahas secara pribadi dengan family office dan grup."
+          }
+        }
+      },
+      "why": {
+        "eyebrow": "Mengapa pribadi",
+        "title": "Tidak semua yang layak dijelajahi|ada di katalog publik.",
+        "lead": "Beberapa peluang lebih baik dibahas secara pribadi: kepemilikan lebih besar, konteks pengembangan, konsep hospitality, atau perkenalan yang lebih tepat dibagikan secara langsung.",
+        "imageAlt": "Seorang pengunjung menaungi mata sambil memandang teluk di Lombok Selatan",
+        "plateLabel": "Lombok Selatan, Di lapangan",
+        "points": {
+          "a": "Kepemilikan lahan yang lebih besar dan pencarian lahan pribadi",
+          "b": "Pertimbangan pengembangan dan hospitality",
+          "c": "Perkenalan yang membutuhkan konteks dan waktu yang tepat",
+          "d": "Informasi yang lebih tepat dibagikan dalam percakapan"
+        }
+      },
+      "opps": {
+        "eyebrow": "Peluang pribadi",
+        "statement": "Beberapa peluang lebih baik dijelajahi secara pribadi.",
+        "empty": "Daripada menampilkan katalog publik, ceritakan kepada Reece apa yang Anda cari dan jelajahi apa yang mungkin relevan.",
+        "withListings": "Sejumlah kecil peluang dijelajahi melalui percakapan langsung, bukan listing publik.",
+        "withTeasers": "Beberapa peluang yang lebih besar diperkenalkan di bawah ini. Informasi lengkap dibagikan secara privat setelah Reece memahami apa yang Anda cari.",
+        "teasersTitle": "Saat ini dipresentasikan secara privat"
+      },
+      "approach": {
+        "eyebrow": "Pendekatan",
+        "title": "Percakapan datang lebih dulu.",
+        "steps": {
+          "understand": {
+            "title": "Memahami",
+            "body": "Ceritakan kepada Reece apa yang Anda cari."
+          },
+          "consider": {
+            "title": "Mempertimbangkan",
+            "body": "Green Hill mempertimbangkan peluang dan konteks yang relevan."
+          },
+          "explore": {
+            "title": "Menjelajahi",
+            "body": "Informasi yang relevan dapat dibagikan bila sesuai."
+          },
+          "discuss": {
+            "title": "Mendiskusikan",
+            "body": "Menjelajahi apakah peluang itu layak dilanjutkan."
+          }
+        }
+      },
+      "reece": {
+        "eyebrow": "Di lapangan",
+        "title": "Mulai dengan percakapan.",
+        "lead": "Ceritakan kepada Reece di mana Anda mencari, apa yang sedang dipertimbangkan, dan jenis peluang yang Anda harapkan.",
+        "photoAlt": "Reece Green, pendiri Green Hill Lombok",
+        "close": "Mari bicara.",
+        "prompts": {
+          "land": "Mencari lahan?",
+          "hospitality": "Menjelajahi proyek hospitality?",
+          "development": "Mempertimbangkan peluang pengembangan yang lebih besar?",
+          "brief": "Sudah punya lokasi atau brief spesifik?"
+        }
+      },
+      "form": {
+        "eyebrow": "Permintaan pribadi",
+        "title": "Ceritakan kepada Reece apa yang Anda cari.",
+        "lead": "Bagikan sedikit gambaran tentang apa yang Anda pikirkan. Reece kemudian dapat menindaklanjuti dengan yang mungkin relevan."
+      },
+      "final": {
+        "eyebrow": "Green Hill Private",
+        "title": "Mari mulai percakapannya.",
+        "lead": "Mulai dengan percakapan. Ceritakan kepada Reece apa yang Anda cari dan jelajahi apa yang mungkin relevan.",
+        "explore": "Jelajahi Peluang Publik"
+      }
+    }
+  },
+  "whyLombok": {
+    "page": {
+      "seoTitle": "Mengapa Lombok | Green Hill Lombok",
+      "seoDescription": "Perspektif editorial tentang Lombok dan Selatan Lombok: lanskap, gaya hidup, akses, dan konteks jangka panjang dari pendekatan Green Hill di lapangan.",
+      "eyebrow": "Mengapa Lombok",
+      "headline": "Lombok lebih dari|sekadar destinasi.",
+      "lead": "Kami mulai dari lahan, masyarakat, dan proses. Karena itulah cara peluang menjadi jelas.",
+      "explore": "Jelajahi Peluang",
+      "talk": "Bicara dengan Reece",
+      "buying": "Pahami Membeli di Lombok",
+      "heroAlt": "Perbukitan Lombok Selatan di bawah langit senja",
+      "cardPrev": "Gambar sebelumnya",
+      "cardNext": "Gambar berikutnya",
+      "place": {
+        "eyebrow": "Tempatnya",
+        "title": "Lihat lanskapnya terlebih dahulu.",
+        "cardTitle": "Lihat lanskapnya",
+        "location": "Selatan Lombok",
+        "expand": "Perbesar galeri tempat",
+        "body": "Garis pantai, perbukitan, dan lembah pertanian membentuk latar untuk penggunaan pribadi maupun kepemilikan jangka panjang. Karakter tempat membentuk cara Green Hill melihat setiap peluang.",
+        "imageAlt": "Lahan terbuka dan perbukitan di bawah langit cerah di Lombok"
+      },
+      "south": {
+        "eyebrow": "Selatan Lombok",
+        "title": "Lanskap pantai, perbukitan, dan ritme hidup yang berbeda.",
+        "body": "Karakter lanskap, dari pantai, perbukitan, hingga lembah, membentuk cara kami melihat peluang.",
+        "labels": {
+          "land": "Lahan",
+          "coast": "Pantai",
+          "lifestyle": "Gaya hidup",
+          "access": "Akses"
+        },
+        "imageAlt": "Perbukitan Selatan Lombok menghadap cahaya laut yang tenang"
+      },
+      "access": {
+        "eyebrow": "Akses",
+        "title": "Bagaimana suatu tempat dijangkau itu penting.",
+        "cardTitle": "Bagaimana tempat dijangkau",
+        "expand": "Perbesar galeri akses",
+        "body": "Lokasi dan bagaimana suatu tempat dijangkau penting saat menilai potensi jangka panjang. Konteks akses adalah bagian dari memahami peluang, bukan catatan kaki.",
+        "aside": "Rute, setting, konteks",
+        "imageAlt": "Jalur perbukitan dan lahan terbuka di Selatan Lombok"
+      },
+      "pace": {
+        "eyebrow": "Ritme yang berbeda",
+        "title": "Kehidupan di sini memiliki ritme yang berbeda.",
+        "body": "Lahan, lanskap, dan komunitas mendasari bagaimana orang ingin tinggal dan memiliki properti di sini. Karakter destinasi Selatan Lombok lebih tenang, terbuka, dan relasional.",
+        "imageAlt": "Petani mengolah ladang hijau di antara pohon kelapa di Lombok Selatan"
+      },
+      "longer": {
+        "eyebrow": "Pandangan lebih jauh",
+        "title": "Pertimbangkan tempatnya sebelum mempertimbangkan peluangnya.",
+        "body": "Kami menimbang konteks dan kualitas di atas volume. Lebih sedikit peluang, dipertimbangkan dengan cermat. Berpikir jangka panjang berarti melihat kualitas lahan, lokasi, lingkungan sekitar, dan hubungan yang membuat suatu tempat dapat dijalankan.",
+        "aside": "Tempat sebelum peluang",
+        "imageAlt": "Laut dan pulau hijau terlihat melalui celah batu karang"
+      },
+      "ground": {
+        "eyebrow": "Dari lapangan",
+        "title": "Dipilih di lapangan.|Dipertimbangkan untuk jangka panjang.",
+        "body": "Green Hill tidak sekadar mengumpulkan listing. Peluang dikunjungi secara langsung, dipertimbangkan dalam konteks, dan disajikan dengan kejelasan untuk membantu Anda memutuskan apa yang layak dijelajahi.",
+        "note": "Saya secara pribadi mengunjungi dan memilih peluang yang kami wakili.",
+        "attr": "Reece Green, Founder, Selatan Lombok",
+        "imageAlt": "Reece Green, founder Green Hill Lombok"
+      },
+      "final": {
+        "eyebrow": "Jelajahi",
+        "title": "Sekarang, jelajahi apa yang benar-benar tersedia.",
+        "lead": "Temukan peluang yang telah dipilih Green Hill di Lombok, atau mulai dari pertanyaan yang membentuk proses membeli di sini."
+      },
+      "disclaimer": "Ini bersifat edukatif, bukan nasihat hukum, pajak, atau investasi, dan tidak ada imbal hasil yang dijamin. Dapatkan nasihat hukum, notaris, dan pajak independen sebelum membeli."
+    }
+  },
+  "trust": {
+    "eyebrow": "Mengapa Lombok",
+    "headline": "Pendekatan yang dipertimbangkan|untuk membeli di Lombok.",
+    "lead": "Lombok lebih dari sekadar destinasi. Bagi kami, memahami lahan, masyarakat, dan proses adalah bagian dari memahami peluang.",
+    "placeLabel": "Tempat",
+    "buyingLabel": "Membeli di Lombok",
+    "buyingLead": "Mulai dengan pertanyaan yang tepat. Jalur ini memperkenalkan hal-hal penting untuk dipertimbangkan, bukan nasihat hukum.",
+    "explore": "Jelajahi",
+    "cta": "Jelajahi Membeli di Lombok",
+    "pageHeadline": "Memahami prosesnya",
+    "pageLead": "Membeli lahan atau properti di Lombok melibatkan konteks: struktur kepemilikan, due diligence, perencanaan, dan hubungan lokal. Green Hill membantu klien menavigasi pertanyaan tersebut dengan pengetahuan di lapangan.",
+    "disclaimer": "Ikhtisar ini bersifat edukatif. Bukan nasihat hukum, pajak, atau investasi. Persyaratan spesifik harus dibahas dengan profesional yang berkualifikasi.",
+    "talkCta": "Bicara dengan Reece",
+    "backToWhy": "Kembali ke Mengapa Lombok",
+    "partLabel": "Bagian",
+    "closeTitle": "Setiap pembelian dimulai|dari percakapan.",
+    "closeBody": "Ceritakan kepada Reece apa yang Anda cari dan sudah sejauh mana prosesnya. Pertanyaan yang tepat akan mengikuti dari sana.",
+    "place": {
+      "south": {
+        "title": "Selatan Lombok",
+        "body": "Karakter lanskap, dari pantai, perbukitan, hingga lembah, membentuk cara kami melihat peluang."
+      },
+      "access": {
+        "title": "Akses",
+        "body": "Lokasi dan bagaimana suatu tempat dijangkau penting saat menilai potensi jangka panjang."
+      },
+      "lifestyle": {
+        "title": "Gaya hidup",
+        "body": "Lahan, lanskap, dan komunitas mendasari bagaimana orang ingin tinggal dan memiliki properti di sini."
+      },
+      "perspective": {
+        "title": "Perspektif jangka panjang",
+        "body": "Kami menimbang konteks dan kualitas di atas volume. Lebih sedikit peluang, dipertimbangkan dengan cermat."
+      }
+    },
+    "buying": {
+      "ownership": {
+        "title": "Kepemilikan & tenure",
+        "body": "Pahami struktur dan pertanyaan yang perlu dipertimbangkan saat membeli di Lombok.",
+        "detail": "Pembeli asing sering menghadapi struktur kepemilikan dan perusahaan yang berbeda. Pertanyaan yang tepat bergantung pada tujuan, jangka waktu, dan cara Anda ingin memegang properti. Green Hill dapat membantu merumuskan pertanyaan itu sebelum Anda melanjutkan."
+      },
+      "dueDiligence": {
+        "title": "Due diligence",
+        "body": "Apa yang perlu dipahami sebelum melanjutkan suatu peluang.",
+        "detail": "Due diligence mencakup pemeriksaan praktis di balik pembelian yang dipertimbangkan: title, pihak terkait, batas, dan sejarah lahan. Ini tentang kejelasan, bukan kecepatan."
+      },
+      "zoning": {
+        "title": "Zonasi & perencanaan",
+        "body": "Mengapa penggunaan lahan, perencanaan, dan pembangunan yang diizinkan penting.",
+        "detail": "Apa yang dapat dibangun, dan bagaimana, bergantung pada konteks perencanaan. Memahami zonasi dan penggunaan yang diizinkan sejak awal membantu menghindari asumsi tentang potensi pengembangan."
+      },
+      "process": {
+        "title": "Proses pembelian",
+        "body": "Pandangan yang lebih jelas tentang langkah dari pertanyaan awal hingga penyelesaian.",
+        "detail": "Dari percakapan pertama hingga notaris, hubungan lokal, dan bila relevan arsitek serta pembangun. Prosesnya lebih jelas ketika setiap langkah dipahami berurutan. Green Hill memandu klien melalui penemuan, evaluasi, dan langkah berikutnya."
+      }
+    }
+  },
+  "final": {
+    "eyebrow": "Bicara dengan Reece",
+    "headline": "Ceritakan apa yang Anda cari.|Kami akan mulai dari sana.",
+    "lead": "Ceritakan area yang Anda minati, jenis properti yang Anda cari, atau sekadar apa yang sedang Anda pertimbangkan. Reece dapat membantu Anda melihat peluang yang mungkin relevan.",
+    "primaryCta": "Berbicara dengan Reece",
+    "secondaryCta": "Jelajahi peluang",
+    "contactPending": "Saluran kontak langsung akan dikonfirmasi segera. Untuk saat ini, jelajahi peluang atau kembali ke halaman ini setelah berbicara dengan Reece tersedia.",
+    "steps": {
+      "start": {
+        "title": "Ceritakan yang Anda cari",
+        "body": "Area, jenis properti, kebutuhan, atau sekadar ide awal."
+      },
+      "discuss": {
+        "title": "Bicarakan kemungkinannya",
+        "body": "Diskusikan peluang yang mungkin sesuai dengan kebutuhan Anda."
+      },
+      "explore": {
+        "title": "Lihat apa yang terasa tepat",
+        "body": "Lanjutkan hanya ketika peluang dan prosesnya terasa tepat."
+      }
+    },
+    "profileCta": "Atau ceritakan rencana Anda kepada Reece"
+  },
+  "founder": {
+    "eyebrow": "Dari investor menuju Green Hill",
+    "headline": "Saya datang ke Lombok|mencari peluang|untuk diri saya sendiri.",
+    "story1": "Awalnya saya datang ke Lombok untuk mencari peluang bagi diri saya sendiri, pindah dari Inggris bersama pasangan dan putri saya.",
+    "story2": "Setelah membeli tanah di Are Guling dan menjalani prosesnya secara langsung, dari mencari tanah dan struktur kepemilikan hingga notaris, due diligence, zonasi, arsitek dan pembangun, saya mulai membangun hubungan dengan pemilik lahan, pengembang, dan profesional lokal di Selatan Lombok.",
+    "story3": "Hubungan itu mulai membuka pintu ke peluang yang tidak selalu dipasarkan secara publik. Green Hill tumbuh secara alami dari situ.",
+    "story4": "Hari ini, saya pribadi mengunjungi dan memilih peluang yang kami wakili, dari kavling bangunan dan vila hingga lahan yang lebih luas serta peluang pengembangan.",
+    "invite": "Mari, saya tunjukkan tempatnya langsung.",
+    "quote": "Saya tidak tertarik punya listing terbanyak.|Saya tertarik menemukan yang tepat.",
+    "name": "Reece Green",
+    "role": "Pendiri · Investor · Selatan Lombok",
+    "roleShort": "Pendiri"
+  },
+  "about": {
+    "page": {
+      "seoTitle": "Tentang Reece | Green Hill Lombok",
+      "seoDescription": "Kenali Reece Green, founder Green Hill Lombok. Kisah pribadi datang dari Inggris, membeli lahan di Are Guling, dan membangun pendekatan selektif di lapangan untuk peluang di Selatan Lombok.",
+      "talk": "Bicara dengan Reece",
+      "explore": "Jelajahi Peluang",
+      "hero": {
+        "headline": "Saya datang ke Lombok|mencari peluang untuk diri saya sendiri.",
+        "lead": "Green Hill dimulai dari pencarian saya sendiri. Saya pindah dari Inggris bersama pasangan dan putri saya, lalu menjalani sendiri proses menemukan lahan di Selatan Lombok.",
+        "imageAlt": "Reece Green, founder Green Hill Lombok",
+        "captionName": "Reece Green",
+        "captionRole": "Founder, Selatan Lombok",
+        "hello": "Halo, saya Reece."
+      },
+      "story": {
+        "title": "Dari pencarian pribadi|menjadi Green Hill.",
+        "p1": "Awalnya saya datang ke Lombok untuk mencari peluang bagi diri saya sendiri, pindah dari Inggris bersama pasangan dan putri saya.",
+        "p2": "Setelah membeli tanah di Are Guling dan menjalani prosesnya secara langsung, dari mencari tanah dan struktur kepemilikan hingga notaris, due diligence, zonasi, arsitek dan pembangun, saya mulai membangun hubungan dengan pemilik lahan, pengembang, dan profesional lokal di Selatan Lombok.",
+        "p3": "Hubungan itu mulai membuka pintu ke peluang yang tidak selalu dipasarkan secara publik. Green Hill tumbuh secara alami dari situ.",
+        "pull": "Saya tidak tertarik punya listing terbanyak.|Saya tertarik menemukan yang tepat.",
+        "imageAlt": "Reece mengenakan kemeja linen di bukit berumput di atas pesisir saat golden hour",
+        "chapters": {
+          "arrival": "Dari Inggris ke Lombok",
+          "land": "Lahan di Are Guling",
+          "greenhill": "Green Hill"
+        },
+        "rideAlt": "Naik motor di antara pohon kelapa dan perbukitan Selatan Lombok"
+      },
+      "place": {
+        "imageAlt": "Air dangkal yang jernih dan pantai pasir putih di pesisir selatan Lombok"
+      },
+      "relations": {
+        "title": "Kehadiran menciptakan konteks.|Hubungan membuka pintu.",
+        "body": "Saat menjalani prosesnya di lapangan, saya mengenal pemilik lahan, pengembang, dan profesional lokal di Selatan Lombok, serta peluang yang tidak selalu dipasarkan secara publik.",
+        "doorNote": "Ini bukan direktori publik. Setiap pintu terbuka lewat percakapan dengan saya.",
+        "labels": {
+          "landowners": "Pemilik lahan",
+          "developers": "Pengembang",
+          "notaries": "Notaris",
+          "professionals": "Profesional lokal"
+        },
+        "cards": {
+          "landowners": "Hubungan dengan pemilik lahan lokal di Selatan Lombok, terbentuk lewat kehadiran di lapangan.",
+          "developers": "Koneksi dengan pengembang yang terbentuk saat menjalani proses secara lokal.",
+          "notaries": "Hubungan kerja yang terbentuk melalui proses kepemilikan.",
+          "professionals": "Profesional lokal di Selatan Lombok, dan pintu yang tidak selalu dipasarkan secara publik."
+        },
+        "prefills": {
+          "landowners": "Halo Reece, saya ingin bertanya tentang peluang yang terbuka lewat pemilik lahan lokal di Selatan Lombok.",
+          "developers": "Halo Reece, saya ingin bertanya tentang peluang yang terbuka lewat pengembang di Selatan Lombok.",
+          "notaries": "Halo Reece, saya ingin bertanya tentang proses kepemilikan dan peluang terkait di Selatan Lombok.",
+          "professionals": "Halo Reece, saya ingin bertanya tentang peluang yang terbuka lewat profesional lokal di Selatan Lombok."
+        }
+      },
+      "approach": {
+        "title": "Cara kerja|yang dipertimbangkan.",
+        "lead": "Saya mengunjungi peluang secara langsung, memilihnya dengan cermat, dan mempertimbangkannya untuk jangka panjang, lewat hubungan yang dibangun di lapangan.",
+        "items": {
+          "ground": {
+            "title": "Di lapangan",
+            "body": "Saya mengunjungi peluang secara langsung dan melihatnya dalam konteks. Saya tidak sekadar mengumpulkan listing."
+          },
+          "selective": {
+            "title": "Selektif",
+            "body": "Saya tidak mengejar listing terbanyak. Yang penting bagi saya adalah menemukan yang tepat."
+          },
+          "relationship": {
+            "title": "Berbasis hubungan",
+            "body": "Hubungan yang saya bangun di sini membuka pintu ke peluang yang tidak selalu dipasarkan secara publik."
+          },
+          "longTerm": {
+            "title": "Jangka panjang",
+            "body": "Saya memilih di lapangan dan berpikir jangka panjang, dengan kejelasan untuk membantu Anda memutuskan apa yang layak dijelajahi."
+          }
+        }
+      },
+      "final": {
+        "title": "Peluang yang tepat biasanya dimulai dari percakapan.",
+        "lead": "Jelajahi apa yang tersedia, atau bicara langsung dengan saya."
+      }
+    }
+  },
+  "auth": {
+    "callback": {
+      "verifying": "Memverifikasi akun Anda...",
+      "pleaseWait": "Silakan tunggu saat kami mengalihkan Anda"
+    }
+  },
+  "footer": {
+    "tagline": "Peluang properti dan investasi di Lombok, disajikan dengan kejelasan dan kehati-hatian.",
+    "brandLine": "Green Hill untuk lahan & investasi di Lombok",
+    "badge": "Dipilih di lapangan",
+    "location": "Lombok, Indonesia",
+    "locationShort": "Lombok · Indonesia",
+    "explore": "Jelajahi",
+    "approach": "Pendekatan",
+    "guide": "Panduan",
+    "floatContact": "Kontak",
+    "contactHeading": "Kontak & tempat",
+    "exploreOpportunities": "Jelajahi peluang",
+    "cardChip": "Di lapangan",
+    "cardTalk": "Bicara dengan Reece",
+    "cardExplore": "Jelajahi",
+    "whatsapp": "WhatsApp",
+    "mapTitle": "Lokasi Green Hill di Google Maps",
+    "mapLabel": "Green Hill · Lombok",
+    "mapOpen": "Buka peta",
+    "dockAria": "Opsi kontak cepat",
+    "dockClose": "Tutup",
+    "dockBrandNote": "Lahan & investasi terkurasi",
+    "dockEmailLabel": "Email",
+    "dockTalkLabel": "Bicara dengan Reece",
+    "dockTalkMeta": "Mulai percakapan",
+    "slogan": "Green Hill · Lahan & investasi terkurasi",
+    "trustOnGroundTitle": "Di lapangan",
+    "trustOnGroundBody": "Peluang dikunjungi dan dipilih secara pribadi",
+    "trustCuratedTitle": "Hanya yang terkurasi",
+    "trustCuratedBody": "Seleksi yang dipertimbangkan, bukan katalog marketplace",
+    "trustTalkTitle": "Mulai dengan percakapan",
+    "trustTalkBody": "Ceritakan apa yang Anda cari kepada Reece, tanpa tekanan",
+    "rights": "Semua hak dilindungi.",
+    "landOpportunities": "Peluang Lahan",
+    "villaOpportunities": "Peluang Villa",
+    "developmentPlots": "Kavling Pengembangan",
+    "buyingInLombok": "Membeli di Lombok"
+  },
+  "common": {
+    "pager": {
+      "label": "Halaman",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "page": "Halaman {n}",
+      "position": "Halaman {page} dari {pages}",
+      "range": "Menampilkan {from} sampai {to} dari {total}"
+    },
+    "openingPage": "Membuka halaman",
+    "language": "Bahasa",
+    "currency": "Mata Uang",
+    "notFound": {
+      "title": "Halaman ini|tidak ada di sini.",
+      "message": "Halaman ini sudah dipindahkan atau tidak ada lagi. Mulailah kembali dari beranda.",
+      "returnHome": "Kembali ke beranda"
+    }
+  },
+  "notes": {
+    "page": {
+      "seoTitle": "Green Hill Notes | Perspektif dari Lombok",
+      "seoDescription": "Observasi dan perspektif Green Hill tentang Lombok, lahan, properti, dan proses memahami suatu peluang.",
+      "headline": "Perspektif dari|lapangan.",
+      "lead": "Observasi seputar Lombok, lahan, properti, pengembangan, dan proses memahami suatu peluang.",
+      "featuredEmptyTitle": "Catatan dari lapangan sedang disiapkan.",
+      "featuredEmptyBody": "Green Hill sedang menyiapkan catatan yang dipertimbangkan tentang Lombok, lahan, dan langkah selanjutnya. Sementara itu, jelajahi tempat, pendekatan, dan peluang yang sudah dipilih.",
+      "latestTitle": "Jurnal yang|dikurasi.",
+      "latestLead": "Observasi terpilih, ditulis dengan kehati-hatian yang sama seperti cara Green Hill memilih peluang.",
+      "emptyBody": "Ruang ini akan memuat perspektif Green Hill tentang Lombok, lahan, dan pertanyaan yang membentuk proses membeli di sini. Tanpa isi pengisi. Hanya yang layak dibaca.",
+      "readNote": "Baca catatan",
+      "sampleNote": "Catatan contoh",
+      "topicsTitle": "Lanjutkan menjelajah.",
+      "topics": {
+        "lombok": {
+          "label": "Mengapa Lombok",
+          "body": "Lanskap, akses, dan karakter Selatan Lombok."
+        },
+        "buying": {
+          "label": "Membeli di Lombok",
+          "body": "Pertanyaan yang perlu dipertimbangkan sebelum melangkah."
+        },
+        "private": {
+          "label": "Green Hill Private",
+          "body": "Jalur diskret di luar koleksi publik."
+        },
+        "opportunities": {
+          "label": "Peluang",
+          "body": "Seleksi yang dipertimbangkan dari lapangan."
+        },
+        "about": {
+          "label": "Tentang Reece",
+          "body": "Kisah pribadi di balik Green Hill."
+        }
+      },
+      "perspectiveTitle": "Peluang yang baik dimulai dari|memahami konteks.",
+      "perspectiveBody": "Green Hill mengamati Lombok dari lapangan: selektif, jangka panjang, dan diskret. Notes ada untuk berbagi konteks itu, bukan untuk menjanjikan hasil.",
+      "finalTitle": "Ada pertanyaan|tentang Lombok?",
+      "finalLead": "Ceritakan apa yang sedang Anda pertimbangkan. Reece dapat membantu melihat apa yang mungkin relevan.",
+      "talkCta": "Bicara dengan Reece",
+      "exploreCta": "Jelajahi Peluang",
+      "backToNotes": "Kembali ke Notes",
+      "notFoundTitle": "Catatan tidak ditemukan",
+      "notFoundLead": "Catatan ini tidak ada dalam koleksi saat ini.",
+      "relatedTitle": "Lanjutkan membaca.",
+      "articleEndTitle": "Jelajahi apa yang tersedia,|atau mulai percakapan.",
+      "journalImageAlt": "Bunga bugenvil di atas lembah hijau yang menurun ke laut Lombok Selatan",
+      "themesTitle": "Yang akan dibahas|dalam catatan.",
+      "themes": {
+        "land": {
+          "label": "Lahan",
+          "body": "Memahami konteks sebelum peluang."
+        },
+        "lombok": {
+          "label": "Lombok",
+          "body": "Ritme yang berbeda, perspektif yang berbeda."
+        },
+        "buying": {
+          "label": "Membeli",
+          "body": "Pertanyaan yang layak diajukan sebelum membeli di Lombok."
+        },
+        "perspective": {
+          "label": "Perspektif",
+          "body": "Bagaimana Green Hill membaca sebuah tempat dari waktu ke waktu."
+        }
+      },
+      "minutes": "{n} menit baca",
+      "inThisNote": "Dalam catatan ini",
+      "writtenBy": "Ditulis oleh",
+      "publishedOn": "Diterbitkan",
+      "topicLabel": "Topik",
+      "readingTime": "Waktu baca",
+      "copyLink": "Salin tautan",
+      "linkCopied": "Tautan disalin",
+      "topicNames": {
+        "lombok": "Lombok",
+        "land": "Lahan",
+        "buying": "Membeli",
+        "development": "Pengembangan",
+        "hospitality": "Hospitality",
+        "perspective": "Perspektif"
+      }
+    }
+  },
+  "enquiry": {
+    "page": {
+      "seoTitle": "Bicara dengan Reece · Pertanyaan investor · Green Hill Lombok",
+      "seoDescription": "Ceritakan anggaran, tujuan, dan jangka waktu Anda kepada Reece. Green Hill lalu menyarankan peluang di Lombok Selatan yang layak dipertimbangkan.",
+      "eyebrow": "Pertanyaan investor",
+      "title": "Ceritakan kepada Reece apa yang Anda cari.",
+      "lead": "Beberapa detail tentang anggaran, tujuan, dan jangka waktu Anda membantu Reece menyarankan dua atau tiga peluang yang benar-benar sesuai.",
+      "opportunityTitle": "Briefing untuk {title}.",
+      "opportunityLead": "Permintaan ini untuk peluang yang tampil di sini. Pesannya sudah ditulis untuk Reece. Ubah apa pun sebelum dikirim.",
+      "privateEyebrow": "Green Hill Private",
+      "privateTitle": "Minta memorandum investasi.",
+      "privateLead": "Informasi lengkap dibagikan secara privat. Ceritakan sedikit tentang diri dan rencana Anda agar Reece dapat menindaklanjuti dengan yang relevan.",
+      "direct": "Lebih suka langsung berbicara?",
+      "directLink": "Bicara dengan Reece lewat WhatsApp"
+    },
+    "form": {
+      "aboutYou": "Tentang Anda",
+      "yourPlan": "Rencana Anda",
+      "about": "Tentang",
+      "name": "Nama",
+      "namePlaceholder": "Nama lengkap Anda",
+      "company": "Perusahaan",
+      "companyPlaceholder": "Jika berinvestasi melalui perusahaan",
+      "email": "Email",
+      "emailPlaceholder": "nama@email.com",
+      "whatsapp": "WhatsApp",
+      "whatsappPlaceholder": "Sertakan kode negara",
+      "country": "Negara",
+      "countryPlaceholder": "Tempat Anda tinggal",
+      "budget": "Anggaran",
+      "capital": "Modal tersedia",
+      "investorType": "Jenis investor",
+      "objective": "Tujuan utama",
+      "timeframe": "Jangka waktu",
+      "interests": "Yang Anda minati",
+      "privateInterests": "Bidang minat",
+      "choose": "Pilih…",
+      "message": "Pesan",
+      "messageHint": "Ditulis dari peluang ini. Ubah apa pun sebelum dikirim.",
+      "briefingDraft": "Saya ingin briefing untuk {title}{facts}. Mohon bagikan hal yang perlu diketahui sebelum kita berbicara.",
+      "privateBriefingDraft": "Saya ingin memorandum investasi untuk {title}{facts}.",
+      "messagePlaceholder": "Misalnya: Saya punya sekitar £150.000 untuk berinvestasi di Lombok. Di mana sebaiknya?",
+      "privateMessagePlaceholder": "Ceritakan rencana Anda dan skala yang Anda pikirkan kepada Reece",
+      "submit": "Kirim ke Reece",
+      "submitPrivate": "Minta memorandum investasi",
+      "privacy": "Data Anda hanya dikirim ke Reece dan tidak pernah dibagikan atau dipublikasikan.",
+      "sentWhatsapp": "Terima kasih. WhatsApp sedang dibuka agar Anda dapat melanjutkan percakapan dengan Reece.",
+      "sentEmail": "Terima kasih. Aplikasi email Anda sedang dibuka dengan detail Anda untuk Reece.",
+      "errors": {
+        "name": "Mohon isi nama Anda.",
+        "contact": "Tambahkan alamat email atau nomor WhatsApp.",
+        "email": "Masukkan alamat email yang valid."
+      }
+    },
+    "options": {
+      "budget": {
+        "under50k": "Di bawah £50rb",
+        "50to100k": "£50–100rb",
+        "100to250k": "£100–250rb",
+        "250to500k": "£250–500rb",
+        "500kto1m": "£500rb–£1jt",
+        "over1m": "£1jt+"
+      },
+      "interests": {
+        "land": "Tanah",
+        "villa": "Vila",
+        "offPlan": "Off-plan",
+        "rentalInvestment": "Investasi sewa",
+        "landBanking": "Land banking",
+        "development": "Peluang pengembangan",
+        "lifestyle": "Gaya hidup / rumah",
+        "notSure": "Belum yakin"
+      },
+      "objective": {
+        "capitalGrowth": "Pertumbuhan modal",
+        "rentalIncome": "Pendapatan sewa",
+        "development": "Pengembangan",
+        "lifestyle": "Gaya hidup",
+        "combination": "Kombinasi"
+      },
+      "timeframe": {
+        "within3m": "Dalam 3 bulan",
+        "3to6m": "3–6 bulan",
+        "6to12m": "6–12 bulan",
+        "over12m": "Lebih dari 12 bulan",
+        "exploring": "Sekadar menjajaki"
+      },
+      "capital": {
+        "100to250k": "USD 100rb–250rb",
+        "250to500k": "USD 250rb–500rb",
+        "500kto1m": "USD 500rb–1jt",
+        "1to5m": "USD 1jt–5jt",
+        "5to10m": "USD 5jt–10jt",
+        "over10m": "USD 10jt+"
+      },
+      "investorType": {
+        "private": "Investor pribadi",
+        "developer": "Pengembang",
+        "familyOffice": "Family office",
+        "group": "Grup investasi",
+        "hospitality": "Operator perhotelan",
+        "other": "Lainnya"
+      },
+      "privateInterests": {
+        "landBanking": "Land banking",
+        "development": "Pengembangan",
+        "hospitality": "Perhotelan",
+        "residential": "Pengembangan hunian",
+        "jv": "Peluang JV",
+        "other": "Lainnya"
+      }
+    }
+  }
+}

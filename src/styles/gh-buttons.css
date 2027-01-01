@@ -1,0 +1,76 @@
+/*
+ * One button for the whole site, after PillButton on the homepage: a soft
+ * capsule that ends in a round arrow. The sections keep their own class names;
+ * this sheet is what they look like.
+ */
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear) {
+  --fill: #fbfbf6;
+  --over: #fff;
+  --text: #17382e;
+  --edge: transparent;
+  --disc: rgba(47, 93, 58, 0.13);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cg transform='translate(10 10) scale(.6875)' fill='%232f5d3a'%3E%3Cpath d='M17 6.500c3 4.800 6.500 7.700 12 9.500-5.500 1.800-9 4.700-12 9.500l-1.800-1.300c1.700-3.400 3.900-6.100 6.900-8.200-3-2.100-5.200-4.800-6.900-8.200Z'/%3E%3Cpath d='M3 16c7-1.100 13-1.500 22-1.500v3c-9 0-15-.4-22-1.500Z'/%3E%3C/g%3E%3C/svg%3E");
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 54px;
+  height: auto;
+  padding: 6px 7px 6px 1.6rem;
+  border: 0;
+  border-radius: 999px !important;
+  background: var(--fill) !important;
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+  color: var(--text) !important;
+  font: 600 1.0625rem/1.2 var(--gh-font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: none;
+  transition: background-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear) > span:not([aria-hidden]) { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; }
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear) > :is(svg, .gh-hero-btn__arrow) { display: none; }
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear)::before { content: none; }
+
+:root :is(.gh-priv-cta--ink) { --fill: #2f5d3a; --over: #24492d; --text: #fff; --disc: rgba(255, 255, 255, 0.16); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cg transform='translate(10 10) scale(.6875)' fill='%23ffffff'%3E%3Cpath d='M17 6.500c3 4.800 6.500 7.700 12 9.500-5.500 1.800-9 4.700-12 9.500l-1.800-1.300c1.700-3.400 3.900-6.100 6.900-8.200-3-2.100-5.200-4.800-6.900-8.200Z'/%3E%3Cpath d='M3 16c7-1.100 13-1.500 22-1.500v3c-9 0-15-.4-22-1.500Z'/%3E%3C/g%3E%3C/svg%3E"); }
+:root .gh-hero-btn--primary { --fill: #2f5d3a; --over: #24492d; --text: #fff; --edge: rgba(255, 255, 255, 0.45); --disc: rgba(255, 255, 255, 0.16); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cg transform='translate(10 10) scale(.6875)' fill='%23ffffff'%3E%3Cpath d='M17 6.500c3 4.800 6.500 7.700 12 9.500-5.500 1.800-9 4.700-12 9.500l-1.800-1.300c1.700-3.400 3.900-6.100 6.900-8.200-3-2.100-5.200-4.800-6.900-8.200Z'/%3E%3Cpath d='M3 16c7-1.100 13-1.500 22-1.500v3c-9 0-15-.4-22-1.500Z'/%3E%3C/g%3E%3C/svg%3E"); }
+/* On photographs and forest */
+:root .gh-hero-btn--ghost { --fill: rgba(16, 39, 31, 0.28); --over: rgba(16, 39, 31, 0.5); --text: #fff; --edge: rgba(255, 255, 255, 0.55); --disc: rgba(255, 255, 255, 0.16); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cg transform='translate(10 10) scale(.6875)' fill='%23ffffff'%3E%3Cpath d='M17 6.500c3 4.800 6.500 7.700 12 9.500-5.500 1.800-9 4.700-12 9.500l-1.800-1.300c1.700-3.400 3.900-6.100 6.900-8.200-3-2.100-5.200-4.800-6.900-8.200Z'/%3E%3Cpath d='M3 16c7-1.100 13-1.500 22-1.500v3c-9 0-15-.4-22-1.500Z'/%3E%3C/g%3E%3C/svg%3E"); }
+/* On paper */
+:root :is(.gh-why-reece__cta, .gh-arch-empty__clear) { --fill: transparent; --over: rgba(47, 93, 58, 0.09); --edge: rgba(47, 93, 58, 0.32); }
+
+/* The arrow */
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear)::after {
+  content: "";
+  position: static;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--arrow) center / 42px 42px no-repeat var(--disc);
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  :root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear):hover { background: var(--over) !important; }
+}
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear):active { background: var(--over) !important; }
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear):focus-visible { outline: 2px solid #b98c46; outline-offset: 3px; }
+:root :is(.gh-final__cta--primary, .gh-hero-btn, .gh-why-reece__cta, .gh-arch-empty__clear):disabled { opacity: 0.55; pointer-events: none; }
+
+/* Small companions keep the shape. */
+:root .gh-footer__map-open { border-radius: 999px; text-transform: none; letter-spacing: 0.01em; font-size: 0.875rem; }
+
+/* On phones a pair that does not fit side by side takes two rows; no label is ever cut. */
+@media (max-width: 767px) {
+  :root :is(div, p, li):has(> :is(.gh-final__cta--primary, .gh-hero-btn)) { display: flex; flex-wrap: wrap; }
+  :root :is(.gh-final__cta--primary, .gh-hero-btn) { flex: 1 1 auto; min-width: max-content; }
+  :root .gh-final__cta--primary[type="submit"] { flex: 1 1 0; min-width: 0; max-width: 100%; padding-block: 0.6rem; white-space: normal; text-align: left; }
+  :root .gh-final__cta--primary[type="submit"] > span { min-width: 0; white-space: normal; }
+}
+@media (max-width: 400px) {
+  :root :is(.gh-final__cta--primary, .gh-hero-btn) { padding-left: 1.2rem; font-size: 1rem; }
+}

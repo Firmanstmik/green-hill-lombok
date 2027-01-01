@@ -1,0 +1,46 @@
+/*
+ * The phone menu: a white page. Four names set large, the two reading pages
+ * under the one they belong to, and Reece at the foot. Space does the dividing.
+ */
+.gh-menu { --edge: clamp(1.5rem, 5vw, 4.25rem); display: flex; flex-direction: column; overflow: hidden; background: #fff; color: #17382e; font-family: var(--gh-font-body); }
+.gh-menu :is(a, button) { -webkit-tap-highlight-color: transparent; }
+.gh-menu :is(a, button):focus-visible { outline: 2px solid #b98c46; outline-offset: 3px; border-radius: 6px; }
+
+.gh-menu__bar { display: flex; flex: none; align-items: center; justify-content: space-between; box-sizing: border-box; height: 80px; padding: env(safe-area-inset-top, 0px) var(--edge) 0; }
+.gh-menu--home { --edge: 1.25rem; }
+.gh-menu--home .gh-menu__bar { height: 72px; }
+.gh-menu__logo { width: auto; height: 2.35rem; }
+.gh-menu__close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -0.8rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+
+.gh-menu__scroll { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: clamp(1rem, 5svh, 3rem) var(--edge) 1.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.gh-menu ul { margin: 0; padding: 0; list-style: none; }
+.gh-menu__list { display: grid; gap: clamp(0.35rem, 1.4svh, 0.85rem); }
+.gh-menu__link, .gh-menu__sublink { display: flex; align-items: center; width: fit-content; color: inherit; text-decoration: none; }
+.gh-menu__link { min-height: 52px; font: 400 clamp(1.9rem, 8.6vw, 2.25rem)/1.15 var(--gh-font-display); letter-spacing: -0.005em; }
+.gh-menu__sub { padding: 0.1rem 0 0.35rem !important; }
+.gh-menu__sublink { min-height: 44px; font-size: 1.0625rem; font-weight: 450; color: #4d655b; }
+.gh-menu :is(.gh-menu__link, .gh-menu__sublink) > span { position: relative; transition: color 0.2s ease; }
+.gh-menu :is(.gh-menu__link, .gh-menu__sublink):active > span { color: #4a6f38; }
+.gh-menu .is-active > span { color: #2f5d3a; }
+.gh-menu .is-active > span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5c20-5 40-5 59-1s39 4 59-1' fill='none' stroke='%23b98c46' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+.gh-menu__foot { flex: none; margin: 0 var(--edge); padding: 1.25rem 0 calc(1.375rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(23, 56, 46, 0.12); }
+.gh-menu__person { display: flex; align-items: center; gap: 0.875rem; }
+.gh-menu__face { flex: none; width: 48px; height: 56px; overflow: hidden; border-radius: 15px; }
+.gh-menu__face img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.1); transform-origin: 40% 12%; }
+.gh-menu__name { margin: 0; font: 400 1.2rem/1.2 var(--gh-font-display); }
+.gh-menu__phone { display: inline-flex; align-items: center; min-height: 32px; font-size: 0.9375rem; color: #4d655b; text-decoration: none; }
+.gh-menu__actions { display: flex; align-items: center; justify-content: space-between; margin-top: 1.1rem; }
+.gh-menu__cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 46px; padding: 0 1.35rem 0 1.1rem; border-radius: 999px; background: #2f5d3a; color: #fff; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.gh-menu .gh-menu__cta:focus-visible { border-radius: 999px; }
+.gh-menu__cta:active { background: #24492d; }
+.gh-menu .gh-locale-trigger { height: 44px; margin-right: -0.3rem; padding: 0 0.3rem; color: #17382e; }
+@media (max-height: 420px) { .gh-menu { overflow-y: auto; } .gh-menu__scroll { flex: none; overflow: visible; } }
+@media (max-height: 640px) {
+  .gh-menu__scroll { padding-block: 0.25rem 0.5rem; }
+  .gh-menu__list { gap: 0; }
+  .gh-menu__link { min-height: 48px; font-size: 1.75rem; }
+  .gh-menu__sub { padding: 0 !important; }
+  .gh-menu__foot { padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
+  .gh-menu__actions { margin-top: 0.6rem; }
+}

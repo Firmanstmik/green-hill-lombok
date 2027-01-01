@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+# The admin is never indexed (it also sends a noindex tag).
+Disallow: /*/admin
+Disallow: /admin

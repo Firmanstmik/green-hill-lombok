@@ -1,0 +1,108 @@
+/*
+ * The opening (BrandIntro.tsx): the official logo in its own parts on the
+ * homepage's own paper white. Times run from the moment the logo is loaded.
+ */
+@property --gh-open-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.gh-open {
+  --w: min(25rem, 64vw, 62vh);
+  /* The centre of the logo's sun: the page opens from here. */
+  --x: calc(50vw + var(--w) * 0.1129);
+  --y: calc(50vh - var(--w) * 0.1643);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --io: cubic-bezier(0.76, 0, 0.18, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  overflow: hidden;
+  background: #fbfbf6;
+  cursor: pointer;
+}
+.gh-open[data-phase='open'] {
+  /* One painted gradient, clear in the middle: light enough for a slow phone. */
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    transparent calc(var(--gh-open-r) - 1px),
+    #edc983 var(--gh-open-r),
+    #cf9d4c calc(var(--gh-open-r) * 1.22),
+    #fbfbf6 calc(var(--gh-open-r) * 1.22 + 1px)
+  );
+  pointer-events: none;
+  animation: gh-open-iris 1.6s cubic-bezier(0.65, 0, 0.3, 1) 0.2s both;
+}
+.gh-open[data-phase='skip'] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.gh-open__logo {
+  position: absolute;
+  left: calc(50vw - var(--w) / 2);
+  top: calc(50vh - var(--w) * 0.3775);
+  width: var(--w);
+  aspect-ratio: 1000 / 755;
+}
+.gh-open[data-phase='open'] .gh-open__logo {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0s 0.28s;
+}
+.gh-open__part,
+.gh-open__sky,
+.gh-open__letter {
+  position: absolute;
+  inset: 0;
+}
+.gh-open__part {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.gh-open__place {
+  animation: gh-open-fade 0.9s ease 1.95s both;
+}
+.gh-open__wave,
+.gh-open__crest {
+  animation: gh-open-sweep 1.15s var(--io) 0.1s both;
+}
+.gh-open__crest {
+  animation-delay: 0.24s;
+}
+/* The sun is only seen above the line of the hills. */
+.gh-open__sky {
+  clip-path: polygon(0 -20%, 100% -20%, 100% 58%, 62% 53%, 46% 50.5%, 36% 54%, 23% 60%, 0 60%);
+}
+.gh-open__sun {
+  animation: gh-open-sunrise 1.6s var(--out) 0.75s both;
+}
+.gh-open__mark {
+  animation: gh-open-grow 1.3s var(--out) 1.05s both;
+}
+.gh-open__letter .gh-open__part {
+  animation: gh-open-letter 0.95s var(--out) calc(1.35s + var(--i) * 45ms) both;
+}
+
+@keyframes gh-open-iris {
+  to { --gh-open-r: 80vmax; } /* just past the farthest corner */
+}
+@keyframes gh-open-sweep {
+  from { clip-path: inset(0 78% 0 21%); }
+  to { clip-path: inset(0 20% 0 21%); }
+}
+@keyframes gh-open-sunrise {
+  from { transform: translateY(40%); }
+}
+@keyframes gh-open-grow {
+  from { clip-path: inset(68% 0 32% 0); transform: translateY(3%); opacity: 0; }
+  to { clip-path: inset(0 0 30% 0); }
+}
+@keyframes gh-open-letter {
+  from { transform: translateY(16%); }
+}
+@keyframes gh-open-fade {
+  from { opacity: 0; }
+}

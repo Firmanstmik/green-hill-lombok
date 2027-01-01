@@ -1,0 +1,242 @@
+/*
+ * About Reece. His name stands across the page and he stands in the middle of
+ * it. Below, the parts are broad bands whose opposite corners are swept away,
+ * so each one turns into the next.
+ */
+.gh-ab { --sweep: clamp(4.5rem, 12vw, 13rem); --deep: #17382e; --settle: cubic-bezier(0.16, 1, 0.3, 1); }
+.gh-home.gh-ab main img { filter: saturate(0.84) contrast(0.98) sepia(0.04); }
+
+/* His name, and him */
+.gh-ab-hero { --arch: clamp(17rem, 24vw, 28rem); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--arch) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 3.4vw, 4rem); padding: clamp(1.2rem, 2.4vw, 2.6rem) var(--gut) clamp(3rem, 5vw, 5.5rem); background: linear-gradient(to bottom, var(--paper), #e9efdc 42%, var(--paper)); }
+.gh-ab-name { grid-area: 1 / 1 / 2 / 4; display: flex; justify-content: space-between; color: #3d6a42; font: 400 clamp(8rem, 13.9vw, 17.5rem)/0.92 var(--gh-font-display); letter-spacing: -0.035em; white-space: nowrap; }
+.gh-ab-arch { grid-area: 1 / 2 / 3 / 3; position: relative; z-index: 1; height: clamp(31rem, min(44vw, 82svh), 50rem); }
+.gh-ab-arch__in { position: absolute; inset: 0; clip-path: inset(-4rem 0 0 round 0 0 999px 999px); }
+.gh-ab-arch__view { position: absolute; left: 0; top: 21%; width: 100%; height: 79%; border-radius: 999px 999px 0 0; overflow: hidden; }
+.gh-ab-arch__view img { width: 100%; height: 100%; object-fit: cover; scale: 1.1; translate: calc(var(--look, 0) * -7px) 0; transition: translate 1.2s var(--settle); }
+.gh-ab-arch__reece { position: absolute; left: 53%; top: 2%; width: auto; max-width: none; height: 113%; translate: calc(-50% + var(--look, 0) * 5px) 0; transition: translate 1.2s var(--settle); }
+.gh-ab-hero__say, .gh-ab-hero__lead { grid-row: 2; align-self: end; padding-bottom: clamp(0.5rem, 2.6vw, 3rem); }
+.gh-ab-hero__say { grid-column: 1; display: grid; gap: 0.7rem; }
+.gh-ab-said { font: 400 clamp(1.7rem, 2.35vw, 2.8rem)/1.18 var(--gh-font-display); letter-spacing: -0.018em; text-wrap: balance; }
+.gh-ab-line { display: block; }
+.gh-ab-line.is-leaf { color: var(--leaf); }
+.gh-ab-hero__lead { grid-column: 3; display: grid; gap: 1.5rem; }
+.gh-ab-hero__lead > p { max-width: 27em; color: var(--soft); text-wrap: pretty; }
+.gh-ab-hero__lead .gh-home__actions { gap: 0.8rem; }
+
+/* Frames: a fine line that follows the shape, and a glint of gold on it */
+.gh-ab-frame { --gap: 13px; position: absolute; inset: calc(var(--gap) * -1); width: calc(100% + var(--gap) * 2); height: calc(100% + var(--gap) * 2); overflow: visible; fill: none; pointer-events: none; }
+.gh-ab-frame rect { x: 0.5px; y: 0.5px; width: calc(100% - 1px); height: calc(100% - 1px); rx: var(--bend, 50%); ry: auto; stroke: var(--line, rgba(61, 106, 66, 0.5)); stroke-width: 1; stroke-dasharray: 1; }
+.gh-ab-frame rect + rect { stroke: #d9a653; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.07 0.93; stroke-dashoffset: -0.12; }
+.gh-ab-arch .gh-ab-frame { top: calc(21% - var(--gap)); height: calc(79% + var(--gap) * 2); }
+
+/* The bands */
+.gh-ab-band { position: relative; padding: clamp(4rem, 7vw, 8rem) var(--gut); border-radius: var(--sweep) 0; }
+
+/* How it began: two tall windows, and three chapters on one line */
+.gh-ab-story { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 8.5rem); align-items: center; background: #e6ecd9; }
+.gh-ab-caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.9rem, 1.7vw, 1.9rem); padding-bottom: clamp(2rem, 4.4vw, 5rem); padding-left: clamp(0rem, 2vw, 2rem); }
+.gh-ab-cap { position: relative; aspect-ratio: 0.5; }
+.gh-ab-cap:nth-child(2) { translate: 0 clamp(2rem, 4.4vw, 5rem); }
+.gh-ab-cap > div { height: 100%; overflow: hidden; border-radius: 999px; }
+.gh-ab-cap img { width: 100%; height: 100%; object-fit: cover; scale: 1.1; }
+.gh-ab-story__words { display: grid; gap: clamp(1.8rem, 2.8vw, 3rem); }
+.gh-ab-chapters { position: relative; display: grid; gap: clamp(1.5rem, 2.2vw, 2.3rem); }
+.gh-ab-chapters li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 2.2rem; bottom: calc(clamp(1.5rem, 2.2vw, 2.3rem) * -1 + 0.1rem); width: 2px; background: radial-gradient(circle, #3d6a42 1px, transparent 1.3px) 0 0 / 2px 9px; }
+.gh-ab-chapters li { position: relative; padding-left: 2.6rem; }
+.gh-ab-chapters li::before { content: ""; position: absolute; left: 1px; top: 0.55rem; width: 13px; height: 13px; border-radius: 50%; background: #2f5d3a; box-shadow: 0 0 0 6px #e6ecd9, 0 0 0 7px rgba(47, 93, 58, 0.3); }
+.gh-ab-chapters li:last-child::before { background: #d9a653; }
+.gh-ab-chapters h3 { font: 400 clamp(1.4rem, 1.7vw, 1.9rem)/1.2 var(--gh-font-display); }
+.gh-ab-chapters p { max-width: 36em; margin-top: 0.45rem; color: var(--soft); text-wrap: pretty; }
+
+/* In his words */
+.gh-ab-quote { display: grid; grid-template-columns: minmax(0, 1fr) clamp(19rem, 30vw, 34rem); gap: clamp(2rem, 7vw, 8rem); align-items: center; margin-block: clamp(4.5rem, 7.5vw, 8rem); }
+.gh-ab-quote blockquote { padding-left: clamp(0rem, 4vw, 5rem); }
+.gh-ab-quote .gh-ab-said { max-width: 14em; font-size: clamp(2.2rem, 3.7vw, 4.3rem); line-height: 1.14; }
+.gh-ab-quote .gh-ab-line + .gh-ab-line { margin-top: 0.35em; }
+.gh-ab-quote footer { display: grid; gap: 0.1rem; margin-top: 2rem; padding: 0; background: none; color: var(--soft); }
+.gh-ab-quote footer b { color: var(--ink); font-weight: 650; }
+.gh-ab-round { position: relative; }
+.gh-ab-round > div { aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+.gh-ab-round img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 40%; scale: 1.18; transform-origin: 42% 22%; }
+.gh-ab-round > i { position: absolute; left: 1%; bottom: 7%; display: grid; place-items: center; box-sizing: border-box; width: clamp(5rem, 7vw, 7.5rem); height: clamp(5rem, 7vw, 7.5rem); overflow: hidden; border: 6px solid var(--paper); border-radius: 50%; background: #2f5d3a; color: #e9d19c; font: 400 clamp(6rem, 9.4vw, 10rem)/1 var(--gh-font-display); }
+.gh-ab-round > i { padding-top: 0.34em; line-height: 0.6; }
+
+/* How he works */
+.gh-ab-way { background: var(--deep); color: #fff; }
+/* The heading stands on the columns of the cards: the title over the first two, his words from the edge of the third. */
+.gh-ab-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(0.8rem, 1.2vw, 1.3rem); align-items: last baseline; margin-bottom: clamp(2.4rem, 3.8vw, 4.2rem); }
+.gh-ab-way .gh-home__title { color: #fff; font-size: clamp(2.6rem, 4.3vw, 5.2rem); line-height: 1.06; }
+.gh-ab-way .gh-home__title .is-leaf { color: #cfe39f; }
+.gh-ab-voice { max-width: 27em; color: #fff; font: italic 500 clamp(1.3rem, 1.62vw, 1.9rem)/1.38 "GH Voice", var(--gh-font-display); text-indent: -0.42em; text-wrap: pretty; }
+.gh-ab-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.8rem, 1.2vw, 1.3rem); }
+.gh-ab-card { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(25rem, 33vw, 36rem); overflow: hidden; border-radius: 30px; background: #24473a; }
+/* At rest: a quiet photograph and its name. Opened: the light comes on, the foot darkens, and he explains. */
+.gh-ab-card { --light: brightness(1.1) saturate(1.02); --near: 1.05; --foot: 1; --rows: 1fr; --say: 1; }
+.gh-home.gh-ab main .gh-ab-card > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--light); scale: var(--near); }
+.gh-ab-card::before, .gh-ab-card > div::before { content: ""; position: absolute; z-index: -1; inset: 55% 0 0; background: linear-gradient(to bottom, rgba(10, 29, 23, 0), rgba(10, 29, 23, 0.42) 50%, rgba(10, 29, 23, 0.78)); }
+/* The dark foot is as tall as his words, so the rest of the photograph keeps its light. */
+.gh-ab-card > div::before { inset: -3.5rem 0 0; opacity: var(--foot); background: linear-gradient(to bottom, rgba(10, 29, 23, 0), rgba(10, 29, 23, 0.5) 5rem, rgba(10, 29, 23, 0.86) 9rem, rgba(10, 29, 23, 0.97)); }
+.gh-ab-card > div { position: relative; width: 100%; padding: clamp(1.5rem, 2vw, 2.2rem); }
+.gh-ab-card h3 { font: 400 clamp(1.6rem, 2vw, 2.3rem)/1.15 var(--gh-font-display); }
+.gh-ab-card__say { display: grid; grid-template-rows: var(--rows); opacity: var(--say); }
+.gh-ab-card__say p { min-height: 0; overflow: hidden; color: rgba(255, 255, 255, 0.92); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+.gh-ab-card__say p::before { content: ""; display: block; height: 0.7rem; }
+.gh-ab-card:focus-visible { outline: 2px solid #cfe39f; outline-offset: 4px; }
+@media (hover: hover) and (min-width: 768px) {
+  .gh-ab-card:not(:hover, :focus-visible) { --light: brightness(0.72) saturate(0.78); --near: 1; --foot: 0; --rows: 0fr; --say: 0; }
+}
+
+.gh-ab-swipe { display: none; }
+@keyframes gh-ab-swipe { to { translate: 300% 0; } }
+
+/* The people around it */
+.gh-ab-ties { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 8rem); align-items: start; margin-block: clamp(4.5rem, 7.5vw, 8rem); }
+.gh-ab-ties__words { position: sticky; top: 8rem; display: grid; gap: 1.1rem; padding-left: clamp(0rem, 4vw, 5rem); }
+.gh-ab-ties__words > p { max-width: 32em; color: var(--soft); text-wrap: pretty; }
+.gh-ab-ties li { position: relative; }
+.gh-ab-ties li + li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(to right, #d9a653, rgba(61, 106, 66, 0.32) 22%, rgba(61, 106, 66, 0.1)); transform-origin: 0 0; }
+.gh-ab-ties a { display: grid; grid-template-columns: 60px minmax(0, 1fr) 18px; gap: 1.3rem; align-items: center; padding: 1.5rem 0.4rem; color: var(--soft); }
+.gh-ab-ties li:first-child a { padding-top: 0.3rem; }
+.gh-ab-ties a > svg:first-child { width: 60px; height: 60px; padding: 14px; border-radius: 50%; background: #e4ebd6; color: #2f5d3a; }
+.gh-ab-ties a > svg:last-child { color: #2f5d3a; transition: translate 0.45s var(--settle); }
+.gh-ab-ties b { display: block; margin-bottom: 0.2rem; color: var(--ink); font: 400 clamp(1.4rem, 1.7vw, 1.9rem)/1.2 var(--gh-font-display); }
+@media (hover: hover) { .gh-ab-ties a:hover > svg:last-child { translate: 5px 0; } .gh-ab-ties a:hover b { color: #3d6a42; } }
+
+/* He plants a palm, and it grows */
+.gh-ab { --grove: clamp(18rem, 27vw, 27rem); }
+.gh-ab-end { display: grid; justify-items: center; gap: 1.2rem; margin-top: calc(var(--grove) + clamp(3rem, 4vw, 5rem)); padding-block: clamp(2.6rem, 4vw, 4.5rem) clamp(4rem, 6.5vw, 7rem); background: var(--deep); color: #fff; text-align: center; }
+.gh-ab-end > .gh-reece--plant { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--grove); }
+.gh-ab-end > .gh-reece--plant canvas { pointer-events: none; }
+.gh-ab-end > .gh-reece--plant > button { top: auto; right: var(--gut); bottom: 10px; }
+.gh-ab-end .gh-home__title { max-width: 15em; color: #fff; }
+.gh-ab-end .gh-home__title .is-leaf { color: #cfe39f; }
+.gh-ab-end > p { max-width: 34em; color: rgba(255, 255, 255, 0.84); text-wrap: balance; }
+.gh-ab-end .gh-home__actions { justify-content: center; margin-top: 0.6rem; }
+.gh-ab-end + * { margin-top: 0; }
+
+@media (max-width: 1099px) {
+  .gh-ab-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gh-ab-card { min-height: 27rem; }
+}
+@media (max-width: 899px) {
+  .gh-ab-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0; padding-top: 1rem; }
+  .gh-ab-name { grid-area: 1 / 1; font-size: 16.6vw; }
+  .gh-ab-arch { grid-area: 2 / 1; justify-self: center; width: min(74vw, 25rem); height: min(116vw, 39rem); margin-top: -9vw; }
+  .gh-ab-hero__say, .gh-ab-hero__lead { grid-column: 1; grid-row: auto; padding: 0; }
+  .gh-ab-hero__say { margin-top: 2rem; }
+  .gh-ab-hero__say .gh-ab-said { font-size: clamp(1.9rem, 8vw, 2.9rem); }
+  .gh-ab-hero__lead { margin-top: 1rem; gap: 1.4rem; }
+  .gh-ab-story, .gh-ab-quote, .gh-ab-head, .gh-ab-ties { grid-template-columns: minmax(0, 1fr); }
+  /* The photographs come straight after the title, then the story reads on without a break. */
+  .gh-ab-story__words { display: contents; }
+  .gh-ab-caps { order: 1; max-width: 30rem; margin-inline: auto; width: 100%; }
+  .gh-ab-chapters { order: 2; }
+  .gh-ab-quote { gap: 2.4rem; }
+  .gh-ab-round { order: -1; width: min(78vw, 24rem); }
+  .gh-ab-ties__words { position: static; }
+  .gh-ab-ties__words, .gh-ab-quote blockquote { padding-left: 0; }
+}
+@media (max-width: 767px) {
+  .gh-ab { --sweep: 84px; --grove: 15.5rem; }
+  .gh-ab-hero { padding-bottom: 3.4rem; }
+  .gh-ab-band { padding-block: 4rem; }
+  .gh-ab-story { gap: 2.4rem; }
+  .gh-ab-arch { height: min(108vw, 39rem); }
+  .gh-ab-hero__say { margin-top: 1.7rem; }
+  .gh-ab-caps { gap: 1.2rem; padding-inline: 6px; }
+  .gh-ab-chapters { gap: 1.9rem; }
+  .gh-ab-chapters li { padding-left: 2.2rem; }
+  .gh-ab-chapters li:not(:last-child)::after { bottom: -1.8rem; }
+  .gh-ab-round { width: min(100%, 26rem); }
+  .gh-ab-cap .gh-ab-frame { --gap: 6px; }
+  .gh-ab-round .gh-ab-frame, .gh-ab-arch .gh-ab-frame { --gap: 9px; }
+  .gh-home.gh-ab .gh-ab-quote .gh-ab-said { font-size: clamp(1.4rem, 7.3vw, 2.2rem); }
+  .gh-home.gh-ab main .gh-home__actions { flex-direction: column; align-items: stretch; gap: 0.75rem; width: 100%; }
+  .gh-home.gh-ab .gh-ab-hero .gh-pill--paper { box-shadow: 0 0 0 1px rgba(23, 56, 46, 0.14); }
+  .gh-ab-head { margin-bottom: 2rem; gap: 1.1rem; }
+  .gh-ab-way .gh-home__title { font-size: clamp(1.6rem, 8.6vw, 2.9rem); line-height: 1.1; }
+  .gh-ab-voice { font-size: clamp(1.1rem, 5.25vw, 1.45rem); }
+  .gh-ab-way { timeline-scope: --gh-ab-cards; }
+  .gh-ab-cards { scroll-timeline: --gh-ab-cards inline; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78vw, 20rem); gap: 0.8rem; margin-inline: calc(var(--gut) * -1) !important; padding-inline: var(--gut) !important; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .gh-ab-cards::-webkit-scrollbar { display: none; }
+  .gh-ab-card { scroll-snap-align: start; }
+  .gh-ab-cards[data-swipe] .gh-ab-card:not([data-on]) { --light: brightness(0.72) saturate(0.78); --near: 1; --foot: 0; --rows: 0fr; --say: 0; }
+  .gh-ab-cards > .gh-ab-card[data-motion] { translate: none; }
+  @supports (animation-timeline: scroll()) {
+    .gh-ab-swipe { display: block; width: 7rem; height: 3px; margin: 1.5rem auto 0; overflow: hidden; border-radius: 9px; background: rgba(255, 255, 255, 0.2); }
+    .gh-ab-swipe b { display: block; width: 25%; height: 100%; border-radius: 9px; background: #cfe39f; animation: gh-ab-swipe linear both; animation-timeline: --gh-ab-cards; }
+  }
+  .gh-ab-ties { gap: 2rem; }
+  .gh-ab-ties a { grid-template-columns: 52px minmax(0, 1fr) 16px; gap: 1rem; align-items: start; padding: 1.35rem 0; }
+  .gh-ab-ties a > svg:last-child { margin-top: 0.55rem; }
+  .gh-ab-ties a > svg:first-child { width: 52px; height: 52px; padding: 12px; }
+  .gh-ab-end { justify-items: start; text-align: left; margin-top: calc(var(--grove) + 1rem); }
+  .gh-ab-end > p { text-wrap: pretty; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gh-ab-card > img { transition: filter 0.9s ease, scale 1.6s var(--settle); }
+  .gh-ab-card > div::before { transition: opacity 0.7s ease; }
+  .gh-ab-card__say { transition: grid-template-rows 0.8s var(--settle), opacity 0.5s ease; }
+
+  /* He arrives, says hello, and then says it */
+  .gh-ab-name span { animation: gh-ab-name 1.2s var(--settle) both; }
+  .gh-ab-name span + span { animation-delay: 0.08s; }
+  .gh-ab-arch__view { animation: gh-ab-arch 1.3s var(--settle) 0.15s both; }
+  .gh-ab-arch__view img { animation: gh-ab-drift 20s ease-in-out infinite alternate; }
+  .gh-ab-arch__reece { animation: gh-ab-reece 1.2s var(--settle) 0.35s both; }
+  .gh-ab-arch .gh-ab-frame rect { animation: gh-ab-draw 2.2s cubic-bezier(0.5, 0, 0.2, 1) 0.7s both; }
+  .gh-ab-arch .gh-ab-frame rect + rect, .gh-ab-round .gh-ab-frame rect + rect { animation: gh-ab-fade 1s 2.6s both, gh-ab-run 26s linear infinite; }
+  .gh-ab-hero__say .gh-home__from { animation: gh-ab-rise 0.9s var(--settle) 1s both; }
+  .gh-ab-hero .gh-ab-word, .gh-ab-quote .gh-ab-word { display: inline-block; }
+  .gh-ab-hero .gh-ab-word { animation: gh-ab-word 0.8s var(--settle) calc(1.5s + var(--n) * 0.13s) both; }
+  .gh-ab-hero__lead > * { animation: gh-ab-rise 1s var(--settle) 2.7s both; }
+  .gh-ab-hero__lead > * + * { animation-delay: 2.9s; }
+
+  /* Said aloud once it is in view */
+  .gh-ab-voice .gh-ab-word { display: inline-block; text-indent: 0; }
+  .gh-ab-voice[data-said="waiting"] .gh-ab-word { opacity: 0; }
+  .gh-ab-voice[data-said="now"] .gh-ab-word { animation: gh-ab-word 0.9s var(--settle) calc(0.35s + var(--n) * 0.1s) both; }
+
+  @supports (animation-timeline: view()) {
+    /* His sentence fills in at the pace it is read */
+    .gh-ab-quote { view-timeline: --gh-ab-quote; }
+    .gh-ab-quote .gh-ab-word { animation: gh-ab-lit linear both; animation-timeline: --gh-ab-quote; animation-range: cover calc(20% + var(--at) * 27%) cover calc(27% + var(--at) * 27%); }
+    .gh-ab-quote footer { animation: gh-ab-rise linear both; animation-timeline: --gh-ab-quote; animation-range: cover 49% cover 56%; }
+
+    /* The story lights up chapter by chapter, and the line leads on to the next */
+    .gh-ab-chapters li { view-timeline: --gh-ab-chapter; }
+    .gh-ab-chapters li > * { animation: gh-ab-lit linear both; animation-timeline: --gh-ab-chapter; animation-range: cover 12% cover 34%; }
+    .gh-ab-chapters li::before { animation: gh-ab-dot linear both; animation-timeline: --gh-ab-chapter; animation-range: cover 12% cover 28%; }
+    .gh-ab-chapters li:not(:last-child)::after { animation: gh-ab-down linear both; animation-timeline: --gh-ab-chapter; animation-range: cover 24% cover 52%; }
+
+    /* Lines draw as their picture comes up; the pictures drift behind them */
+    :is(.gh-ab-cap, .gh-ab-round) .gh-ab-frame { view-timeline: --gh-ab-frame; }
+    :is(.gh-ab-cap, .gh-ab-round) .gh-ab-frame rect { animation: gh-ab-draw linear both; animation-timeline: --gh-ab-frame; animation-range: cover 14% cover 48%; }
+    .gh-ab-cap .gh-ab-frame rect + rect { animation: gh-ab-follow linear both; animation-timeline: --gh-ab-frame; animation-range: cover 14% cover 86%; }
+    .gh-ab-round .gh-ab-frame rect + rect { animation: gh-ab-run 26s linear infinite; }
+    .gh-ab-cap { view-timeline: --gh-ab-cap; }
+    .gh-ab-cap img { animation: gh-ab-up linear both; animation-timeline: --gh-ab-cap; }
+    .gh-ab-cap:nth-child(2) img { animation-direction: reverse; }
+    .gh-ab-ties li + li::before { animation: gh-ab-across linear both; animation-timeline: view(); animation-range: entry 20% cover 38%; }
+
+    /* Leaving, his name steps aside */
+    .gh-ab-hero { view-timeline: --gh-ab-hero; }
+    .gh-ab-name { animation: gh-ab-part linear both; animation-timeline: --gh-ab-hero; animation-range: exit 0% exit 90%; }
+  }
+}
+@keyframes gh-ab-name { from { opacity: 0; translate: 0 0.18em; } }
+@keyframes gh-ab-arch { from { opacity: 0; clip-path: inset(38% 0 0 round 999px 999px 0 0); } to { clip-path: inset(0 round 999px 999px 0 0); } }
+@keyframes gh-ab-reece { from { opacity: 0; translate: -50% 3.5%; } }
+@keyframes gh-ab-drift { to { scale: 1.2; } }
+@keyframes gh-ab-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gh-ab-run { from { stroke-dashoffset: -0.12; } to { stroke-dashoffset: -1.12; } }
+@keyframes gh-ab-follow { from { stroke-dashoffset: 0.05; opacity: 0; } 15% { opacity: 1; } to { stroke-dashoffset: -0.62; } }
+@keyframes gh-ab-fade { from { opacity: 0; } }
+@keyframes gh-ab-rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes gh-ab-word { from { opacity: 0; translate: 0 0.35em; filter: blur(5px); } }
+@keyframes gh-ab-lit { from { opacity: 0.2; } }
+@keyframes gh-ab-dot { from { scale: 0.4; background: #a9bb9c; } }
+@keyframes gh-ab-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes gh-ab-up { from { translate: 0 -4.5%; } to { translate: 0 4.5%; } }
+@keyframes gh-ab-across { from { scale: 0 1; } }
+@keyframes gh-ab-part { to { letter-spacing: -0.05em; opacity: 0.35; } }
