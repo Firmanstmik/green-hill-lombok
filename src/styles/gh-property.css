@@ -173,7 +173,7 @@
 .gh-pr-state .gh-pr-back { margin: 0 0 1.5rem -0.35rem; background: none; }
 .gh-pr-state h1 { font: 400 clamp(2.3rem, 4vw, 4.2rem)/1.1 var(--gh-font-display); letter-spacing: -0.018em; text-wrap: balance; }
 .gh-pr-state > p { max-width: 34em; color: var(--soft); }
-.gh-pr-state--wait { justify-items: center; }
+.gh-pr-state--wait { justify-items: center; min-height: 100svh; }
 .gh-pr-wait { display: grid; justify-items: center; gap: 0.5rem; color: var(--soft); }
 .gh-pr-wait__mark { width: 74px; }
 .gh-pr-wait__mark svg { display: block; width: 100%; height: auto; }

@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { GhIconConverse } from '@/components/brand/GhIcons';
@@ -22,7 +23,7 @@ export function HeroFounder({ open }: { open: boolean }) {
       transition={{ duration: 0.9, delay: 0.7, ease: HERO_EASE }}
     >
       <span className="gh-hero__face">
-        <img src={face.src} alt="" style={{ objectPosition: face.focus }} width={520} height={692} decoding="async" />
+        <Photo src={face.src} alt="" style={{ objectPosition: face.focus }} width={520} height={692} decoding="async" />
       </span>
       <div>
         <blockquote>

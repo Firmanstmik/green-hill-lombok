@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useId, useRef, type ReactNode } from 'react';
 import { usePathStory } from './usePathStory';
 
@@ -34,7 +35,7 @@ export function BuyingPath({ label, steps, children }: { label: string; steps: B
             <article className="gh-by-step" aria-labelledby={`gh-by-${step.id}`}>
               <span className="gh-by-step__tab"><span>{step.label}</span></span>
               <div className="gh-view gh-by-step__photo">
-                <img src={step.photo} alt="" style={{ objectPosition: step.focus }} width={900} height={1200} loading="lazy" decoding="async" />
+                <Photo src={step.photo} alt="" style={{ objectPosition: step.focus }} width={900} height={1200} loading="lazy" decoding="async" />
               </div>
               <div className="gh-by-step__words">
                 {step.icon}

@@ -108,6 +108,9 @@
 
 .gh-shelves__none { grid-column: 1 / -1; display: grid; justify-items: center; gap: 0.6rem; max-width: 34rem; margin: 0 auto; padding: 2.5rem 0 1rem; text-align: center; }
 .gh-shelves__wait { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-top: calc(44px + 1rem); }
+/* The rest of the page stays below the screen until the collection is in, so nothing jumps. */
+.gh-shelves__wait { min-height: 100svh; align-content: start; }
+.gh-shelves:has(> .gh-shelves__wait) > .gh-invite { visibility: hidden; }
 .gh-shelves__wait span { aspect-ratio: 1 / 1.4; border-radius: 24px; background: var(--panel); }
 
 @media (min-width: 640px) and (max-width: 899px) {

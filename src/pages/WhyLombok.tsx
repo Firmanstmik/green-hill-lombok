@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -43,7 +44,7 @@ function StoryCard({ id, picture, focus, alt, title, body, note }: { id: string;
   return (
     <article id={id} tabIndex={-1} className={`gh-lo-card gh-lo-card--${id}`} aria-labelledby={`gh-lo-${id}`}>
       <div className="gh-view gh-lo-card__photo">
-        <img src={picture.src} alt={alt} style={at(picture, focus)} width={1400} height={933} loading="lazy" decoding="async" />
+        <Photo src={picture.src} alt={alt} style={at(picture, focus)} width={1400} height={933} loading="lazy" decoding="async" />
       </div>
       <div className="gh-lo-card__words">
         <h3 id={`gh-lo-${id}`}>{title}</h3>
@@ -119,7 +120,7 @@ const WhyLombok = () => {
         <main ref={main} className="gh-app-shell-main">
           <section className="gh-lo-hero" aria-labelledby="gh-lo-title">
             <div className="gh-lo-hero__photo">
-              <img src={hero.src} alt={page('heroAlt')} style={at(hero, '50% 60%')} width={1536} height={1024} fetchPriority="high" />
+              <Photo src={hero.src} alt={page('heroAlt')} style={at(hero, '50% 60%')} width={1536} height={1024} fetchPriority="high" />
             </div>
             <div className="gh-lo-hero__words">
               <HomeHeading as="h1" id="gh-lo-title" text={page('headline')} />
@@ -157,10 +158,10 @@ const WhyLombok = () => {
               />
               <StoryCard id="pace" picture={pace} focus="50% 62%" alt={page('pace.imageAlt')} title={page('pace.title')} body={page('pace.body')} />
               <div className="gh-view gh-lo-still">
-                <img src={second.src} alt="" style={at(second, '50% 60%')} width={1000} height={1320} loading="lazy" decoding="async" />
+                <Photo src={second.src} alt="" style={at(second, '50% 60%')} width={1000} height={1320} loading="lazy" decoding="async" />
               </div>
               <figure className="gh-view gh-lo-still gh-lo-still--said">
-                <img src={longer.src} alt={page('longer.imageAlt')} style={at(longer, '58% 50%')} width={1200} height={800} loading="lazy" decoding="async" />
+                <Photo src={longer.src} alt={page('longer.imageAlt')} style={at(longer, '58% 50%')} width={1200} height={800} loading="lazy" decoding="async" />
                 <figcaption>{page('longer.aside')}</figcaption>
               </figure>
             </div>
@@ -179,7 +180,7 @@ const WhyLombok = () => {
 
           <section id="ground" className="gh-home__section gh-lo-reece" aria-labelledby="gh-lo-ground">
             <div className="gh-view gh-lo-reece__photo">
-              <img src={portrait.src} alt={page('ground.imageAlt')} style={at(portrait, '50% 20%')} width={1087} height={1447} loading="lazy" decoding="async" />
+              <Photo src={portrait.src} alt={page('ground.imageAlt')} style={at(portrait, '50% 20%')} width={1087} height={1447} loading="lazy" decoding="async" />
             </div>
             <div className="gh-lo-reece__words">
               <HomeHeading id="gh-lo-ground" text={page('ground.title')} />
@@ -194,7 +195,7 @@ const WhyLombok = () => {
 
           <section id="explore" className="gh-home__section gh-lo-end" aria-labelledby="gh-lo-final">
             <div className="gh-view gh-lo-end__photo">
-              <img src={closing.src} alt="" style={at(closing, '50% 60%')} width={1280} height={720} loading="lazy" decoding="async" />
+              <Photo src={closing.src} alt="" style={at(closing, '50% 60%')} width={1280} height={720} loading="lazy" decoding="async" />
             </div>
             <div className="gh-lo-end__words">
               <HomeHeading id="gh-lo-final" text={page('final.title')} />

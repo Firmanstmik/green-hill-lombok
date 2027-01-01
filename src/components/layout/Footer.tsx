@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Link } from 'react-router-dom';
 import { wholeWords } from '@/lib/wholeWords';
 import {
@@ -240,7 +241,7 @@ export function Footer() {
         <div className="gh-footer__place">
           <div className="gh-footer__card">
             <div className="gh-footer__card-media">
-              <img
+              <Photo
                 src={footerPhoto.src}
                 alt={footerPhoto.alt ?? ''}
                 style={{ objectPosition: footerPhoto.focus }}

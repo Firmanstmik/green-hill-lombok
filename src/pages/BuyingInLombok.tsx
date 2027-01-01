@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -96,7 +97,7 @@ export default function BuyingInLombok() {
         <main ref={main} className="gh-app-shell-main">
           <section className="gh-by-hero" aria-labelledby="gh-by-title">
             <div className="gh-by-hero__photo">
-              <img src={hero.src} alt="" style={{ objectPosition: hero.focus }} width={1536} height={1024} fetchPriority="high" />
+              <Photo src={hero.src} alt="" style={{ objectPosition: hero.focus }} width={1536} height={1024} fetchPriority="high" />
             </div>
             <div className="gh-by-hero__words">
               <HomeHeading as="h1" id="gh-by-title" text={t('trust.pageHeadline')} />
@@ -120,7 +121,7 @@ export default function BuyingInLombok() {
                     </div>
                   </div>
                   <div className="gh-view gh-by-end__photo">
-                    <img src={closing.src} alt="" style={{ objectPosition: closing.focus ?? (closing.custom ? undefined : '50% 22%') }} width={1200} height={1600} loading="lazy" decoding="async" />
+                    <Photo src={closing.src} alt="" style={{ objectPosition: closing.focus ?? (closing.custom ? undefined : '50% 22%') }} width={1200} height={1600} loading="lazy" decoding="async" />
                   </div>
                 </div>
               )}

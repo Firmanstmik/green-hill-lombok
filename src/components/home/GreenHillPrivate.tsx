@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Link } from 'react-router-dom';
 import { GhIconEstate, GhIconParasol, GhIconPartners, GhIconPlot } from '@/components/brand/GhIcons';
 import { PillButton } from '@/components/brand/PillButton';
@@ -35,7 +36,7 @@ export function GreenHillPrivate() {
           </div>
         </div>
         <div className="gh-view gh-quiet__photo">
-          <img src={card.src} alt={card.alt ?? ''} style={{ objectPosition: card.focus }} width={1672} height={941} loading="lazy" decoding="async" />
+          <Photo src={card.src} alt={card.alt ?? ''} style={{ objectPosition: card.focus }} width={1672} height={941} loading="lazy" decoding="async" />
           <ReeceScene name="talk" />
         </div>
         <ul className="gh-quiet__paths">

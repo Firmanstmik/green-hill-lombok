@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -106,7 +107,7 @@ const NotesArticle = () => {
                 </header>
                 {note.heroImage ? (
                   <div className="gh-view gh-nt-note__photo">
-                    <img src={note.heroImage} alt={note.heroAlt} fetchPriority="high" decoding="async" />
+                    <Photo src={note.heroImage} alt={note.heroAlt} fetchPriority="high" decoding="async" />
                   </div>
                 ) : null}
                 <div className="gh-nt-read">
@@ -120,7 +121,7 @@ const NotesArticle = () => {
                         {part.content.split(/\n\s*\n/).filter((text) => text.trim()).map((text, i) => <p key={i}>{wholeWords(text.trim())}</p>)}
                         {part.image ? (
                           <figure>
-                            <img src={part.image} alt={part.imageAlt || ''} loading="lazy" decoding="async" />
+                            <Photo src={part.image} alt={part.imageAlt || ''} loading="lazy" decoding="async" />
                             {part.caption ? <figcaption>{part.caption}</figcaption> : null}
                           </figure>
                         ) : null}

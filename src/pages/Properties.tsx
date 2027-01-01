@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -114,7 +115,8 @@ const Properties = () => {
   const { placed, rest } = useMemo(() => placeShelves(shelvesOf(visible), columns), [visible, columns]);
   const pages = usePages(visible, { size: PAGE });
   const spare = feed ? columns - (pages.items.length % columns) : rest;
-  const ready = loaded || visible.length > 0;
+  // Read, and laid out: between the two there is no list yet, which is not an empty list.
+  const ready = visible.length > 0 || (loaded && (live.rows.length === 0 || displayProperties.length > 0));
 
   const message = unavailable
     ? { text: t('properties.archive.unavailable'), action: t('properties.archive.retry'), run: live.retry }
@@ -129,7 +131,7 @@ const Properties = () => {
         <main ref={main} className="gh-app-shell-main">
           <section className="gh-opps-hero" aria-labelledby="gh-opps-title">
             <div className="gh-opps-hero__photo">
-              <img
+              <Photo
                 src={heroImage.src}
                 alt={heroImage.alt || 'Green ridges above the coast of South Lombok in low evening light'}
                 style={heroImage.focus ? { objectPosition: heroImage.focus } : undefined}
@@ -208,7 +210,7 @@ const Properties = () => {
                     <Link className="gh-home__link" to={`/${language}/private`}>{t('properties.archive.closePrivate')}</Link>
                   </div>
                 </div>
-                <img className="gh-invite__photo" src={portrait.src} alt="" style={portrait.focus ? { objectPosition: portrait.focus } : undefined} width={1087} height={1447} loading="lazy" decoding="async" />
+                <Photo className="gh-invite__photo" src={portrait.src} alt="" style={portrait.focus ? { objectPosition: portrait.focus } : undefined} width={1087} height={1447} loading="lazy" decoding="async" />
               </div>
             </section>
             {feed && spare < columns ? <SitePager pages={pages} top={collection} /> : null}

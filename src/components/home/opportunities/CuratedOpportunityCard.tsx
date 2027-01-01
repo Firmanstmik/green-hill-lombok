@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Link } from 'react-router-dom';
 import { GhIconBed, GhIconPlace, GhIconPlot, GhIconSeal } from '@/components/brand/GhIcons';
 import { PillButton } from '@/components/brand/PillButton';
@@ -34,7 +35,7 @@ export function CuratedOpportunityCard({ property }: { property: Property }) {
   return (
     <article className="gh-place">
       <Link to={href} className="gh-place__photo" tabIndex={-1} aria-hidden={!image}>
-        {image && <img src={image} alt={[property.title, property.address].filter(Boolean).join(', ')} loading="lazy" decoding="async" />}
+        {image && <Photo src={image} alt={[property.title, property.address].filter(Boolean).join(', ')} loading="lazy" decoding="async" />}
         {image && <LandTrace trace={property.trace} />}
         {typeKey && <span className="gh-place__type">{t(typeKey)}</span>}
       </Link>

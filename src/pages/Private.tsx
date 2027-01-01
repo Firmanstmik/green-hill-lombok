@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -146,7 +147,7 @@ export default function Private() {
             <div className="gh-pv-hero__view">
               <PillButton href={whatsapp}>{t('private.page.talk')}</PillButton>
               <div className="gh-pv-hero__photo">
-                <img src={hero.src} alt={t('private.page.heroAlt')} style={{ objectPosition: hero.focus }} width={2400} height={1406} fetchPriority="high" />
+                <Photo src={hero.src} alt={t('private.page.heroAlt')} style={{ objectPosition: hero.focus }} width={2400} height={1406} fetchPriority="high" />
               </div>
             </div>
           </section>
@@ -168,7 +169,7 @@ export default function Private() {
                     </button>
                   </div>
                   <div className="gh-view gh-pv-tile__photo">
-                    <img src={photos[key].src} alt="" style={{ objectPosition: photos[key].focus }} width={1200} height={1000} loading="lazy" decoding="async" />
+                    <Photo src={photos[key].src} alt="" style={{ objectPosition: photos[key].focus }} width={1200} height={1000} loading="lazy" decoding="async" />
                   </div>
                 </li>
               ))}
@@ -183,7 +184,7 @@ export default function Private() {
             </div>
             <div className="gh-pv-why__scene">
               <div className="gh-pv-why__photo">
-                <img src={why.src} alt={t('private.page.why.imageAlt')} style={{ objectPosition: why.focus ?? (why.custom ? undefined : '72% 30%') }} width={2400} height={1500} loading="lazy" decoding="async" />
+                <Photo src={why.src} alt={t('private.page.why.imageAlt')} style={{ objectPosition: why.focus ?? (why.custom ? undefined : '72% 30%') }} width={2400} height={1500} loading="lazy" decoding="async" />
               </div>
               <ul className="gh-pv-points">
                 {POINTS.map(([key, Icon]) => (

@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Link } from 'react-router-dom';
 import { PillButton } from '@/components/brand/PillButton';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -46,7 +47,7 @@ export function FinalCTA() {
         <div className="gh-talk__photos">
           {photos.map((photo, i) => (
             <div key={i} className="gh-view">
-              <img src={photo.src} alt={photo.alt ?? ''} style={{ objectPosition: photo.focus }} width={1086} height={1448} loading="lazy" decoding="async" />
+              <Photo src={photo.src} alt={photo.alt ?? ''} style={{ objectPosition: photo.focus }} width={1086} height={1448} loading="lazy" decoding="async" />
               {i === photos.length - 1 && <ReeceScene name="greet" />}
             </div>
           ))}

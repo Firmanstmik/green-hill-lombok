@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { fastStart } from "./scripts/fast-start";
 
 /**
  * Site-wide social image (public/share/home.jpg, made by scripts/build-share-cards.mjs).
@@ -47,6 +48,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    fastStart((loadEnv(mode, process.cwd(), "VITE_").VITE_SUPABASE_URL ?? "").trim()),
     socialImage((loadEnv(mode, process.cwd(), "").VITE_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "")).trim().replace(/\/+$/, "")),
   ],
   resolve: {

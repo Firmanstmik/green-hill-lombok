@@ -14,3 +14,7 @@ if (typeof window !== "undefined") Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+// The browser fetches a language when somebody reads it; the tests have them all.
+const { loadLanguage } = await import("@/lib/i18n/languages");
+await Promise.all((["id", "nl", "es"] as const).map(loadLanguage));

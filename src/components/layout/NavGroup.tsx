@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -142,7 +143,7 @@ export function NavGroup({ label, items: pages, className }: Props) {
                         onClick={() => setOpen(false)}
                       >
                         <span className="gh-mega__photo">
-                          <img src={item.picture.src} alt="" style={{ objectPosition: item.picture.focus }} width={1120} height={672} decoding="async" />
+                          <Photo src={item.picture.src} alt="" style={{ objectPosition: item.picture.focus }} width={1120} height={672} decoding="async" />
                         </span>
                         <span className="gh-mega__label">
                           <span>{t(item.labelKey)}</span>

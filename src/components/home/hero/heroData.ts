@@ -3,10 +3,15 @@
 import gardenPhoto from '@/assets/greenhill/hero-masters/green-hill-hero-garden.webp';
 import landPhoto from '@/assets/greenhill/hero-masters/green-hill-hero-section-1.webp';
 import developmentPhoto from '@/assets/greenhill/hero-masters/green-hill-hero-development.webp';
+import gardenPhone from '@/assets/greenhill/hero-masters/phone/green-hill-hero-garden-phone.webp';
+import landPhone from '@/assets/greenhill/hero-masters/phone/green-hill-hero-section-1-phone.webp';
+import developmentPhone from '@/assets/greenhill/hero-masters/phone/green-hill-hero-development-phone.webp';
 
 export type HeroSlide = {
   id: string;
   src: string;
+  /** The same view cropped upright for phones (scripts/build-hero-phone.mjs). */
+  phone: string;
   width: number;
   height: number;
   /** Focal point for object-fit: cover, per breakpoint. */
@@ -21,6 +26,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'villas',
     src: gardenPhoto,
+    phone: gardenPhone,
     width: 1536,
     height: 1024,
     focus: { desktop: '60% 58%', mobile: '46% 50%' },
@@ -31,6 +37,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'land',
     src: landPhoto,
+    phone: landPhone,
     width: 1672,
     height: 940,
     focus: { desktop: '50% 45%', mobile: '62% 42%' },
@@ -41,6 +48,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'development',
     src: developmentPhoto,
+    phone: developmentPhone,
     width: 1536,
     height: 1024,
     focus: { desktop: '50% 42%', mobile: '30% 40%' },

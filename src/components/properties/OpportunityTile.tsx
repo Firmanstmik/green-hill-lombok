@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Link } from 'react-router-dom';
 import { GhIconArrow, GhIconBed, GhIconPlot } from '@/components/brand/GhIcons';
 import type { Property } from '@/data/mockData';
@@ -35,7 +36,7 @@ export function OpportunityTile({ property, eager = false, teaserHref }: { prope
         className="gh-tile__link"
       >
         <span className="gh-tile__photo">
-          {image ? <img src={image} alt="" width={640} height={560} loading={eager ? 'eager' : 'lazy'} decoding="async" /> : null}
+          {image ? <Photo src={image} alt="" width={640} height={560} loading={eager ? 'eager' : 'lazy'} decoding="async" /> : null}
           {image && !discreet ? <LandTrace trace={property.trace} /> : null}
           {kindKey ? <span className="gh-tile__label gh-tile__kind">{t(kindKey)}</span> : null}
           {labels.map((label) => (

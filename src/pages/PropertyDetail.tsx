@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -793,7 +794,7 @@ const PropertyDetail = ({ teaser = false }: { teaser?: boolean }) => {
                     onClick={() => openPhoto(index)}
                     aria-label={`${t('properties.memo.viewPhoto')} ${index + 1}: ${altFor(src, property.title)}`}
                   >
-                    <img
+                    <Photo
                       src={src}
                       alt={altFor(src, property.title)}
                       width={1600}
@@ -860,7 +861,7 @@ const PropertyDetail = ({ teaser = false }: { teaser?: boolean }) => {
                 <h2 id="gh-pr-why">{t(teaser ? 'properties.memo.whyLookingAtThis' : 'properties.memo.whyGreenHill')}</h2>
                 <p>{property.whyGreenHill}</p>
                 <div className="gh-pr-why__by">
-                  <img src={portrait.src} alt="" width={144} height={192} loading="lazy" decoding="async" />
+                  <Photo src={portrait.src} alt="" width={144} height={192} loading="lazy" decoding="async" />
                   <span>{contact.name}</span>
                 </div>
               </section>
@@ -947,7 +948,7 @@ const PropertyDetail = ({ teaser = false }: { teaser?: boolean }) => {
             <div className="gh-pr-card">
               {price}
               <div className="gh-pr-agent">
-                <img src={portrait.src} alt="" width={144} height={192} loading="lazy" decoding="async" />
+                <Photo src={portrait.src} alt="" width={144} height={192} loading="lazy" decoding="async" />
                 <p>
                   <span>{t('properties.memo.speakWith')}</span>
                   <b>{contact.name}</b>
@@ -997,7 +998,7 @@ const PropertyDetail = ({ teaser = false }: { teaser?: boolean }) => {
 
         <section className="gh-pr-close" aria-labelledby="gh-pr-close">
           <div className="gh-pr-close__photo gh-view">
-            <img src={closing.src} alt="" style={{ objectPosition: closing.focus }} width={1672} height={941} loading="lazy" decoding="async" />
+            <Photo src={closing.src} alt="" style={{ objectPosition: closing.focus }} width={1672} height={941} loading="lazy" decoding="async" />
           </div>
           <div className="gh-pr-close__words">
             <HomeHeading id="gh-pr-close" text={t('properties.memo.interested')} />

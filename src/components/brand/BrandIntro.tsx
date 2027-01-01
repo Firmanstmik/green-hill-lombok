@@ -58,11 +58,21 @@ function logoReady(): Promise<unknown> {
 /** Admin, auth and developer pages have their own loading states. */
 const SKIP = /^\/(?:[a-z]{2}\/)?(?:admin|auth|invoice|email-preview|dashboard)(?:\/|$)/;
 
+/** The logo in index.html has already been on screen this long: the page itself is the better welcome. */
+const SLOW_MS = 2000;
+
+/** A slow phone or connection goes straight to the page. */
+function isSlow(): boolean {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return Boolean(connection?.saveData) || /2g|3g/.test(connection?.effectiveType ?? '') || (import.meta.env.PROD && performance.now() > SLOW_MS);
+}
+
 function shouldOpen(): boolean {
   if (typeof window === 'undefined' || SKIP.test(window.location.pathname)) return false;
   // Not inside the admin's live preview (an embedded frame or ?cms-preview): it would replay on every save.
   if (window.self !== window.top || /[?&]cms-preview=1/.test(window.location.search)) return false;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  if (isSlow()) return false;
   try {
     return sessionStorage.getItem(SEEN_KEY) !== '1';
   } catch {

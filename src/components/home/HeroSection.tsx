@@ -11,51 +11,12 @@ import { useContentImage, useContentText } from '@/content/hooks';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 /**
- * Preload the LCP master — single untouched WebP, same URL the carousel uses.
- */
-function useHeroPreload(slides: HeroSlide[]) {
-  const firstSrc = slides[0].src;
-  useEffect(() => {
-    const first = slides[0];
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.setAttribute('as', 'image');
-    link.type = 'image/webp';
-    link.href = first.src;
-    link.setAttribute('fetchpriority', 'high');
-    document.head.appendChild(link);
-    return () => link.remove();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [firstSrc]);
-}
-
-/**
- * Warm the next master before the crossfade so the plate never flashes empty.
- */
-function useHeroPrefetch(slides: HeroSlide[], nextIndex: number) {
-  const nextSrc = slides[nextIndex]?.src;
-  useEffect(() => {
-    const next = slides[nextIndex];
-    if (!next) return;
-
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.setAttribute('as', 'image');
-    link.type = 'image/webp';
-    link.href = next.src;
-    link.setAttribute('fetchpriority', 'low');
-    document.head.appendChild(link);
-    return () => link.remove();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nextIndex, nextSrc]);
-}
-
-/**
  * Knows which hero photographs are decoded and ready to show. Warms them in
- * order — the one on screen, then the next, then the rest — so a crossfade
- * never reveals an empty plate.
+ * order — the one on screen, then the next — so a crossfade never reveals an
+ * empty plate. The next one waits until the page itself is open: a slow phone
+ * spends its first seconds on what can be seen.
  */
-function useHeroImages(slides: HeroSlide[], activeIndex: number) {
+function useHeroImages(slides: HeroSlide[], activeIndex: number, open: boolean) {
   const ready = useRef(new Map<string, Promise<void>>());
   const done = useRef(new Set<string>());
 
@@ -77,22 +38,27 @@ function useHeroImages(slides: HeroSlide[], activeIndex: number) {
     return promise;
   }, []);
 
-  const order = slides.map((_, i) => slides[(activeIndex + i) % slides.length].src).join('|');
+  const here = slides[activeIndex].src;
+  const next = slides[(activeIndex + 1) % slides.length].src;
   useEffect(() => {
+    let timer = 0;
     let cancelled = false;
-    void (async () => {
-      for (const src of order.split('|')) {
-        if (cancelled) return;
-        await load(src);
-      }
-    })();
+    void load(here).then(() => {
+      if (!cancelled && open) timer = window.setTimeout(() => void load(next), NEXT_PHOTO_MS);
+    });
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
-  }, [order, load]);
+  }, [here, next, load, open]);
 
   return { isReady: (src: string) => done.current.has(src), load };
 }
+
+/** After the page has opened, and well before the next photograph is due. */
+const NEXT_PHOTO_MS = 2200;
+/** The widths at which the hero stands upright (gh-home.css). */
+const PHONE = '(max-width: 639px)';
 
 /** The three hero chapters with Reece's published photographs, names and descriptions. */
 function useEditableHeroSlides(): HeroSlide[] {
@@ -103,6 +69,7 @@ function useEditableHeroSlides(): HeroSlide[] {
   const t1 = useContentText('cms.home.hero.slide1.title');
   const t2 = useContentText('cms.home.hero.slide2.title');
   const t3 = useContentText('cms.home.hero.slide3.title');
+  const [phone] = useState(() => window.matchMedia(PHONE).matches);
   return [
     [i1, t1],
     [i2, t2],
@@ -112,7 +79,7 @@ function useEditableHeroSlides(): HeroSlide[] {
     const img = image as ReturnType<typeof useContentImage>;
     return {
       ...base,
-      src: img.src,
+      src: phone && !img.custom ? base.phone : img.src,
       alt: img.alt || base.alt,
       title: (title as string | undefined) || t(base.titleKey),
       focus: img.custom && img.focus ? { desktop: img.focus, mobile: img.focus } : base.focus,
@@ -147,9 +114,7 @@ export function HeroSection() {
     []
   );
 
-  useHeroPreload(slides);
-  useHeroPrefetch(slides, (slide + 1) % total);
-  const images = useHeroImages(slides, slide);
+  const images = useHeroImages(slides, slide, open);
   const imagesRef = useRef(images);
   imagesRef.current = images;
   const slidesRef = useRef(slides);

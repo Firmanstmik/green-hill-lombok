@@ -26,10 +26,29 @@
     <meta property="og:description" content="Land, villas and development opportunities in Lombok, visited and chosen in person. Start with a conversation with Reece.">
     <meta name="twitter:description" content="Land, villas and development opportunities in Lombok, visited and chosen in person. Start with a conversation with Reece.">
     <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      body { margin: 0; background: #fbfbf6; }
+      .gh-boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; background: #fbfbf6; }
+      .gh-boot img { width: 176px; height: auto; }
+      .gh-first .gh-boot > * { visibility: hidden; }
+      .gh-boot i { width: 46px; height: 2px; overflow: hidden; background: rgba(199, 157, 90, .28); }
+      .gh-boot i::after { content: ""; display: block; height: 100%; background: #c79d5a; animation: gh-boot-line 1.6s ease-in-out infinite; }
+      @keyframes gh-boot-line { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+      @media (prefers-reduced-motion: reduce) { .gh-boot i::after { animation: none; } }
+    </style>
+    <script>
+      /* On a quick first visit the logo is about to draw itself (BrandIntro), so this one waits; a slow phone sees it at once. */
+      try {
+        if ((navigator.deviceMemory || 8) >= 8 && !/2g|3g/.test((navigator.connection || {}).effectiveType || '') && sessionStorage.getItem('gh-opening-seen') !== '1') {
+          document.documentElement.className += ' gh-first';
+          setTimeout(function () { document.documentElement.classList.remove('gh-first'); }, 900);
+        }
+      } catch (e) { /* no storage: the logo simply shows */ }
+    </script>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="gh-boot"><img src="/src/assets/greenhill/hero/green-hill-logo-solid-112.webp" width="410" height="112" alt="Green Hill Lombok" /><i></i></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

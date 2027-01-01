@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -215,7 +216,7 @@ export default function Enquire() {
               </div>
               {opportunity ? (
                 <article className="gh-en__brief">
-                  {opportunity.image ? <img src={opportunity.image} alt="" width={640} height={480} /> : null}
+                  {opportunity.image ? <Photo src={opportunity.image} alt="" width={640} height={480} /> : null}
                   <div>
                     <h2>{opportunity.title}</h2>
                     {isSampleOpportunity(record ?? {}) ? <span className="gh-en__sample">{t('properties.archive.sampleLabel')}</span> : null}
@@ -229,7 +230,7 @@ export default function Enquire() {
                 </article>
               ) : (
                 <div className="gh-view gh-en__view">
-                  <img src={view.src} alt="" style={{ objectPosition: view.focus }} width={1600} height={1302} />
+                  <Photo src={view.src} alt="" style={{ objectPosition: view.focus }} width={1600} height={1302} />
                   <ReeceScene name="greet" />
                 </div>
               )}

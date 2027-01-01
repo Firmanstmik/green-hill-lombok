@@ -1,12 +1,9 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState, useTransition, ReactNode, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import enTranslations from '@/lib/i18n/translations/en.json';
-import idTranslations from '@/lib/i18n/translations/id.json';
-import nlTranslations from '@/lib/i18n/translations/nl.json';
-import esTranslations from '@/lib/i18n/translations/es.json';
+import { loadLanguage, wordsOf, type SupportedLanguage } from '@/lib/i18n/languages';
 import { useContentState } from '@/content/ContentContext';
 
-export type SupportedLanguage = 'en' | 'id' | 'nl' | 'es';
+export type { SupportedLanguage };
 
 export interface LanguageContextType {
   language: SupportedLanguage;
@@ -23,16 +20,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 const SUPPORTED_LANGUAGES: SupportedLanguage[] = ['en', 'id', 'nl', 'es'];
 const STORAGE_KEY = 'greenhill_language_preference';
 
-/** Static map — avoids Vite dynamic JSON import() failures (raw application/json). */
-const TRANSLATIONS: Record<SupportedLanguage, Record<string, any>> = {
-  en: enTranslations,
-  id: idTranslations,
-  nl: nlTranslations,
-  es: esTranslations,
-};
+const ENGLISH = wordsOf('en') as Record<string, any>;
 
 function loadTranslations(lang: SupportedLanguage): Record<string, any> {
-  return TRANSLATIONS[lang] ?? TRANSLATIONS.en;
+  return (wordsOf(lang) as Record<string, any> | undefined) ?? ENGLISH;
 }
 
 function resolveKey(key: string, obj: Record<string, any>): string | undefined {
@@ -73,6 +64,11 @@ function resolveLanguage(urlLang: string | undefined): SupportedLanguage {
   return readStoredLanguage() ?? detectLanguage();
 }
 
+/** The language the page at this address opens in. */
+export function openingLanguage(pathname: string): SupportedLanguage {
+  return resolveLanguage(getLangFromPath(pathname));
+}
+
 interface LanguageProviderProps {
   children: ReactNode;
 }
@@ -90,26 +86,45 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   );
   const [isLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const enFallbackRef = useRef<Record<string, any>>(TRANSLATIONS.en);
+  const enFallbackRef = useRef<Record<string, any>>(ENGLISH);
 
   useEffect(() => {
+    let current = true;
     setTranslations(loadTranslations(language));
-    enFallbackRef.current = TRANSLATIONS.en;
+    if (!wordsOf(language)) {
+      // Opened without its words (a dropped connection): English shows until they arrive.
+      loadLanguage(language).then(() => current && setTranslations(loadTranslations(language)), () => undefined);
+    }
+    return () => {
+      current = false;
+    };
   }, [language]);
 
   // URL is authoritative when it contains a supported lang prefix
   useEffect(() => {
     if (!urlLang) return;
     if (urlLang === language) return;
-    startTransition(() => {
-      setLanguageState(urlLang);
-      localStorage.setItem(STORAGE_KEY, urlLang);
-    });
+    let current = true;
+    const change = () => {
+      if (!current) return;
+      startTransition(() => {
+        setLanguageState(urlLang);
+        setTranslations(loadTranslations(urlLang));
+        localStorage.setItem(STORAGE_KEY, urlLang);
+      });
+    };
+    if (wordsOf(urlLang)) change();
+    else loadLanguage(urlLang).then(change, change);
+    return () => {
+      current = false;
+    };
   }, [urlLang, language]);
 
   const handleSetLanguage = useCallback(
-    (newLang: SupportedLanguage) => {
+    async (newLang: SupportedLanguage) => {
       if (newLang === language) return;
+      // The words come first, so the page changes once, in one go.
+      if (!wordsOf(newLang)) await loadLanguage(newLang).catch(() => undefined);
 
       localStorage.setItem(STORAGE_KEY, newLang);
 
@@ -123,6 +138,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
       startTransition(() => {
         setLanguageState(newLang);
+        setTranslations(loadTranslations(newLang));
 
         const pathSegments = location.pathname.split('/').filter(Boolean);
         if (SUPPORTED_LANGUAGES.includes(pathSegments[0] as SupportedLanguage)) {

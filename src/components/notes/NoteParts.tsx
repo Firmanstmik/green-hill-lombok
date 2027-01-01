@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Link } from 'react-router-dom';
 import { PillButton } from '@/components/brand/PillButton';
 import { HomeHeading } from '@/components/home/HomeHeading';
@@ -30,7 +31,7 @@ export function NoteEntry({ note, as }: { note: NotesArticle; as: 'row' | 'card'
   const content = getNoteContent(note, language);
   return (
     <li className={`gh-nt-${as}`}>
-      <div className="gh-view">{note.heroImage ? <img src={note.heroImage} alt="" loading="lazy" decoding="async" /> : null}</div>
+      <div className="gh-view">{note.heroImage ? <Photo src={note.heroImage} alt="" loading="lazy" decoding="async" /> : null}</div>
       <div className="gh-nt-words">
         <NoteMeta note={note} />
         <h3>
@@ -49,7 +50,7 @@ export function NotesClosing({ title, lead }: { title: string; lead?: string }) 
   return (
     <section className="gh-nt-close" aria-labelledby="gh-nt-close-title">
       <div className="gh-nt-close__photo gh-view">
-        <img src={photo.src} alt="" style={{ objectPosition: photo.focus }} width={1536} height={1024} loading="lazy" decoding="async" />
+        <Photo src={photo.src} alt="" style={{ objectPosition: photo.focus }} width={1536} height={1024} loading="lazy" decoding="async" />
       </div>
       <div className="gh-nt-close__words">
         <HomeHeading id="gh-nt-close-title" text={title} />

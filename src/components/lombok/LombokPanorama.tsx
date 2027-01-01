@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { useHeroOpen } from '@/components/home/hero/useHeroOpen';
 
@@ -73,7 +74,7 @@ export function LombokPanorama({ panels, label }: { panels: Panel[]; label: stri
         {panels.map((panel, i) => (
           <li key={panel.id} style={{ '--n': i - middle, '--far': Math.abs(i - middle) } as CSSProperties}>
             <a href={`#${panel.id}`} onClick={(e) => go(e, panel.id)}>
-              <img src={panel.src} alt="" style={panel.focus ? { objectPosition: panel.focus } : undefined} width={520} height={680} decoding="async" />
+              <Photo src={panel.src} alt="" style={panel.focus ? { objectPosition: panel.focus } : undefined} width={520} height={680} decoding="async" />
               <span>{panel.label}</span>
             </a>
           </li>

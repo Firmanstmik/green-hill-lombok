@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import type { Property } from '@/data/mockData';
@@ -83,7 +84,7 @@ export function OpportunityCard({ property, index, teaserHref, feature = false }
       <Link to={destination} className="gh-plate__link">
         <div className="gh-plate__media">
           {image ? (
-            <img
+            <Photo
               src={image}
               alt=""
               className="gh-plate__img"

@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useId, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { BrandCurveMark } from '@/components/brand/BrandCurveMark';
@@ -44,7 +45,7 @@ export function FounderSection() {
                 ))}
               </span>
             </p>
-            <img className="gh-welcome__face" src={portrait.src} alt={portrait.alt ?? ''} style={{ objectPosition: portrait.focus }} width={64} height={64} loading="lazy" decoding="async" />
+            <Photo className="gh-welcome__face" src={portrait.src} alt={portrait.alt ?? ''} style={{ objectPosition: portrait.focus }} width={64} height={64} loading="lazy" decoding="async" />
             <b>{t('founder.name')}</b>
             <span>{t('founder.role')}</span>
           </figcaption>

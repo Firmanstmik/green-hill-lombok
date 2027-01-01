@@ -1,5 +1,7 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { openingLanguage } from "./contexts/LanguageContext";
+import { loadLanguage } from "./lib/i18n/languages";
 import "./index.css";
 /* Component stylesheets on the design tokens; after index.css so they lead. */
 import "./styles/gh-collection.css";
@@ -22,4 +24,7 @@ import "./styles/gh-motion.css";
 import "./styles/gh-trace.css";
 import "./styles/gh-mobile.css";
 
-createRoot(document.getElementById("root")!).render(<App />);
+/* index.html already shows the logo; the page takes over once its styles and words are here. */
+Promise.all([window.__ghCss, loadLanguage(openingLanguage(window.location.pathname)).catch(() => undefined)]).then(() => {
+  createRoot(document.getElementById("root")!).render(<App />);
+});

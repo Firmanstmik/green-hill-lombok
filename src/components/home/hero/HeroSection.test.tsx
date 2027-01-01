@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { CurrencyProvider } from '@/contexts/CurrencyContext';
@@ -97,11 +97,29 @@ describe('hero: image delivery', () => {
     expect(img.style.getPropertyValue('--gh-focus-mobile')).toBe(HERO_SLIDES[0].focus.mobile);
   });
 
-  it('warms the next photograph once, not the one on screen', async () => {
+  it('fetches the next photograph only after the page has opened, and never the third', async () => {
+    const asked: string[] = [];
+    class FakeImage {
+      onload: (() => void) | null = null;
+      decoding = '';
+      set src(url: string) {
+        asked.push(url);
+        queueMicrotask(() => this.onload?.());
+      }
+    }
+    const realImage = window.Image;
+    window.Image = FakeImage as unknown as typeof Image;
     renderHero();
     await screen.findByRole('heading', { level: 1 });
-    const links = [...document.head.querySelectorAll('link[rel="preload"][as="image"][fetchpriority="low"]')];
-    expect(links.map((l) => l.getAttribute('href'))).toEqual([HERO_SLIDES[1].src]);
+    await new Promise((r) => setTimeout(r, 300));
+    const photos = () => asked.filter((src) => HERO_SLIDES.some((s) => s.src === src));
+    expect(photos()).toEqual([HERO_SLIDES[0].src]);
+    await waitFor(() => expect(photos()).toEqual([HERO_SLIDES[0].src, HERO_SLIDES[1].src]), { timeout: 4000 });
+    window.Image = realImage;
+  });
+
+  it('has an upright version of every photograph for phones', () => {
+    expect(new Set(HERO_SLIDES.map((s) => s.phone)).size).toBe(3);
   });
 
   it('ships three distinct photographs', () => {

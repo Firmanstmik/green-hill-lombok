@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -197,9 +198,9 @@ export default function About() {
               <Frame />
               <div className="gh-ab-arch__in">
                 <div className="gh-ab-arch__view">
-                  <img src={view.src} alt="" style={{ objectPosition: view.focus }} width={1280} height={720} />
+                  <Photo src={view.src} alt="" style={{ objectPosition: view.focus }} width={1280} height={720} />
                 </div>
-                <img className="gh-ab-arch__reece" src={portrait.src} alt={t('about.page.hero.imageAlt')} width={900} height={1734} fetchPriority="high" />
+                <Photo className="gh-ab-arch__reece" src={portrait.src} alt={t('about.page.hero.imageAlt')} width={900} height={1734} fetchPriority="high" />
               </div>
             </div>
             <div className="gh-ab-hero__say">
@@ -219,11 +220,11 @@ export default function About() {
             <div className="gh-ab-caps">
               <figure className="gh-ab-cap">
                 <Frame />
-                <div><img src={ride.src} alt={t('about.page.story.rideAlt')} style={{ objectPosition: ride.focus }} width={900} height={1668} loading="lazy" /></div>
+                <div><Photo src={ride.src} alt={t('about.page.story.rideAlt')} style={{ objectPosition: ride.focus }} width={900} height={1668} loading="lazy" /></div>
               </figure>
               <figure className="gh-ab-cap">
                 <Frame />
-                <div><img src={beach.src} alt={t('about.page.place.imageAlt')} style={{ objectPosition: beach.focus }} width={900} height={1668} loading="lazy" /></div>
+                <div><Photo src={beach.src} alt={t('about.page.place.imageAlt')} style={{ objectPosition: beach.focus }} width={900} height={1668} loading="lazy" /></div>
               </figure>
             </div>
             <div className="gh-ab-story__words">
@@ -250,7 +251,7 @@ export default function About() {
             <div className="gh-ab-round">
               <Frame />
               <div>
-                <img src={reece.src} alt={t('about.page.story.imageAlt')} style={{ objectPosition: reece.focus }} width={1152} height={864} loading="lazy" />
+                <Photo src={reece.src} alt={t('about.page.story.imageAlt')} style={{ objectPosition: reece.focus }} width={1152} height={864} loading="lazy" />
               </div>
               <i aria-hidden>“</i>
             </div>
@@ -264,7 +265,7 @@ export default function About() {
             <ul className="gh-ab-cards" ref={cards}>
               {PRINCIPLES.map((key) => (
                 <li key={key} className="gh-ab-card" tabIndex={0}>
-                  <img src={principles[key].src} alt="" style={{ objectPosition: principles[key].focus }} width={1100} height={1467} loading="lazy" />
+                  <Photo src={principles[key].src} alt="" style={{ objectPosition: principles[key].focus }} width={1100} height={1467} loading="lazy" />
                   <div>
                     <h3>{t(`about.page.approach.items.${key}.title`)}</h3>
                     <div className="gh-ab-card__say">

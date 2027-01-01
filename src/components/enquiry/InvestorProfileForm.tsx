@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { GhIconArrow } from '@/components/brand/GhIcons';
 import { contentValue, useContentState } from '@/content/ContentContext';
@@ -233,7 +234,7 @@ export function InvestorProfileForm({
     <form ref={formRef} className="gh-priv-form" onSubmit={onSubmit} noValidate>
       {opportunity ? (
         <div className="gh-priv-field gh-priv-field--full gh-enquiry-about">
-          {opportunity.image ? <img src={opportunity.image} alt="" /> : null}
+          {opportunity.image ? <Photo src={opportunity.image} alt="" /> : null}
           <div>
             <span className="gh-priv-field__label">{t('enquiry.form.about')}</span>
             <p className="gh-enquiry-about__title">

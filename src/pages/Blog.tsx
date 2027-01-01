@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
@@ -81,7 +82,7 @@ const Notes = () => {
         <main ref={main} className="gh-app-shell-main">
           <section className="gh-nt-hero" aria-labelledby="gh-nt-title">
             <div className="gh-nt-hero__photo">
-              <img src={hero.src} alt="" style={{ objectPosition: hero.focus }} width={2200} height={1350} fetchPriority="high" />
+              <Photo src={hero.src} alt="" style={{ objectPosition: hero.focus }} width={2200} height={1350} fetchPriority="high" />
             </div>
             <div className="gh-nt-hero__words">
               <HomeHeading as="h1" id="gh-nt-title" text={t('notes.page.headline')} />
@@ -91,7 +92,7 @@ const Notes = () => {
 
           {!opening ? null : lead && leadText ? (
             <article className="gh-nt-lead" aria-labelledby="gh-nt-lead-title">
-              <div className="gh-view gh-nt-lead__photo">{lead.heroImage ? <img src={lead.heroImage} alt={lead.heroAlt} decoding="async" /> : null}</div>
+              <div className="gh-view gh-nt-lead__photo">{lead.heroImage ? <Photo src={lead.heroImage} alt={lead.heroAlt} decoding="async" /> : null}</div>
               <div className="gh-nt-lead__words">
                 <NoteMeta note={lead} />
                 <h2 id="gh-nt-lead-title">
@@ -104,7 +105,7 @@ const Notes = () => {
           ) : (
             <section className="gh-nt-lead" aria-labelledby="gh-nt-lead-title">
               <div className="gh-view gh-nt-lead__photo">
-                <img src={journal.src} alt={t('notes.page.journalImageAlt')} style={{ objectPosition: journal.focus }} decoding="async" />
+                <Photo src={journal.src} alt={t('notes.page.journalImageAlt')} style={{ objectPosition: journal.focus }} decoding="async" />
               </div>
               <div className="gh-nt-lead__words">
                 <h2 id="gh-nt-lead-title">{wholeWords(t('notes.page.featuredEmptyTitle'))}</h2>
@@ -126,7 +127,7 @@ const Notes = () => {
                   ? trail.map((note) => <NoteEntry key={note.id} note={note} as="row" />)
                   : themes.map(({ key, photo }) => (
                       <li key={key} className="gh-nt-row gh-nt-row--theme">
-                        <div className="gh-view"><img src={photo.src} alt="" style={{ objectPosition: photo.focus }} loading="lazy" decoding="async" /></div>
+                        <div className="gh-view"><Photo src={photo.src} alt="" style={{ objectPosition: photo.focus }} loading="lazy" decoding="async" /></div>
                         <div className="gh-nt-words">
                           <h3>{t(`notes.page.themes.${key}.label`)}</h3>
                           <p>{wholeWords(t(`notes.page.themes.${key}.body`))}</p>

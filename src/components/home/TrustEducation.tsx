@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { Link } from 'react-router-dom';
 import { GhIconArrow, GhIconHills, GhIconPalm, GhIconRoad, GhIconRose } from '@/components/brand/GhIcons';
 import { PillButton } from '@/components/brand/PillButton';
@@ -22,7 +23,7 @@ export function TrustEducation() {
     <section id="why-lombok" className="gh-home__section" aria-labelledby="gh-why-title">
       <div className="gh-lombok">
         <div className="gh-view gh-why__photo">
-          <img src={photo.src} alt={photo.alt ?? ''} style={{ objectPosition: photo.focus }} width={1094} height={1438} loading="lazy" decoding="async" />
+          <Photo src={photo.src} alt={photo.alt ?? ''} style={{ objectPosition: photo.focus }} width={1094} height={1438} loading="lazy" decoding="async" />
           <ReeceScene name="ride" />
         </div>
         <div className="gh-why__words">

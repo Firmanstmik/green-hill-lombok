@@ -1,3 +1,4 @@
+import { Photo } from '@/components/media/Photo';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { HomeHeading } from '@/components/home/HomeHeading';
 import { ReeceScene } from '@/components/home/reece/ReeceScene';
@@ -67,7 +68,7 @@ export function SouthLombok({ title, body, views }: { title: string; body: strin
         </div>
         <div className="gh-lo-south__stage">
           {views.map((view, i) => (
-            <img
+            <Photo
               key={view.id}
               src={view.src}
               alt={i === now ? view.alt : ''}
