@@ -887,13 +887,13 @@
 }
 
 /* Locale + menu controls sit in ivory on the hero. */
-.gh-nav--hero .gh-nav-hero__end button[aria-label="Language & Currency"],
-.gh-nav--hero .gh-nav-hero__mobile button[aria-label="Language & Currency"] {
+.gh-nav--hero .gh-nav-hero__end button.gh-locale-trigger,
+.gh-nav--hero .gh-nav-hero__mobile button.gh-locale-trigger {
   color: rgba(241, 237, 229, 0.78);
 }
 
-.gh-nav--hero .gh-nav-hero__end button[aria-label="Language & Currency"]:hover,
-.gh-nav--hero .gh-nav-hero__mobile button[aria-label="Language & Currency"]:hover {
+.gh-nav--hero .gh-nav-hero__end button.gh-locale-trigger:hover,
+.gh-nav--hero .gh-nav-hero__mobile button.gh-locale-trigger:hover {
   color: #f1ede5;
   background: rgba(241, 237, 229, 0.1);
 }

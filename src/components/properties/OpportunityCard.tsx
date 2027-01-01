@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import type { Property } from '@/data/mockData';
-import { useOpportunityPriceLines } from '@/lib/opportunityPrice';
+import { useOpportunityPrice } from '@/lib/opportunityPrice';
 import { useLanguage } from '@/contexts/LanguageContext';
 import {
   isPrivateOpportunity,
@@ -64,7 +64,7 @@ export function OpportunityCard({ property, index, teaserHref, feature = false }
     ?? (discreet ? `/${language}/enquire?opportunity=${encodeURIComponent(key)}` : `/${language}/property/${key}`);
   const statusKey = statusTranslationKey(property);
   const status = statusKey ? t(statusKey) : rawStatus(property);
-  const price = useOpportunityPriceLines(property);
+  const price = useOpportunityPrice(property);
   const summary = plainText(record.summary) || plainText(property.description);
   const place = placeLine(record);
   const ownership = String(property.ownership || '').trim();
@@ -110,10 +110,7 @@ export function OpportunityCard({ property, index, teaserHref, feature = false }
             {discreet ? (
               t('properties.archive.privateNote')
             ) : price ? (
-              <>
-                <span>{price.primary}</span>
-                {price.secondary ? <span className="gh-plate__price-alt">{price.secondary}</span> : null}
-              </>
+              <span>{price}</span>
             ) : (
               t('selected.priceOnRequest')
             )}

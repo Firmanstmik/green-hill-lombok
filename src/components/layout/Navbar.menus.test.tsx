@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { CurrencyProvider } from '@/contexts/CurrencyContext';
@@ -56,21 +56,19 @@ describe('navbar: Why Lombok', () => {
   });
 });
 
-describe('navbar: language and currency', () => {
+describe('navbar: language', () => {
   it('shows the choice at once, then changes the page', async () => {
     renderNav('/en/about');
-    fireEvent.click(await screen.findByRole('button', { name: 'Language & Currency' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Language' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Nederlands' }));
     expect(screen.getByRole('button', { name: 'Nederlands' })).toHaveAttribute('aria-current', 'true');
     expect(await screen.findAllByRole('link', { name: 'Praat met Reece' })).not.toHaveLength(0);
   });
 
-  it('changes currency and stays open', async () => {
+  it('offers languages only', async () => {
     renderNav('/en/about');
-    fireEvent.click(await screen.findByRole('button', { name: 'Language & Currency' }));
-    await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'IDR' }));
-    });
-    expect(screen.getByRole('button', { name: 'IDR' })).toHaveAttribute('aria-current', 'true');
+    fireEvent.click(await screen.findByRole('button', { name: 'Language' }));
+    const panel = await screen.findByRole('dialog', { name: 'Language' });
+    expect(within(panel).getAllByRole('button').map((b) => b.textContent)).toEqual(['English', 'Bahasa Indonesia', 'Nederlands', 'Español']);
   });
 });

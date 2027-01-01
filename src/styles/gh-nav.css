@@ -1,4 +1,4 @@
-/* Navbar: links, their dropdown, and the language and currency panel. */
+/* Navbar: links, their dropdown, and the language panel. */
 .gh-nav--solid { background: rgba(253, 252, 249, 0.86); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
 
 .gh-nav .gh-nav-hero__link,
@@ -39,8 +39,8 @@
 
 /* Bar and phone menu: shared by every page */
 .gh-nav .gh-nav-hero__mobile .gh-nav-logo__img { height: 2.35rem; }
-.gh-nav--hero :is(.gh-nav-hero__end, .gh-nav-hero__mobile) button[aria-label="Language & Currency"] { color: #17382e; }
-.gh-nav--hero :is(.gh-nav-hero__end, .gh-nav-hero__mobile) button[aria-label="Language & Currency"]:hover { color: #17382e; background: rgba(23, 56, 46, 0.07); }
+.gh-nav--hero :is(.gh-nav-hero__end, .gh-nav-hero__mobile) button.gh-locale-trigger { color: #17382e; }
+.gh-nav--hero :is(.gh-nav-hero__end, .gh-nav-hero__mobile) button.gh-locale-trigger:hover { color: #17382e; background: rgba(23, 56, 46, 0.07); }
 .gh-nav .gh-nav-cta { gap: 0.6rem; height: 3rem; padding: 0 1.4rem; border: 0; border-radius: 999px; background: #2f5d3a; box-shadow: none; color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.005em; transform: none; transition: background-color 0.3s ease; }
 .gh-nav .gh-nav-cta:hover { background: #24492d; color: #fff; box-shadow: none; transform: none; }
 .gh-nav .gh-nav-cta svg { display: block; width: 18px; height: 18px; transform: none; opacity: 1; }
@@ -101,13 +101,6 @@
 .gh-locale__wave svg { display: block; width: 100%; height: auto; }
 
 /* Currency: one track, one sliding thumb. */
-.gh-locale__head { margin: 0.75rem 1rem 0.5rem; font-size: 0.8125rem; font-weight: 500; color: #55695f; }
-.gh-locale__units { display: flex; padding: 0; border-radius: 17px; background: rgba(23, 56, 46, 0.075); }
-.gh-locale__units li:not(.gh-locale__unit-thumb) { flex: 1; }
-.gh-locale__unit-thumb { position: absolute; inset: 0 auto 0 0; padding: 3px; }
-.gh-locale__unit-thumb::before { content: ""; display: block; height: 100%; border-radius: 14px; background: #fff; box-shadow: 0 1px 1px rgba(10, 30, 23, 0.08), 0 3px 10px rgba(10, 30, 23, 0.14); }
-.gh-locale__unit { position: relative; width: 100%; height: 44px; font-size: 0.875rem; font-weight: 500; color: #3f5a50; transition: color 0.25s ease; -webkit-tap-highlight-color: transparent; }
-.gh-locale__unit.is-current { font-weight: 600; color: #17382e; }
 
 /* Why Lombok: the bar unrolls into a sheet of the same paper. Its edges are the page's own. */
 .gh-nav:has(.gh-nav-group.is-open) { border-color: transparent; background: #fbfbf6; box-shadow: none; }

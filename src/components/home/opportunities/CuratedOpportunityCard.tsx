@@ -3,7 +3,7 @@ import { GhIconBed, GhIconPlace, GhIconPlot, GhIconSeal } from '@/components/bra
 import { PillButton } from '@/components/brand/PillButton';
 import type { Property } from '@/data/mockData';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useOpportunityPriceLines } from '@/lib/opportunityPrice';
+import { useOpportunityPrice } from '@/lib/opportunityPrice';
 import { LandTrace } from '@/components/properties/LandTrace';
 import { isSampleOpportunity, landSizeLabel, opportunityLensOf, statusTranslationKey } from '@/components/properties/opportunityMeta';
 import { opportunityImage } from './selectCuratedOpportunities';
@@ -23,7 +23,7 @@ export function CuratedOpportunityCard({ property }: { property: Property }) {
   const image = opportunityImage(property);
   const href = `/${language}/property/${property.id}`;
   // The price exactly as Green Hill set it; a conversion would only repeat it less precisely.
-  const price = useOpportunityPriceLines(property)?.primary ?? t('selected.priceOnRequest');
+  const price = useOpportunityPrice(property) ?? t('selected.priceOnRequest');
   const typeKey = TYPE_KEY[opportunityLensOf(property)];
   // Available is the rule here; only the exceptions are worth a word.
   const status = statusTranslationKey(property);

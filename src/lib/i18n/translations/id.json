@@ -165,7 +165,6 @@
       "whyLookingAtThis": "Mengapa Green Hill mempertimbangkan ini",
       "developmentPotential": "Potensi pengembangan",
       "conceptsNote": "Hanya konsep. Setiap penggunaan bergantung pada zonasi, perizinan, studi kelayakan, dan nasihat profesional independen.",
-      "priceSource": "Harga {price}. Konversi mata uang bersifat perkiraan.",
       "priceFrom": "Mulai {price}",
       "priceRange": "{from} sampai {to}",
       "sizeRange": "{from} sampai {to} m²",
@@ -178,7 +177,6 @@
       "developer": "Pengembang / pemilik lahan",
       "unavailableTitle": "Sementara tidak tersedia",
       "factsTitle": "Fakta",
-      "priceApprox": "{price}, konversi perkiraan",
       "shareOpportunity": "Bagikan peluang ini"
     },
     "exampleVilla": "Villa"
@@ -629,7 +627,6 @@
     },
     "openingPage": "Membuka halaman",
     "language": "Bahasa",
-    "currency": "Mata Uang",
     "notFound": {
       "title": "Halaman ini|tidak ada di sini.",
       "message": "Halaman ini sudah dipindahkan atau tidak ada lagi. Mulailah kembali dari beranda.",

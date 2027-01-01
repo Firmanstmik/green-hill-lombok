@@ -165,7 +165,6 @@
       "whyLookingAtThis": "Waarom Green Hill hiernaar kijkt",
       "developmentPotential": "Ontwikkelingspotentieel",
       "conceptsNote": "Alleen concepten. Elk gebruik is afhankelijk van bestemming, vergunningen, haalbaarheid en onafhankelijk professioneel advies.",
-      "priceSource": "Prijs {price}. Omgerekende bedragen zijn bij benadering.",
       "priceFrom": "Vanaf {price}",
       "priceRange": "{from} tot {to}",
       "sizeRange": "{from} tot {to} m²",
@@ -178,7 +177,6 @@
       "developer": "Ontwikkelaar / grondeigenaar",
       "unavailableTitle": "Tijdelijk niet beschikbaar",
       "factsTitle": "De feiten",
-      "priceApprox": "{price}, omgerekend bij benadering",
       "shareOpportunity": "Deel deze kans"
     },
     "exampleVilla": "Villa"
@@ -629,7 +627,6 @@
     },
     "openingPage": "De pagina wordt geopend",
     "language": "Taal",
-    "currency": "Valuta",
     "notFound": {
       "title": "Deze pagina|is er niet meer.",
       "message": "Deze pagina is verplaatst of bestaat niet meer. Begin gerust opnieuw op de homepage.",

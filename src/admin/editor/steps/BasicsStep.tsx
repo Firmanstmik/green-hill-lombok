@@ -257,7 +257,7 @@ export function BasicsStep({ o, update, errors }: StepProps) {
 
       <fieldset className="gha-fieldset">
         <legend className="gha-legend">Price</legend>
-        <p className="gha-hint">IDR is the usual source currency. Visitors can view an approximate conversion.</p>
+        <p className="gha-hint">IDR is the usual source currency. Visitors see the price exactly as you enter it.</p>
         <label className="gha-switch">
           <input
             type="checkbox"

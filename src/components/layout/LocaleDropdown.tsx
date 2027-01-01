@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import * as Popover from '@radix-ui/react-popover';
 import { BrandCurveMark } from '@/components/brand/BrandCurveMark';
 import { useLanguage, SupportedLanguage } from '@/contexts/LanguageContext';
-import { useCurrency } from '@/contexts/CurrencyContext';
 import { GLASS_SPRING, GlassPopover } from './GlassPopover';
 
 const languageLabels: Record<SupportedLanguage, string> = {
@@ -25,10 +24,9 @@ const SETTLE_MS = 240;
 /** The panel's exit; the page re-renders in the new language after it. */
 const EXIT_MS = 300;
 
-/** Language and currency. */
+/** Language. */
 export function LocaleDropdown({ tone = 'light', align = 'end' }: Props) {
   const { language, setLanguage, availableLanguages, t, isPending } = useLanguage();
-  const { currency, setCurrency, availableCurrencies } = useCurrency();
   const [open, setOpen] = useState(false);
   /** The choice moves at once; the page follows when the panel has gone. */
   const [picked, setPicked] = useState<SupportedLanguage | null>(null);
@@ -74,7 +72,7 @@ export function LocaleDropdown({ tone = 'light', align = 'end' }: Props) {
         <button
           type="button"
           className={`gh-locale-trigger gh-locale-trigger--${tone}${isPending ? ' is-busy' : ''}${open ? ' is-open' : ''}`}
-          aria-label="Language & Currency"
+          aria-label={t('common.language')}
         >
           <GhIconGlobe className="gh-locale-globe" />
           <span className="gh-locale-trigger__code" aria-hidden>
@@ -93,7 +91,7 @@ export function LocaleDropdown({ tone = 'light', align = 'end' }: Props) {
         align={align}
         sideOffset={10}
         className="gh-locale"
-        aria-label={`${t('common.language')}, ${t('common.currency')}`}
+        aria-label={t('common.language')}
       >
         <ul className="gh-locale__list" aria-label={t('common.language')} onPointerLeave={() => setHovered(null)}>
           <motion.li
@@ -121,30 +119,6 @@ export function LocaleDropdown({ tone = 'light', align = 'end' }: Props) {
               </li>
             );
           })}
-        </ul>
-
-        <p className="gh-locale__head">{t('common.currency')}</p>
-        <ul className="gh-locale__units" aria-label={t('common.currency')}>
-          <motion.li
-            className="gh-locale__unit-thumb"
-            aria-hidden
-            initial={false}
-            style={{ width: `${100 / availableCurrencies.length}%` }}
-            animate={{ x: `${availableCurrencies.indexOf(currency) * 100}%` }}
-            transition={GLASS_SPRING}
-          />
-          {availableCurrencies.map((curr) => (
-            <li key={curr}>
-              <button
-                type="button"
-                onClick={() => setCurrency(curr)}
-                className={`gh-locale__unit${currency === curr ? ' is-current' : ''}`}
-                aria-current={currency === curr ? 'true' : undefined}
-              >
-                {curr}
-              </button>
-            </li>
-          ))}
         </ul>
       </GlassPopover>
     </Popover.Root>

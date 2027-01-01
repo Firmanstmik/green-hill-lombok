@@ -159,11 +159,6 @@
   color: var(--gh-forest);
 }
 
-.gh-plate__price-alt {
-  font-size: var(--gh-text-small);
-  font-weight: 500;
-  color: var(--gh-muted-ink);
-}
 
 /* Featured lead (when a page asks for it): landscape photograph, more room. */
 @media (min-width: 1200px) {

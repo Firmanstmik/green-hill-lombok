@@ -38,7 +38,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { publicOpportunities, publicOpportunityByKey } from '@/lib/publicOpportunities';
 import { usePublicOpportunities } from '@/lib/usePublicOpportunities';
-import { useOpportunityPriceDetail } from '@/lib/opportunityPrice';
+import { useOpportunityPrice } from '@/lib/opportunityPrice';
 import { shareLink } from '@/lib/shareLink';
 import { fetchPrivateTeaser } from '@/lib/privateTeasers';
 import { buildWhatsAppUrl, getPublicWhatsAppUrl } from '@/lib/contact';
@@ -612,7 +612,7 @@ const PropertyDetail = ({ teaser = false }: { teaser?: boolean }) => {
     };
   }, [property, loading, language, id, t, preview, teaser]);
 
-  const priceDetail = useOpportunityPriceDetail(property ?? {});
+  const shownPrice = useOpportunityPrice(property ?? {});
   // Sharing lives on the opportunity itself (the collection plates stay one link).
   const [linkCopied, setLinkCopied] = useState(false);
   const whatsappUrl = getPublicWhatsAppUrl();
@@ -690,8 +690,7 @@ const PropertyDetail = ({ teaser = false }: { teaser?: boolean }) => {
   const size = sizeLabel(property);
   const place = placeLine(property.address);
   // The price exactly as Green Hill set it leads; a conversion is a quiet second line.
-  const pricePrimary = priceDetail?.source ?? t('selected.priceOnRequest');
-  const priceSecondary = priceDetail?.approximate ? priceDetail.display : null;
+  const pricePrimary = shownPrice ?? t('selected.priceOnRequest');
   const onShare = async () => {
     const outcome = await shareLink({
       url: window.location.href,
@@ -769,9 +768,8 @@ const PropertyDetail = ({ teaser = false }: { teaser?: boolean }) => {
   const actions = <Actions teaser={teaser} whatsappHref={whatsappHref} onWhatsApp={onWhatsApp} enquireHref={enquireHref} />;
   const price = (
     <div className="gh-pr-price">
-      {priceDetail?.source ? <span>{t('properties.memo.price')}</span> : null}
+      {shownPrice ? <span>{t('properties.memo.price')}</span> : null}
       <strong>{pricePrimary}</strong>
-      {priceSecondary ? <span>{fill(t('properties.memo.priceApprox'), { price: priceSecondary })}</span> : null}
     </div>
   );
 

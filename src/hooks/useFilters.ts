@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useCurrency } from '@/contexts/CurrencyContext';
 import type { FilterState } from '@/types/filters';
 import { DEFAULT_FILTERS } from '@/types/filters';
 import type { Property } from '@/data/mockData';
@@ -16,6 +15,11 @@ function useDebounce<T>(value: T, delay: number): T {
   return debounced;
 }
 
+function priceNumber(text: string): number | null {
+  const n = parseFloat(text.replace(/[^0-9.]/g, ''));
+  return Number.isNaN(n) ? null : n;
+}
+
 export interface UseFiltersReturn {
   filters: FilterState;
   setFilter: <K extends keyof FilterState>(key: K, value: FilterState[K]) => void;
@@ -28,7 +32,6 @@ export interface UseFiltersReturn {
 export function useFilters(allProperties: Property[]): UseFiltersReturn {
   const [searchParams, setSearchParams] = useSearchParams();
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
-  const { currency, exchangeRates, convertToEUR } = useCurrency();
 
   // Debounced text fields (300ms delay)
   const debouncedLocation = useDebounce(filters.location, 300);
@@ -117,21 +120,10 @@ export function useFilters(allProperties: Property[]): UseFiltersReturn {
     if (now.toString() !== next.toString()) setSearchParams(params, { replace: true });
   }, [filters, searchParams, setSearchParams]);
 
-  // Convert price string from currency to EUR
-  const toEUR = useCallback(
-    (priceStr: string): number | null => {
-      const cleaned = priceStr.replace(/[^0-9.]/g, '');
-      const n = parseFloat(cleaned);
-      if (isNaN(n)) return null;
-      return convertToEUR(n, currency);
-    },
-    [currency, convertToEUR]
-  );
-
   // Memoized filtered results
   const filteredProperties = useMemo(() => {
-    const minPriceEUR = toEUR(debouncedMinPrice);
-    const maxPriceEUR = toEUR(debouncedMaxPrice);
+    const minPriceEUR = priceNumber(debouncedMinPrice);
+    const maxPriceEUR = priceNumber(debouncedMaxPrice);
     const minSizeNum = debouncedMinSize ? parseFloat(debouncedMinSize) : null;
     const maxSizeNum = debouncedMaxSize ? parseFloat(debouncedMaxSize) : null;
 
@@ -172,7 +164,7 @@ export function useFilters(allProperties: Property[]): UseFiltersReturn {
         if (!matchesSearch) return false;
       }
 
-      // 4. Price range (EUR-converted)
+      // 4. Price range (the EUR reference price)
       if (minPriceEUR !== null && p.price < minPriceEUR) return false;
       if (maxPriceEUR !== null && p.price > maxPriceEUR) return false;
 
@@ -211,7 +203,6 @@ export function useFilters(allProperties: Property[]): UseFiltersReturn {
     debouncedMaxPrice,
     debouncedMinSize,
     debouncedMaxSize,
-    toEUR,
   ]);
 
   // Count active filters (excluding defaults)

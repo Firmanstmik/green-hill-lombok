@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { GhIconArrow, GhIconBed, GhIconPlot } from '@/components/brand/GhIcons';
 import type { Property } from '@/data/mockData';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useOpportunityPriceLines } from '@/lib/opportunityPrice';
+import { useOpportunityPrice } from '@/lib/opportunityPrice';
 import { LandTrace } from './LandTrace';
 import { isPrivateOpportunity, isSampleOpportunity, landSizeLabel, opportunityImage, opportunityLensOf, rawStatus, statusTranslationKey } from './opportunityMeta';
 
@@ -18,7 +18,7 @@ export function OpportunityTile({ property, eager = false, teaserHref }: { prope
   const image = opportunityImage(property);
   const discreet = !teaserHref && isPrivateOpportunity(property);
   const key = (property as Property & { slug?: string }).slug || property.id;
-  const price = useOpportunityPriceLines(property)?.primary ?? t('selected.priceOnRequest');
+  const price = useOpportunityPrice(property) ?? t('selected.priceOnRequest');
   const statusKey = statusTranslationKey(property);
   // Available is the rule here; only the exceptions are worth a label.
   const exception = !discreet && statusKey !== 'properties.archive.statusAvailable' ? (statusKey ? t(statusKey) : rawStatus(property)) : '';

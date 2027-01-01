@@ -166,7 +166,6 @@
       "whyLookingAtThis": "Why Green Hill is looking at this",
       "developmentPotential": "Development potential",
       "conceptsNote": "Concepts only. Any use is subject to zoning, planning, feasibility and independent professional advice.",
-      "priceSource": "Priced at {price}. Converted amounts are approximate.",
       "priceFrom": "From {price}",
       "priceRange": "{from} to {to}",
       "sizeRange": "{from} to {to} m²",
@@ -179,7 +178,6 @@
       "developer": "Developer / landowner",
       "unavailableTitle": "Temporarily unavailable",
       "factsTitle": "The facts",
-      "priceApprox": "{price}, approximate conversion",
       "shareOpportunity": "Share this opportunity"
     }
   },
@@ -629,7 +627,6 @@
     },
     "openingPage": "Opening the page",
     "language": "Language",
-    "currency": "Currency",
     "notFound": {
       "title": "This page|isn’t here.",
       "message": "This page has moved or no longer exists. The homepage is a good place to start again.",

@@ -1,33 +1,32 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-// Real-looking rates (per 1 EUR); the test only needs them to be usable.
-const rates = { EUR: 1, USD: 1.08, GBP: 0.85, IDR: 17500 };
-let currency = 'IDR';
-vi.mock('@/contexts/CurrencyContext', () => ({ useCurrency: () => ({ currency, exchangeRates: rates }) }));
-vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ language: 'en' }) }));
+vi.mock('@/contexts/LanguageContext', () => ({
+  useLanguage: () => ({ language: 'en', t: (key: string) => (key.endsWith('priceRange') ? '{from} to {to}' : 'From {price}') }),
+}));
 
-const { useOpportunityPriceDetail } = await import('./opportunityPrice');
+const { useOpportunityPrice } = await import('./opportunityPrice');
 const record = { price_amount: 1000000000, price_currency: 'IDR', price_on_request: false };
+const priceOf = (value: object) => renderHook(() => useOpportunityPrice(value)).result.current;
 
-describe('public prices (brief §11)', () => {
-  it('shows the source price exactly when the visitor uses the source currency', () => {
-    currency = 'IDR';
-    const { result } = renderHook(() => useOpportunityPriceDetail(record));
-    expect(result.current?.approximate).toBe(false);
-    expect(result.current?.display).toMatch(/1,000,000,000/);
+describe('public prices', () => {
+  it('shows the price exactly as it was entered', () => {
+    expect(priceOf(record)).toMatch(/^IDR\s1,000,000,000$/);
+    expect(priceOf({ ...record, price_amount: 250000, price_currency: 'USD' })).toBe('$250,000');
   });
 
-  it('marks a converted price as approximate and keeps the source price', () => {
-    currency = 'USD';
-    const { result } = renderHook(() => useOpportunityPriceDetail(record));
-    expect(result.current?.approximate).toBe(true);
-    expect(result.current?.display.startsWith('≈ ')).toBe(true);
-    expect(result.current?.source).toMatch(/1,000,000,000/);
+  it('ignores a currency an earlier visit had chosen', () => {
+    localStorage.setItem('greenhill_currency_preference', 'USD');
+    expect(priceOf(record)).toMatch(/1,000,000,000/);
+    localStorage.clear();
+  });
+
+  it('keeps "from" and a range in the same currency', () => {
+    expect(priceOf({ ...record, price_display: 'from' })).toMatch(/^From IDR\s1,000,000,000$/);
+    expect(priceOf({ ...record, price_display: 'range', price_amount_max: 2000000000 })).toMatch(/^IDR\s1,000,000,000 to IDR\s2,000,000,000$/);
   });
 
   it('treats price on request as no price', () => {
-    const { result } = renderHook(() => useOpportunityPriceDetail({ price_on_request: true }));
-    expect(result.current).toBeNull();
+    expect(priceOf({ price_on_request: true })).toBeNull();
   });
 });

@@ -165,7 +165,6 @@
       "whyLookingAtThis": "Por qué Green Hill está considerando esto",
       "developmentPotential": "Potencial de desarrollo",
       "conceptsNote": "Solo conceptos. Cualquier uso está sujeto a zonificación, permisos, viabilidad y asesoramiento profesional independiente.",
-      "priceSource": "Precio {price}. Los importes convertidos son aproximados.",
       "priceFrom": "Desde {price}",
       "priceRange": "{from} a {to}",
       "sizeRange": "{from} a {to} m²",
@@ -178,7 +177,6 @@
       "developer": "Promotor / propietario del terreno",
       "unavailableTitle": "No disponible temporalmente",
       "factsTitle": "Los datos",
-      "priceApprox": "{price}, conversión aproximada",
       "shareOpportunity": "Compartir esta oportunidad"
     },
     "exampleVilla": "Villa"
@@ -629,7 +627,6 @@
     },
     "openingPage": "Abriendo la página",
     "language": "Idioma",
-    "currency": "Moneda",
     "notFound": {
       "title": "Esta página|ya no está aquí.",
       "message": "La página se ha movido o ya no existe. Puede empezar de nuevo desde el inicio.",

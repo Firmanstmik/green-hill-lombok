@@ -846,7 +846,6 @@ export const PAGES: PageDef[] = [
           line('properties.memo.priceFrom', 'Starting price'),
           line('properties.memo.priceRange', 'Price range', { help: 'Keep {from} and {to}.' }),
           line('properties.memo.sizeRange', 'Land size range in the search', { help: 'Keep {from} and {to}.' }),
-          line('properties.memo.priceApprox', 'Converted price'),
           ...grouped('Sentences written from the facts', words('properties.memo', [
             ['factualLand', 'Land'],
             ['factualTyped', 'Other kinds'],
@@ -1162,9 +1161,8 @@ export const PAGES: PageDef[] = [
             ['buying', 'Buying in Lombok'],
             ['notes', 'Notes'],
           ])),
-          ...grouped('Language & currency', words('common', [
+          ...grouped('Language', words('common', [
             ['language', 'Language'],
-            ['currency', 'Currency'],
           ])),
         ],
         media: [
